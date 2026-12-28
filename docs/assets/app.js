@@ -1,4 +1,4 @@
-import { groupRecipes } from "./catalogue.js";
+import { groupRecipes, recipeDetails } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage } from "./language.js";
 
 const navigation = document.querySelector("nav");
@@ -11,14 +11,47 @@ function element(tag, text) {
   return node;
 }
 
-function renderCategory(category, recipes) {
+function renderRecipe(recipe, text) {
+  const { number, name, taste } = recipe;
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  const heading = document.createElement("h3");
+  heading.append(element("span", String(number).padStart(2, "0")), name);
+  if (taste) heading.append(element("i", taste));
+  summary.append(heading);
+
+  const body = document.createElement("div");
+  const { fields, notes } = recipeDetails(recipe, text);
+  const list = document.createElement("dl");
+  for (const [label, value] of fields) {
+    list.append(element("dt", label), element("dd", value));
+  }
+  body.append(list);
+  for (const note of notes) body.append(element("p", note));
+
+  const close = element("button", text.close);
+  function collapse() {
+    details.open = false;
+    summary.focus();
+  }
+  close.addEventListener("click", collapse);
+  details.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && details.open) collapse();
+  });
+  body.append(close);
+  details.append(summary, body);
+  return details;
+}
+
+function renderCategory(category, recipes, text) {
   const section = document.createElement("section");
   const list = document.createElement("ul");
-  for (const { number, name, taste } of recipes) {
+  for (const recipe of recipes) {
     const item = document.createElement("li");
-    item.id = `recipe-${number}`;
-    item.append(element("span", String(number).padStart(2, "0")), element("h3", name));
-    if (taste) item.append(element("p", taste));
+    item.id = `recipe-${recipe.number}`;
+    const details = renderRecipe(recipe, text);
+    details.open = expanded.has(item.id);
+    item.append(details);
     list.append(item);
   }
   section.append(element("h2", category), list);
@@ -40,12 +73,18 @@ function setLanguage(language) {
 
 function visibleRecipe() {
   const edge = navigation.getBoundingClientRect().bottom;
+  let first;
   for (const item of catalogue.querySelectorAll("li")) {
     const { top, bottom } = item.getBoundingClientRect();
-    if (bottom > edge && top < window.innerHeight) return { id: item.id, top };
+    if (bottom <= edge || top >= window.innerHeight) continue;
+    const row = { id: item.id, top };
+    if (expanded.has(item.id)) return row;
+    first ??= row;
   }
+  return first;
 }
 
+const expanded = new Set();
 let request;
 let position;
 
@@ -54,7 +93,13 @@ async function loadCatalogue(language) {
   request = new AbortController();
   const { signal } = request;
   const text = labels[language];
-  position = visibleRecipe() ?? position;
+  if (catalogue.childElementCount) {
+    expanded.clear();
+    for (const details of catalogue.querySelectorAll("details[open]")) {
+      expanded.add(details.parentElement.id);
+    }
+    position = visibleRecipe();
+  }
   catalogue.replaceChildren();
   setLanguage(language);
   status.textContent = text.loading;
@@ -71,7 +116,7 @@ async function loadCatalogue(language) {
 
     const sections = document.createDocumentFragment();
     for (const [category, recipes] of groups) {
-      sections.append(renderCategory(category, recipes));
+      sections.append(renderCategory(category, recipes, text));
     }
     catalogue.replaceChildren(sections);
     status.textContent = "";

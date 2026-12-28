@@ -17,3 +17,15 @@ export function groupRecipes(recipes) {
   }
   return groups;
 }
+
+export function recipeDetails(recipe, text) {
+  const fields = [
+    [text.ingredients, recipe.ingredients],
+    [text.method, recipe.method],
+  ];
+  if (recipe.garnish) fields.push([text.garnish, recipe.garnish]);
+
+  const notes = [text.portion];
+  if (recipe.name.endsWith("*")) notes.push(text.variant);
+  return { fields, notes };
+}

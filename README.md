@@ -2,17 +2,19 @@
 
 Miscelato lists 55 cocktails in Polish and English, grouped by category.
 Each entry shows its number, name and taste when supplied. Use **PL** or
-**EN** to change languages. Miscelato uses the first visible recipe’s number
-to keep your place and saves your choice in local storage under
+**EN** to change languages. Miscelato keeps expanded recipes open by number,
+prioritizes a visible open recipe when restoring your place and saves your
+language choice in local storage under
 `miscelato.language`. A missing, unsupported or inaccessible preference
 defaults to Polish. You can still switch languages if storage is blocked.
 
 Readers will be able to search by name, ingredient, category or taste,
 and filter by category.
 
-Each detail page will show the supplied quantities, method, taste, garnish,
-serving and variation notes, and watercolor. The layout must keep the entire
-illustration visible and support keyboard navigation on small and large screens.
+Select a recipe row or focus it and press Enter or Space to show quantities,
+method, garnish when supplied, serving guidance and any variant note.
+Select the row again to collapse it. The Close button or Escape inside the
+recipe returns focus to its summary.
 
 ## Content
 
@@ -43,9 +45,10 @@ serving and variation guidance. Never invent translations, quantities or
 structured ingredient data. The 55 pairs intentionally share 25 watercolors.
 Import only referenced originals in the artwork step.
 
-The menu, language label, loading message and variant legend in
+The menu, language label, loading message, recipe labels and notes in
 [`language.js`](docs/assets/language.js) come from the export’s
-`reference/ui.pl.json` and `reference/ui.en.json`. The empty state refers to
+`reference/ui.pl.json` and `reference/ui.en.json`. The serving guidance
+differs by language. Preserve each version as supplied. The empty state refers to
 the catalogue itself, and the error message offers a retry button.
 
 ## Development
@@ -73,7 +76,7 @@ error for the recipe request to check loading, empty and retry states.
 
 ## Roadmap
 
-Next, deliver recipe details, watercolors,
+Next, deliver watercolors with the full glass and garnish visible,
 search and category filters in separate commits. Finish with GitHub Actions
 running the local checks. Keep deployment disabled and pause for scope review
 before planning the quiz, bar guides or browser-only personal recipes.
