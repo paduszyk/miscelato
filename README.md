@@ -11,7 +11,8 @@ defaults to Polish. You can still switch languages if storage is blocked.
 Readers will be able to search by name, ingredient, category or taste,
 and filter by category.
 
-Select a recipe row or focus it and press Enter or Space to show quantities,
+Select a recipe row or focus it and press Enter or Space to enlarge its
+watercolor and show quantities,
 method, garnish when supplied, serving guidance and any variant note.
 Select the row again to collapse it. The Close button or Escape inside the
 recipe returns focus to its summary.
@@ -43,7 +44,11 @@ empty strings for `taste` and `garnish`. Keep both fields present.
 Preserve the ingredient text, counts and explicit units. Use the supplied
 serving and variation guidance. Never invent translations, quantities or
 structured ingredient data. The 55 pairs intentionally share 25 watercolors.
-Import only referenced originals in the artwork step.
+The [cocktail artwork](docs/artwork/cocktails/) contains only the referenced
+WebP originals, copied unchanged from the same directory in the export.
+Thumbnails and expanded illustrations use padding and `object-fit: contain`
+to keep the entire glass and garnish visible. Each image sits beside its
+recipe name and has empty alternative text to avoid repeating the name.
 
 The menu, language label, loading message, recipe labels and notes in
 [`language.js`](docs/assets/language.js) come from the export’s
@@ -66,6 +71,8 @@ Run `node --test` from the repository root with Node.js 24. The built-in
 test runner needs no dependency installation. The tests check that each
 language contains every number from 1 to 55 exactly once, that all fields
 follow the rules above and that paired image keys match regardless of order.
+They also check both catalogues against the exact set of artwork filenames
+and verify the WebP headers and declared sizes.
 
 Follow [AGENTS.md](AGENTS.md) for the one-commit workflow. Run
 `node --check docs/assets/app.js` to check the entry script. Check visible
@@ -76,7 +83,6 @@ error for the recipe request to check loading, empty and retry states.
 
 ## Roadmap
 
-Next, deliver watercolors with the full glass and garnish visible,
-search and category filters in separate commits. Finish with GitHub Actions
+Next, deliver search and category filters in separate commits. Finish with GitHub Actions
 running the local checks. Keep deployment disabled and pause for scope review
 before planning the quiz, bar guides or browser-only personal recipes.

@@ -18,6 +18,10 @@ export function groupRecipes(recipes) {
   return groups;
 }
 
+export function watercolorPath(recipe) {
+  return `./artwork/cocktails/${recipe.image}.webp`;
+}
+
 export function recipeDetails(recipe, text) {
   const fields = [
     [text.ingredients, recipe.ingredients],

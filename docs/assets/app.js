@@ -1,4 +1,4 @@
-import { groupRecipes, recipeDetails } from "./catalogue.js";
+import { groupRecipes, recipeDetails, watercolorPath } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage } from "./language.js";
 
 const navigation = document.querySelector("nav");
@@ -16,8 +16,12 @@ function renderRecipe(recipe, text) {
   const details = document.createElement("details");
   const summary = document.createElement("summary");
   const heading = document.createElement("h3");
-  heading.append(element("span", String(number).padStart(2, "0")), name);
-  if (taste) heading.append(element("i", taste));
+  const illustration = document.createElement("img");
+  illustration.alt = "";
+  illustration.src = watercolorPath(recipe);
+  const title = element("span", name);
+  if (taste) title.append(element("i", taste));
+  heading.append(element("span", String(number).padStart(2, "0")), illustration, title);
   summary.append(heading);
 
   const body = document.createElement("div");
