@@ -2,25 +2,22 @@ function normalizeText(text) {
   return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ł", "l");
 }
 
-export function searchRecipes(recipes, query, category = "") {
-  const candidates = category
-    ? recipes.filter(recipe => recipe.category === category)
-    : recipes;
+export function searchRecipes(recipes, query) {
   const term = normalizeText(query.trim());
-  if (!term) return candidates;
+  if (!term) return recipes;
 
-  return candidates.filter(({ name, ingredients, category, taste }) =>
+  return recipes.filter(({ name, ingredients, category, taste }) =>
     [name, ingredients, category, taste].some(field => normalizeText(field).includes(term))
   );
 }
 
-export function categoryOptions(groups) {
-  const options = new Map();
-  for (const [label, recipes] of groups) {
-    const number = Math.min(...recipes.map(recipe => recipe.number));
-    options.set(String(number), label);
-  }
-  return options;
+export function filterRecipes(recipes, mappings, query, bases) {
+  const matches = searchRecipes(recipes, query);
+  if (!bases.size) return matches;
+
+  return matches.filter(recipe =>
+    mappings[recipe.number].bases.some(base => bases.has(base))
+  );
 }
 
 export function groupRecipes(recipes) {

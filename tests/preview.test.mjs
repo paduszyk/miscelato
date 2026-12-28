@@ -18,6 +18,7 @@ test("local preview serves the catalogue under its project path", async t => {
     ["assets/style.css", "text/css"],
     ["data/recipes.pl.json", "application/json"],
     ["data/recipes.en.json", "application/json"],
+    ["data/filters.json", "application/json"],
     ["artwork/cocktails/enzoni.webp", "image/webp"],
   ]) {
     const response = await fetch(page.url + file);

@@ -74,15 +74,18 @@ h2::after {
 
 search:not([hidden]) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 15rem;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.25rem 0.75rem;
-  max-width: 46rem;
+  max-width: 60rem;
   margin: 0 auto 1.5rem;
   color: var(--wine);
 }
 
 search div {
   position: relative;
+  grid-column: 1 / -1;
+  width: min(100%, 32rem);
+  justify-self: center;
 }
 
 search output {
@@ -112,10 +115,10 @@ search svg {
   pointer-events: none;
 }
 
-input[type="search"], select {
+input[type="search"] {
   box-sizing: border-box;
   width: 100%;
-  padding: 0.875rem 0.75rem;
+  padding: 0.875rem 0.75rem 0.875rem 3rem;
   border: 1px solid var(--rule);
   border-radius: 2rem;
   background: #fffcf6;
@@ -125,20 +128,55 @@ input[type="search"], select {
   outline-color: var(--wine);
 }
 
-input[type="search"] {
-  padding-left: 3rem;
+search fieldset {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 1rem 0 0;
+  border: 0;
+  padding: 0;
 }
 
-@media (max-width: 41rem) {
-  search:not([hidden]) {
-    grid-template-columns: 1fr auto;
-    row-gap: 0.5rem;
-  }
+search legend {
+  margin: 0 auto 0.65rem;
+  font: 600 0.8rem/1.5 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 
-  search div, select {
-    grid-column: 1 / -1;
-    min-width: 0;
-  }
+search label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  cursor: pointer;
+}
+
+search label:hover {
+  border-color: var(--wine);
+}
+
+search label:has(:checked) {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+
+search label:focus-within {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+
+search input[type="checkbox"] {
+  margin: 0;
+  accent-color: var(--wine);
+  scroll-margin-top: 4rem;
 }
 
 input::placeholder {

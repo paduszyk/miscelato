@@ -12,12 +12,12 @@ Search as you type to match part of a name, ingredient list, category or
 taste in the active language. Search ignores case, surrounding spaces and
 Polish diacritics. For example, `jalowcowy` matches `jałowcowy`.
 
-Choose a category to narrow the search. The count shows how many recipes
-match both controls. Switching languages keeps the category and reruns the
-query against the translated text. Each category uses its lowest recipe
-number as its identifier so the selection survives changes in file order.
-Choose **All categories** to keep only the text search, or **Reset filters**
-to clear both controls and return focus to search. Expanded rows stay open.
+Choose one or more alcohol bases to narrow the search. A recipe matches
+if it has any selected base and matches the text query. Mixed-base drinks
+appear once. Leave all bases unchecked to search the entire catalogue.
+Switching languages retains selections and reruns the query against the
+translated text. **Reset filters** clears both controls and returns focus
+to search. Expanded rows stay open.
 
 Select a recipe row or focus it and press Enter or Space to enlarge its
 watercolor and show quantities,
@@ -67,7 +67,7 @@ the catalogue itself, and the error message offers a retry button.
 ### Alcohol base and flavor
 
 [`filters.json`](docs/data/filters.json) contains editorial metadata for
-the planned filters. The current category selector is unchanged. The
+the alcohol base filter and the planned flavor filter. The
 `labels` object names the controls. The `bases` and `flavors` dictionaries
 give each option a language-independent key and Polish and English labels.
 Look up `recipes` by the decimal string of the recipe number in either

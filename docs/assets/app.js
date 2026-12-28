@@ -1,12 +1,12 @@
 import {
-  categoryOptions, groupRecipes, recipeDetails, searchRecipes, watercolorPath,
+  filterRecipes, groupRecipes, recipeDetails, watercolorPath,
 } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage } from "./language.js";
 
 const navigation = document.querySelector("nav");
 const search = document.querySelector("search");
 const query = search.querySelector("input");
-const categoryFilter = search.querySelector("select");
+const bases = search.querySelector("#bases");
 const count = search.querySelector("output");
 const reset = search.querySelector("button");
 const status = document.querySelector('[role="status"]');
@@ -80,35 +80,49 @@ function setLanguage(language) {
   document.querySelector("header p").textContent = text.menu;
   query.setAttribute("aria-label", text.search);
   query.placeholder = text.placeholder;
-  categoryFilter.setAttribute("aria-label", text.category);
   reset.textContent = text.reset;
   document.querySelector("footer span").textContent = text.variant;
   document.querySelector("footer a").textContent = text.top;
 }
 
-function configureFilters(recipes, groups, text) {
-  const selected = categoryFilter.value;
-  const options = categoryOptions(groups);
-  categoryFilter.replaceChildren(new Option(text.all, ""));
-  for (const [id, label] of options) {
-    categoryFilter.add(new Option(label, id));
-  }
-  if (options.has(selected)) categoryFilter.value = selected;
+function selectedBases() {
+  return new Set(Array.from(bases.querySelectorAll(":checked"), input => input.value));
+}
 
-  const refresh = () => updateResults(recipes, text, options.get(categoryFilter.value));
+function configureFilters(recipes, filters, language) {
+  const text = labels[language];
+  const selected = selectedBases();
+  bases.replaceChildren(element("legend", filters.labels.bases[language]));
+  for (const [key, names] of Object.entries(filters.bases)) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.value = key;
+    input.checked = selected.has(key);
+    input.setAttribute("aria-controls", "catalogue");
+    label.append(input, names[language]);
+    bases.append(label);
+  }
+
+  function refresh() {
+    const active = selectedBases();
+    const matches = filterRecipes(recipes, filters.recipes, query.value, active);
+    reset.disabled = !query.value && !active.size;
+    updateResults(matches, text);
+  }
+
   query.oninput = refresh;
-  categoryFilter.onchange = refresh;
+  bases.onchange = refresh;
   reset.onclick = () => {
     query.value = "";
-    categoryFilter.value = "";
+    for (const input of bases.querySelectorAll(":checked")) input.checked = false;
     refresh();
     query.focus();
   };
   refresh();
 }
 
-function updateResults(recipes, text, category) {
-  const matches = searchRecipes(recipes, query.value, category);
+function updateResults(matches, text) {
   const ids = new Set(matches.map(recipe => `recipe-${recipe.number}`));
   for (const item of catalogue.querySelectorAll("li")) {
     item.hidden = !ids.has(item.id);
@@ -117,7 +131,6 @@ function updateResults(recipes, text, category) {
     section.hidden = !section.querySelector("li:not([hidden])");
   }
   count.value = text.count + matches.length;
-  reset.disabled = !query.value && !category;
   status.textContent = matches.length ? "" : text.noResults;
 }
 
@@ -138,6 +151,12 @@ const expanded = new Set();
 let request;
 let position;
 
+async function loadData(path, signal) {
+  const response = await fetch(path, { signal });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+
 async function loadCatalogue(language) {
   request?.abort();
   request = new AbortController();
@@ -155,10 +174,10 @@ async function loadCatalogue(language) {
   setLanguage(language);
   status.textContent = text.loading;
   try {
-    const response = await fetch(`./data/recipes.${language}.json`, { signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-    const recipes = await response.json();
+    const [recipes, filters] = await Promise.all([
+      loadData(`./data/recipes.${language}.json`, signal),
+      loadData("./data/filters.json", signal),
+    ]);
     const groups = groupRecipes(recipes);
     if (signal.aborted) return;
     if (!groups.size) {
@@ -171,8 +190,8 @@ async function loadCatalogue(language) {
       sections.append(renderCategory(category, entries, text));
     }
     catalogue.replaceChildren(sections);
+    configureFilters(recipes, filters, language);
     search.hidden = false;
-    configureFilters(recipes, groups, text);
     if (position) {
       const item = document.getElementById(position.id);
       if (item && !item.hidden) window.scrollBy(0, item.getBoundingClientRect().top - position.top);
