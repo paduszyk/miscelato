@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import filters from "../docs/data/filters.json" with { type: "json" };
+import polish from "../docs/data/recipes.pl.json" with { type: "json" };
+import english from "../docs/data/recipes.en.json" with { type: "json" };
+
+const options = {
+  bases: [
+    "gin", "vodka", "rum", "whiskey", "cognac", "pisco", "prosecco", "aperitivo", "liqueur",
+  ],
+  flavors: [
+    "sweet", "sour", "bitter", "fruity", "citrus", "herbal", "floral", "tropical", "refreshing", "dry",
+  ],
+};
+
+test("filter mappings cover exactly the recipe numbers in both catalogues", () => {
+  const mapped = new Set(Object.keys(filters.recipes));
+  for (const recipes of [polish, english]) {
+    assert.deepEqual(mapped, new Set(recipes.map(recipe => String(recipe.number))));
+  }
+});
+
+for (const [group, keys] of Object.entries(options)) {
+  test(`${group} have bilingual labels for the control and every option`, () => {
+    assert.deepEqual(new Set(Object.keys(filters[group])), new Set(keys));
+    const labels = { [group]: filters.labels[group], ...filters[group] };
+    for (const [key, label] of Object.entries(labels)) {
+      for (const language of ["pl", "en"]) {
+        const message = `Missing ${language} label for ${key}`;
+        assert.equal(typeof label?.[language], "string", message);
+        assert.ok(label[language].trim(), message);
+      }
+    }
+  });
+
+  test(`${group} use all approved keys without unknown or repeated tags`, () => {
+    const used = new Set();
+    for (const [number, mapping] of Object.entries(filters.recipes)) {
+      const tags = mapping[group];
+      const label = `Recipe #${number} ${group}`;
+      assert.ok(Array.isArray(tags), `${label} must be an array`);
+      assert.equal(new Set(tags).size, tags.length, `${label} contains duplicates`);
+      for (const tag of tags) {
+        assert.ok(keys.includes(tag), `${label} contains unknown tag ${tag}`);
+        used.add(tag);
+      }
+    }
+    assert.deepEqual(used, new Set(keys));
+  });
+}
+
+test("every recipe has a base and only documented exceptions lack flavors", () => {
+  const untagged = new Set();
+  for (const [number, { bases, flavors }] of Object.entries(filters.recipes)) {
+    assert.ok(bases.length, `Recipe #${number} has no alcohol base`);
+    if (!flavors.length) untagged.add(Number(number));
+  }
+  assert.deepEqual(untagged, new Set([12, 19, 32, 36, 39, 51, 52, 53, 54, 55]));
+});
+
+test("Enzoni retains both bases and both parts of its bittersweet flavor", () => {
+  const enzoni = filters.recipes[1];
+  assert.deepEqual(new Set(enzoni.bases), new Set(["gin", "aperitivo"]));
+  assert.deepEqual(new Set(enzoni.flavors), new Set(["sweet", "bitter"]));
+});

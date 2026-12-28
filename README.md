@@ -126,6 +126,10 @@ follow the rules above and that paired image keys match regardless of order.
 They also check both catalogues against the exact set of artwork filenames
 and verify the WebP headers and declared sizes.
 
+Run `node --test tests/filter-mappings.test.mjs` to check the filter data
+alone. The tests compare recipe numbers across both languages, check the
+bilingual labels and tag lists, and enforce the documented flavor exceptions.
+
 Follow [AGENTS.md](AGENTS.md) for the one-commit workflow. Run
 `node --check docs/assets/app.js` to check the entry script. Check visible
 changes at narrow and wide widths in Polish and English. Switch languages
