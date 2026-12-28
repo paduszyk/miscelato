@@ -1,11 +1,12 @@
 import {
   filterRecipes, groupRecipes, recipeDetails, watercolorPath,
 } from "./catalogue.js";
-import { labels, preferredLanguage, rememberLanguage } from "./language.js";
+import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
 
 const navigation = document.querySelector("nav");
 const search = document.querySelector("search");
 const query = search.querySelector("input");
+const skipFilters = search.querySelector("#skip-filters");
 const bases = search.querySelector("#bases");
 const flavors = search.querySelector("#flavors");
 const count = search.querySelector("output");
@@ -23,6 +24,7 @@ function renderRecipe(recipe, text) {
   const { number, name, taste } = recipe;
   const details = document.createElement("details");
   const summary = document.createElement("summary");
+  summary.id = `summary-${number}`;
   const heading = document.createElement("h3");
   const illustration = document.createElement("img");
   illustration.alt = "";
@@ -81,6 +83,7 @@ function setLanguage(language) {
   document.querySelector("header p").textContent = text.menu;
   query.setAttribute("aria-label", text.search);
   query.placeholder = text.placeholder;
+  skipFilters.textContent = text.skipFilters;
   reset.textContent = text.reset;
   document.querySelector("footer span").textContent = text.variant;
   document.querySelector("footer a").textContent = text.top;
@@ -92,7 +95,12 @@ function selectedKeys(group) {
 
 function renderOptions(group, filters, language) {
   const selected = selectedKeys(group);
-  group.replaceChildren(element("legend", filters.labels[group.id][language]));
+  const title = filters.labels[group.id][language];
+  const summary = group.parentElement.querySelector("summary");
+  const selection = document.createElement("span");
+  summary.replaceChildren(title, selection);
+  group.setAttribute("aria-label", title);
+  group.replaceChildren();
   for (const [key, names] of Object.entries(filters[group.id])) {
     const label = document.createElement("label");
     const input = document.createElement("input");
@@ -103,16 +111,19 @@ function renderOptions(group, filters, language) {
     label.append(input, names[language]);
     group.append(label);
   }
+  return selection;
 }
 
 function configureFilters(recipes, filters, language) {
   const text = labels[language];
-  renderOptions(bases, filters, language);
-  renderOptions(flavors, filters, language);
+  const baseLabel = renderOptions(bases, filters, language);
+  const flavorLabel = renderOptions(flavors, filters, language);
 
   function refresh() {
     const activeBases = selectedKeys(bases);
     const activeFlavors = selectedKeys(flavors);
+    baseLabel.textContent = selectionLabel(filters.bases, activeBases, language);
+    flavorLabel.textContent = selectionLabel(filters.flavors, activeFlavors, language);
     const matches = filterRecipes(recipes, filters.recipes, query.value, activeBases, activeFlavors);
     reset.disabled = !query.value && !activeBases.size && !activeFlavors.size;
     updateResults(matches, text);
@@ -139,6 +150,9 @@ function updateResults(matches, text) {
     section.hidden = !section.querySelector("li:not([hidden])");
   }
   count.value = text.count + matches.length;
+  const first = catalogue.querySelector("li:not([hidden]) summary");
+  skipFilters.hidden = !first;
+  if (first) skipFilters.href = `#${first.id}`;
   status.textContent = matches.length ? "" : text.noResults;
 }
 
@@ -212,6 +226,16 @@ async function loadCatalogue(language) {
     retry.addEventListener("click", () => loadCatalogue(language));
     status.append(retry);
   }
+}
+
+for (const panel of search.querySelectorAll("details")) {
+  panel.open = window.matchMedia("(width > 56rem)").matches;
+  panel.addEventListener("keydown", event => {
+    if (event.key === "Escape" && panel.open) {
+      panel.open = false;
+      panel.querySelector("summary").focus();
+    }
+  });
 }
 
 for (const button of navigation.querySelectorAll("button")) {

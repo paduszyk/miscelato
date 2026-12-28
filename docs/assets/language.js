@@ -3,6 +3,7 @@ export const labels = {
     language: "Język",
     menu: "Karta drinków",
     search: "Szukaj",
+    skipFilters: "Przejdź do przepisów",
     placeholder: "Szukaj nazwy, składnika lub smaku…",
     count: "Przepisy · ",
     reset: "Wyczyść filtry",
@@ -23,6 +24,7 @@ export const labels = {
     language: "Language",
     menu: "Cocktail menu",
     search: "Search",
+    skipFilters: "Skip to recipes",
     placeholder: "Search by name, ingredient or flavour…",
     count: "Recipes · ",
     reset: "Reset filters",
@@ -40,6 +42,10 @@ export const labels = {
     top: "Back to top ↑",
   },
 };
+
+export function selectionLabel(options, selected, language) {
+  return Array.from(selected, key => options[key][language]).join(", ");
+}
 
 const key = "miscelato.language";
 

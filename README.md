@@ -21,6 +21,12 @@ Switching languages retains selections and reruns the query against the
 translated text. **Reset filters** clears all controls and returns focus
 to search. Expanded rows stay open.
 
+Filter groups start collapsed on narrow screens and open on wide screens.
+Use either heading to toggle its options. Press Escape within an open group
+to close it and return focus to its heading. Closed groups list your active
+choices. When there are results, press Tab from search and then Enter to
+skip the filters and focus the first matching recipe.
+
 Select a recipe row or focus it and press Enter or Space to enlarge its
 watercolor and show quantities,
 method, garnish when supplied, serving guidance and any variant note.

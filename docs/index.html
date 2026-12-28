@@ -36,9 +36,16 @@
             <path d="m15 15 6 6"/>
           </svg>
           <input id="query" type="search" aria-controls="catalogue">
+          <a id="skip-filters" hidden></a>
         </div>
-        <fieldset id="bases"></fieldset>
-        <fieldset id="flavors"></fieldset>
+        <details>
+          <summary></summary>
+          <fieldset id="bases"></fieldset>
+        </details>
+        <details>
+          <summary></summary>
+          <fieldset id="flavors"></fieldset>
+        </details>
         <output></output>
         <button type="button"></button>
       </search>

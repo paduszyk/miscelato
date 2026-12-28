@@ -1,8 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  labels, preferredLanguage, rememberLanguage,
+  labels, preferredLanguage, rememberLanguage, selectionLabel,
 } from "../docs/assets/language.js";
+import filters from "../docs/data/filters.json" with { type: "json" };
+
+test("selectionLabel lists active options in the current language and clears on reset", () => {
+  const selected = new Set(["gin", "vodka"]);
+  assert.equal(selectionLabel(filters.bases, selected, "pl"), "Gin, Wódka");
+  assert.equal(selectionLabel(filters.bases, selected, "en"), "Gin, Vodka");
+  selected.clear();
+  assert.equal(selectionLabel(filters.bases, selected, "en"), "");
+});
 
 test("preferredLanguage defaults to Polish for missing or unknown choices", () => {
   for (const value of [null, "", "de"]) {
