@@ -1,0 +1,10 @@
+{
+  "name": "miscelato",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.2" },
+  "scripts": {
+    "start": "node scripts/preview.mjs",
+    "test": "node --test && node --check docs/assets/app.js"
+  }
+}

@@ -65,10 +65,27 @@ The site uses native HTML, CSS, ES modules and JSON under `docs/`, with
 relative paths for GitHub Pages project URLs. It requires no build, framework, CDN or runtime
 dependency.
 
-Preview the site from the repository root with
-`python3 -m http.server 8000 --bind 127.0.0.1` and open
-[the local catalogue](http://127.0.0.1:8000/docs/). The nested URL helps
-catch links that assume the site lives at the server root.
+### Local preview
+
+Use Node.js 24.2 or newer in the 24.x series. From the repository root run
+
+```sh
+npm start
+```
+
+Open [Miscelato](http://127.0.0.1:8000/miscelato/) in your browser.
+Opening `docs/index.html` directly shows setup instructions because browsers
+can block module and JSON requests over `file://`. No install step is needed.
+
+The preview listens on the loopback interface and serves the public files
+from `docs/` under a project subpath. Refresh after edits. Restart after
+adding files. Press Ctrl+C to stop. If port 8000 is busy, run
+`PORT=8001 npm start` in a POSIX shell and use the URL it prints.
+
+### Checks
+
+`npm test` runs both commands below. The preview test briefly opens a
+local port to check the page, assets and both catalogues.
 
 Run `node --test` from the repository root with Node.js 24. The built-in
 test runner needs no dependency installation. The tests check that each

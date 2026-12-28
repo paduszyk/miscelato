@@ -242,7 +242,18 @@ a {
   text-underline-offset: 0.2em;
 }
 
-[role="status"], noscript {
+#preview-help {
+  max-width: 34rem;
+  margin: auto;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#preview-help p {
+  margin-bottom: 1rem;
+}
+
+[role="status"], noscript, #preview-help {
   text-align: center;
   font-size: 1.25rem;
 }
