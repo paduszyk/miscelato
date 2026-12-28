@@ -1,0 +1,51 @@
+# Miscelato
+
+Miscelato will be a bilingual Polish and English cocktail catalogue. Readers
+will be able to browse 55 cocktails, search by name, ingredient, category or
+taste, and filter by category. Switching languages will keep the same recipe
+open. Miscelato will remember the language choice and default to Polish.
+
+Each detail page will show the supplied quantities, method, taste, garnish,
+serving and variation notes, and watercolor. The layout must keep the entire
+illustration visible and support keyboard navigation on small and large screens.
+
+## Content
+
+The read-only source is `Miscelato-recipes.zip`. Read its README before
+importing. Keep the archive and any extracted source outside this repository.
+
+- Import `data/recipes.pl.json` and `data/recipes.en.json` unchanged into
+  `docs/data/`. Pair translations by integer `number` (initially 1–55).
+  Names and array positions can differ.
+- Preserve the trailing `*` marking a variation on a classic. Keep ingredient
+  text, middle dots, counts and explicit units intact. Liquids default to
+  millilitres per serving. Use the supplied serving and variation guidance.
+  Never invent translations, quantities or structured ingredient data.
+- Both languages share the same `image` key for a recipe. The export maps
+  55 recipes to 25 watercolors. Reuse is intentional. Import only referenced
+  originals from `artwork/cocktails/<image>.webp`.
+
+## Development
+
+This first commit contains documentation only. The site will use native
+HTML, CSS, ES modules and JSON under `docs/`, with relative paths for GitHub
+Pages project URLs. It will require no build, framework, CDN or runtime
+dependency.
+
+Once the site exists, preview it from the repository root with
+`python3 -m http.server 8000 --bind 127.0.0.1` and open
+[the local catalogue](http://127.0.0.1:8000/docs/). The nested URL helps
+catch links that assume the site lives at the server root.
+
+Follow [AGENTS.md](AGENTS.md) for the one-commit workflow. Use Node.js 24
+for `node --test` once tests exist and `node --check docs/assets/app.js` once
+the script exists. Check visible changes at narrow and wide widths in Polish
+and English as each language becomes available.
+
+## Roadmap
+
+After documentation, import the catalogue and add integrity tests. Then
+deliver the Polish list, language switching, recipe details, watercolors,
+search and category filters in separate commits. Finish with GitHub Actions
+running the local checks. Keep deployment disabled and pause for scope review
+before planning the quiz, bar guides or browser-only personal recipes.
