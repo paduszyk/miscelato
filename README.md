@@ -89,8 +89,11 @@ adding files. Press Ctrl+C to stop. If port 8000 is busy, run
 
 ### Checks
 
-`npm test` runs both commands below. The preview test briefly opens a
-local port to check the page, assets and both catalogues.
+Run `npm test` locally. The [GitHub Actions workflow](.github/workflows/checks.yml)
+runs the same command on Node.js 24 for pushes and pull requests. It has
+read-only access to repository contents and no deployment steps.
+The preview test briefly opens a local port to check the page, assets and
+both catalogues.
 
 Run `node --test` from the repository root with Node.js 24. The built-in
 test runner needs no dependency installation. The tests check that each
@@ -106,8 +109,8 @@ mid-list with the keyboard, check the visible recipe number and reload to
 verify the saved language. Simulate a delayed response, an empty array and an HTTP
 error for the recipe request to check loading, empty and retry states.
 
-## Roadmap
+## Scope review
 
-Next, run the local checks in GitHub Actions.
-Keep deployment disabled and pause for scope review
-before planning the quiz, bar guides or browser-only personal recipes.
+Keep deployment disabled. Review the catalogue before expanding its scope.
+The quiz, bar guides and browser-only personal recipes are separate future
+features. Propose small steps for each before implementation.
