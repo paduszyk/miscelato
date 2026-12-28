@@ -1,10 +1,14 @@
 # Miscelato
 
-Miscelato currently lists 55 cocktails in Polish, grouped by category.
-Each entry shows its number, name and taste when supplied. English navigation
-is planned. Readers will be able to search by name, ingredient, category or
-taste, and filter by category. Switching languages will keep the same recipe
-open. Miscelato will remember the language choice and default to Polish.
+Miscelato lists 55 cocktails in Polish and English, grouped by category.
+Each entry shows its number, name and taste when supplied. Use **PL** or
+**EN** to change languages. Miscelato uses the first visible recipe’s number
+to keep your place and saves your choice in local storage under
+`miscelato.language`. A missing, unsupported or inaccessible preference
+defaults to Polish. You can still switch languages if storage is blocked.
+
+Readers will be able to search by name, ingredient, category or taste,
+and filter by category.
 
 Each detail page will show the supplied quantities, method, taste, garnish,
 serving and variation notes, and watercolor. The layout must keep the entire
@@ -39,6 +43,11 @@ serving and variation guidance. Never invent translations, quantities or
 structured ingredient data. The 55 pairs intentionally share 25 watercolors.
 Import only referenced originals in the artwork step.
 
+The menu, language label, loading message and variant legend in
+[`language.js`](docs/assets/language.js) come from the export’s
+`reference/ui.pl.json` and `reference/ui.en.json`. The empty state refers to
+the catalogue itself, and the error message offers a retry button.
+
 ## Development
 
 The site uses native HTML, CSS, ES modules and JSON under `docs/`, with
@@ -57,13 +66,14 @@ follow the rules above and that paired image keys match regardless of order.
 
 Follow [AGENTS.md](AGENTS.md) for the one-commit workflow. Run
 `node --check docs/assets/app.js` to check the entry script. Check visible
-changes at narrow and wide widths in Polish and English as each language
-becomes available. Simulate a delayed response, an empty array and an HTTP
+changes at narrow and wide widths in Polish and English. Switch languages
+mid-list with the keyboard, check the visible recipe number and reload to
+verify the saved language. Simulate a delayed response, an empty array and an HTTP
 error for the recipe request to check loading, empty and retry states.
 
 ## Roadmap
 
-Next, deliver language switching, recipe details, watercolors,
+Next, deliver recipe details, watercolors,
 search and category filters in separate commits. Finish with GitHub Actions
 running the local checks. Keep deployment disabled and pause for scope review
 before planning the quiz, bar guides or browser-only personal recipes.

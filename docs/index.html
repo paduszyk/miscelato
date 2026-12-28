@@ -3,12 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Miscelato — Katalog koktajli</title>
+    <title>Miscelato — Karta drinków</title>
     <link rel="stylesheet" href="./assets/style.css">
     <script type="module" src="./assets/app.js"></script>
   </head>
-  <body>
-    <header id="top">
+  <body id="top">
+    <nav aria-label="Język" hidden>
+      <button lang="pl" aria-label="Polski" aria-pressed="true">PL</button>
+      <button lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </nav>
+    <header>
       <svg viewBox="0 0 100 68" width="100" height="68" aria-hidden="true"
            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <path d="M22 18h56c-3 15-15 23-28 23S25 33 22 18ZM50 41v19m-13 2q13-4 26 0Z"/>
@@ -17,11 +21,14 @@
         <path d="M13 25v12m-5-6h10M30 4v8m-4-4h8m48 28v14m-6-7h12"/>
       </svg>
       <h1>Miscelato</h1>
-      <p>Katalog koktajli</p>
+      <p>Karta drinków</p>
     </header>
     <main>
       <p role="status"></p>
-      <noscript>Włącz JavaScript, aby wyświetlić przepisy.</noscript>
+      <noscript>
+        <p>Włącz JavaScript, aby wyświetlić przepisy.</p>
+        <p lang="en">Enable JavaScript to view the recipes.</p>
+      </noscript>
       <div id="catalogue"></div>
     </main>
     <footer>

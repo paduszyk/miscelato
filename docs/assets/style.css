@@ -152,3 +152,37 @@ body:has(#catalogue:empty) footer {
     text-align: left;
   }
 }
+
+nav:not([hidden]) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  background: #fcf7ed;
+  margin-top: -1.5rem;
+}
+
+button {
+  background: transparent;
+  color: var(--wine);
+  border: none;
+  min-height: 2.75rem;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+nav button {
+  min-width: 2.75rem;
+  font: 600 0.85rem system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+nav button[aria-pressed="true"], nav button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+}
