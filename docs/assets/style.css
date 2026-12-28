@@ -76,7 +76,7 @@ search:not([hidden]) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.25rem 0.75rem;
-  max-width: 60rem;
+  max-width: 70rem;
   margin: 0 auto 1.5rem;
   color: var(--wine);
 }
@@ -152,7 +152,7 @@ search label {
   align-items: center;
   gap: 0.4rem;
   min-height: 2.5rem;
-  padding: 0 0.75rem;
+  padding: 0 0.625rem;
   border: 1px solid var(--rule);
   border-radius: 2rem;
   cursor: pointer;

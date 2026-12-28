@@ -7,6 +7,7 @@ const navigation = document.querySelector("nav");
 const search = document.querySelector("search");
 const query = search.querySelector("input");
 const bases = search.querySelector("#bases");
+const flavors = search.querySelector("#flavors");
 const count = search.querySelector("output");
 const reset = search.querySelector("button");
 const status = document.querySelector('[role="status"]');
@@ -85,15 +86,14 @@ function setLanguage(language) {
   document.querySelector("footer a").textContent = text.top;
 }
 
-function selectedBases() {
-  return new Set(Array.from(bases.querySelectorAll(":checked"), input => input.value));
+function selectedKeys(group) {
+  return new Set(Array.from(group.querySelectorAll(":checked"), input => input.value));
 }
 
-function configureFilters(recipes, filters, language) {
-  const text = labels[language];
-  const selected = selectedBases();
-  bases.replaceChildren(element("legend", filters.labels.bases[language]));
-  for (const [key, names] of Object.entries(filters.bases)) {
+function renderOptions(group, filters, language) {
+  const selected = selectedKeys(group);
+  group.replaceChildren(element("legend", filters.labels[group.id][language]));
+  for (const [key, names] of Object.entries(filters[group.id])) {
     const label = document.createElement("label");
     const input = document.createElement("input");
     input.type = "checkbox";
@@ -101,21 +101,29 @@ function configureFilters(recipes, filters, language) {
     input.checked = selected.has(key);
     input.setAttribute("aria-controls", "catalogue");
     label.append(input, names[language]);
-    bases.append(label);
+    group.append(label);
   }
+}
+
+function configureFilters(recipes, filters, language) {
+  const text = labels[language];
+  renderOptions(bases, filters, language);
+  renderOptions(flavors, filters, language);
 
   function refresh() {
-    const active = selectedBases();
-    const matches = filterRecipes(recipes, filters.recipes, query.value, active);
-    reset.disabled = !query.value && !active.size;
+    const activeBases = selectedKeys(bases);
+    const activeFlavors = selectedKeys(flavors);
+    const matches = filterRecipes(recipes, filters.recipes, query.value, activeBases, activeFlavors);
+    reset.disabled = !query.value && !activeBases.size && !activeFlavors.size;
     updateResults(matches, text);
   }
 
   query.oninput = refresh;
   bases.onchange = refresh;
+  flavors.onchange = refresh;
   reset.onclick = () => {
     query.value = "";
-    for (const input of bases.querySelectorAll(":checked")) input.checked = false;
+    for (const input of search.querySelectorAll(":checked")) input.checked = false;
     refresh();
     query.focus();
   };

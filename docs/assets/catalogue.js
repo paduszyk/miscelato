@@ -11,13 +11,15 @@ export function searchRecipes(recipes, query) {
   );
 }
 
-export function filterRecipes(recipes, mappings, query, bases) {
-  const matches = searchRecipes(recipes, query);
-  if (!bases.size) return matches;
+function matchesAny(tags, selected) {
+  return !selected.size || tags.some(tag => selected.has(tag));
+}
 
-  return matches.filter(recipe =>
-    mappings[recipe.number].bases.some(base => bases.has(base))
-  );
+export function filterRecipes(recipes, mappings, query, bases, flavors = new Set()) {
+  return searchRecipes(recipes, query).filter(recipe => {
+    const tags = mappings[recipe.number];
+    return matchesAny(tags.bases, bases) && matchesAny(tags.flavors, flavors);
+  });
 }
 
 export function groupRecipes(recipes) {

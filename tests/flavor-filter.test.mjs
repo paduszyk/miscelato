@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { filterRecipes } from "../docs/assets/catalogue.js";
+import filters from "../docs/data/filters.json" with { type: "json" };
+import polish from "../docs/data/recipes.pl.json" with { type: "json" };
+import english from "../docs/data/recipes.en.json" with { type: "json" };
+
+for (const [language, recipes] of [["pl", polish], ["en", english]]) {
+  function numbers(bases, flavors, query = "") {
+    const matches = filterRecipes(recipes, filters.recipes, query, new Set(bases), new Set(flavors));
+    return matches.map(recipe => recipe.number);
+  }
+
+  test(`filterRecipes matches either flavor and counts each drink once (${language})`, () => {
+    assert.deepEqual(numbers([], ["sweet", "bitter"], "spritz"), [46, 47]);
+    assert.deepEqual(numbers([], ["sweet", "citrus"], "spritz"), [46, 48]);
+  });
+
+  test(`filterRecipes intersects bases, flavors and search (${language})`, () => {
+    assert.deepEqual(numbers(["gin", "vodka"], ["citrus"]), [5, 17, 26, 28, 41, 44]);
+    assert.deepEqual(numbers(["gin"], ["citrus", "sour"], "gimlet"), [5, 6, 41]);
+    assert.deepEqual(numbers(["gin"], ["dry"]), []);
+  });
+
+  test(`filterRecipes includes untagged drinks only without a flavor filter (${language})`, () => {
+    assert.deepEqual(numbers(["rum"], [], "mojito"), [52]);
+    assert.deepEqual(numbers(["rum"], Object.keys(filters.flavors), "mojito"), []);
+    assert.deepEqual(numbers(["liqueur"], ["sweet"], "amaretto"), []);
+  });
+}
