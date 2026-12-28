@@ -1,9 +1,14 @@
-import { groupRecipes, recipeDetails, searchRecipes, watercolorPath } from "./catalogue.js";
+import {
+  categoryOptions, groupRecipes, recipeDetails, searchRecipes, watercolorPath,
+} from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage } from "./language.js";
 
 const navigation = document.querySelector("nav");
 const search = document.querySelector("search");
 const query = search.querySelector("input");
+const categoryFilter = search.querySelector("select");
+const count = search.querySelector("output");
+const reset = search.querySelector("button");
 const status = document.querySelector('[role="status"]');
 const catalogue = document.querySelector("#catalogue");
 
@@ -75,12 +80,35 @@ function setLanguage(language) {
   document.querySelector("header p").textContent = text.menu;
   query.setAttribute("aria-label", text.search);
   query.placeholder = text.placeholder;
+  categoryFilter.setAttribute("aria-label", text.category);
+  reset.textContent = text.reset;
   document.querySelector("footer span").textContent = text.variant;
   document.querySelector("footer a").textContent = text.top;
 }
 
-function updateResults(recipes, text) {
-  const matches = searchRecipes(recipes, query.value);
+function configureFilters(recipes, groups, text) {
+  const selected = categoryFilter.value;
+  const options = categoryOptions(groups);
+  categoryFilter.replaceChildren(new Option(text.all, ""));
+  for (const [id, label] of options) {
+    categoryFilter.add(new Option(label, id));
+  }
+  if (options.has(selected)) categoryFilter.value = selected;
+
+  const refresh = () => updateResults(recipes, text, options.get(categoryFilter.value));
+  query.oninput = refresh;
+  categoryFilter.onchange = refresh;
+  reset.onclick = () => {
+    query.value = "";
+    categoryFilter.value = "";
+    refresh();
+    query.focus();
+  };
+  refresh();
+}
+
+function updateResults(recipes, text, category) {
+  const matches = searchRecipes(recipes, query.value, category);
   const ids = new Set(matches.map(recipe => `recipe-${recipe.number}`));
   for (const item of catalogue.querySelectorAll("li")) {
     item.hidden = !ids.has(item.id);
@@ -88,6 +116,8 @@ function updateResults(recipes, text) {
   for (const section of catalogue.children) {
     section.hidden = !section.querySelector("li:not([hidden])");
   }
+  count.value = text.count + matches.length;
+  reset.disabled = !query.value && !category;
   status.textContent = matches.length ? "" : text.noResults;
 }
 
@@ -122,7 +152,6 @@ async function loadCatalogue(language) {
   }
   catalogue.replaceChildren();
   search.hidden = true;
-  query.oninput = null;
   setLanguage(language);
   status.textContent = text.loading;
   try {
@@ -143,8 +172,7 @@ async function loadCatalogue(language) {
     }
     catalogue.replaceChildren(sections);
     search.hidden = false;
-    query.oninput = () => updateResults(recipes, text);
-    updateResults(recipes, text);
+    configureFilters(recipes, groups, text);
     if (position) {
       const item = document.getElementById(position.id);
       if (item && !item.hidden) window.scrollBy(0, item.getBoundingClientRect().top - position.top);

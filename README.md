@@ -10,9 +10,14 @@ defaults to Polish. You can still switch languages if storage is blocked.
 
 Search as you type to match part of a name, ingredient list, category or
 taste in the active language. Search ignores case, surrounding spaces and
-Polish diacritics. For example, `jalowcowy` matches `jałowcowy`. Switching
-languages keeps the query and searches the translated catalogue. Clear
-the field to restore all recipes without closing expanded rows.
+Polish diacritics. For example, `jalowcowy` matches `jałowcowy`.
+
+Choose a category to narrow the search. The count shows how many recipes
+match both controls. Switching languages keeps the category and reruns the
+query against the translated text. Each category uses its lowest recipe
+number as its identifier so the selection survives changes in file order.
+Choose **All categories** to keep only the text search, or **Reset filters**
+to clear both controls and return focus to search. Expanded rows stay open.
 
 Select a recipe row or focus it and press Enter or Space to enlarge its
 watercolor and show quantities,
@@ -103,7 +108,6 @@ error for the recipe request to check loading, empty and retry states.
 
 ## Roadmap
 
-Next, combine category filters with search and add a reset and result count.
-Finish with GitHub Actions
-running the local checks. Keep deployment disabled and pause for scope review
+Next, run the local checks in GitHub Actions.
+Keep deployment disabled and pause for scope review
 before planning the quiz, bar guides or browser-only personal recipes.

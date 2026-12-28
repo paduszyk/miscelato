@@ -29,12 +29,17 @@
         <a href="http://127.0.0.1:8000/miscelato/">http://127.0.0.1:8000/miscelato/</a>
       </div>
       <search hidden>
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"
-             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="10" cy="10" r="7"/>
-          <path d="m15 15 6 6"/>
-        </svg>
-        <input type="search" aria-controls="catalogue">
+        <div>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"
+               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="10" cy="10" r="7"/>
+            <path d="m15 15 6 6"/>
+          </svg>
+          <input id="query" type="search" aria-controls="catalogue">
+        </div>
+        <select id="category" aria-controls="catalogue"></select>
+        <output for="query category"></output>
+        <button type="button"></button>
       </search>
       <p role="status"></p>
       <noscript>
