@@ -1,0 +1,552 @@
+[
+  {
+    "number": 1,
+    "name": "Enzoni*",
+    "category": "Gin i winogrona",
+    "ingredients": "30 gin · 30 aperitivo · 20 cytryna · 5 agawa · 5 winogron",
+    "method": "Rozgnieć winogrona w shakerze. Dodaj resztę składników i lód. Wstrząsaj 12 sekund, a potem przecedź przez drobne sitko do niskiej szklanki z lodem.",
+    "taste": "słodko-gorzki",
+    "garnish": "Zielone winogrona",
+    "image": "enzoni"
+  },
+  {
+    "number": 2,
+    "name": "Lychee Enzoni*",
+    "category": "Gin i winogrona",
+    "ingredients": "30 gin · 25 aperitivo · 15 liczi · 20 cytryna · 5 winogron",
+    "method": "Rozgnieć winogrona w shakerze. Dodaj resztę składników i lód. Wstrząsaj 12 sekund, a potem przecedź przez drobne sitko do niskiej szklanki z lodem.",
+    "taste": "kwiatowy",
+    "garnish": "Zielone winogrona",
+    "image": "peach-enzoni"
+  },
+  {
+    "number": 3,
+    "name": "Peach Enzoni*",
+    "category": "Gin i winogrona",
+    "ingredients": "30 gin · 25 aperitivo · 15 brzoskwinia · 20 cytryna · 5 winogron",
+    "method": "Rozgnieć winogrona w shakerze. Dodaj resztę składników i lód. Wstrząsaj 12 sekund, a potem przecedź przez drobne sitko do niskiej szklanki z lodem.",
+    "taste": "soczysty",
+    "garnish": "Zielone winogrona",
+    "image": "peach-enzoni"
+  },
+  {
+    "number": 4,
+    "name": "Grape Gin Smash",
+    "category": "Gin i winogrona",
+    "ingredients": "45 gin · 20 cytryna · 10 agawa · 8 winogron",
+    "method": "Rozgnieć winogrona w shakerze. Dodaj resztę składników i lód. Wstrząsaj 12 sekund, a potem przecedź przez drobne sitko do niskiej szklanki z lodem.",
+    "taste": "jałowcowy",
+    "garnish": "Zielone winogrona",
+    "image": "grape-smash"
+  },
+  {
+    "number": 5,
+    "name": "Grape Gimlet*",
+    "category": "Gin i winogrona",
+    "ingredients": "40 gin · 15 limoncello · 20 cytryna · 6 winogron",
+    "method": "Rozgnieć winogrona w shakerze. Dodaj resztę składników i lód. Wstrząsaj 12 sekund, a potem przecedź przez drobne sitko do niskiej szklanki z lodem.",
+    "taste": "cytrynowy",
+    "garnish": "Spirala z cytryny",
+    "image": "grape-gimlet"
+  },
+  {
+    "number": 6,
+    "name": "Gimlet z cytryną*",
+    "category": "Gin i cytrusy",
+    "ingredients": "50 gin · 20 cytryna · 10 agawa",
+    "method": "Wstrząsaj składniki z lodem przez 12 sekund. Przecedź do schłodzonego kieliszka koktajlowego. Podawaj bez lodu.",
+    "taste": "kwaśny",
+    "garnish": "Spirala z cytryny",
+    "image": "gimlet"
+  },
+  {
+    "number": 7,
+    "name": "Italian Gin Sour",
+    "category": "Gin i cytrusy",
+    "ingredients": "40 gin · 20 limoncello · 20 cytryna · 10 aperitivo",
+    "method": "Wstrząsaj składniki z lodem przez 12 sekund. Przecedź do schłodzonego kieliszka koktajlowego. Podawaj bez lodu.",
+    "taste": "ziołowy",
+    "garnish": "Spirala z cytryny",
+    "image": "sidecar"
+  },
+  {
+    "number": 8,
+    "name": "Aperitivo Gin Sour",
+    "category": "Gin i cytrusy",
+    "ingredients": "40 gin · 25 aperitivo · 20 cytryna · 5 agawa",
+    "method": "Wstrząsaj składniki z lodem przez 12 sekund. Przecedź do schłodzonego kieliszka koktajlowego. Podawaj bez lodu.",
+    "taste": "lekko gorzki",
+    "garnish": "Skórka pomarańczy",
+    "image": "sidecar"
+  },
+  {
+    "number": 9,
+    "name": "Tropical Gin Sour",
+    "category": "Gin i cytrusy",
+    "ingredients": "40 gin · 20 Passoã · 20 cytryna · 10 liczi",
+    "method": "Wstrząsaj składniki z lodem przez 12 sekund. Przecedź do schłodzonego kieliszka koktajlowego. Podawaj bez lodu.",
+    "taste": "egzotyczny",
+    "garnish": "Spirala z cytryny",
+    "image": "pink-lady"
+  },
+  {
+    "number": 10,
+    "name": "Pink Lady z grenadiną*",
+    "category": "Gin i cytrusy",
+    "ingredients": "45 gin · 20 cytryna · 10 grenadina · 10 koniak",
+    "method": "Wstrząsaj składniki z lodem przez 12 sekund. Przecedź do schłodzonego kieliszka koktajlowego. Podawaj bez lodu.",
+    "taste": "owocowy",
+    "garnish": "Plaster cytryny",
+    "image": "pink-lady"
+  },
+  {
+    "number": 11,
+    "name": "Bitter Sidecar*",
+    "category": "Koniak i whiskey",
+    "ingredients": "45 koniak · 20 aperitivo · 20 cytryna · 10 pomarańcza · 5 agawa",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Drinki z koniakiem przecedź do schłodzonego kieliszka, a te z whiskey do niskiej szklanki z lodem.",
+    "taste": "gorzka pomarańcza",
+    "garnish": "Skórka pomarańczy",
+    "image": "sidecar"
+  },
+  {
+    "number": 12,
+    "name": "Peach Sidecar*",
+    "category": "Koniak i whiskey",
+    "ingredients": "45 koniak · 20 brzoskwinia · 20 cytryna",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Drinki z koniakiem przecedź do schłodzonego kieliszka, a te z whiskey do niskiej szklanki z lodem.",
+    "taste": "aksamitny",
+    "garnish": "Skórka pomarańczy",
+    "image": "gimlet"
+  },
+  {
+    "number": 13,
+    "name": "Whiskey Sour*",
+    "category": "Koniak i whiskey",
+    "ingredients": "50 whiskey · 25 cytryna · 10 agawa",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Drinki z koniakiem przecedź do schłodzonego kieliszka, a te z whiskey do niskiej szklanki z lodem.",
+    "taste": "kwaskowy",
+    "garnish": "Plaster cytryny",
+    "image": "whiskey-sour"
+  },
+  {
+    "number": 14,
+    "name": "Peach Whiskey Sour",
+    "category": "Koniak i whiskey",
+    "ingredients": "45 whiskey · 20 brzoskwinia · 20 cytryna · 5 agawa",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Drinki z koniakiem przecedź do schłodzonego kieliszka, a te z whiskey do niskiej szklanki z lodem.",
+    "taste": "brzoskwiniowy",
+    "garnish": "Ciemne winogrona",
+    "image": "orchard"
+  },
+  {
+    "number": 15,
+    "name": "Bitter Gold",
+    "category": "Koniak i whiskey",
+    "ingredients": "40 whiskey · 25 aperitivo · 20 cytryna · 5 agawa",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Drinki z koniakiem przecedź do schłodzonego kieliszka, a te z whiskey do niskiej szklanki z lodem.",
+    "taste": "wytrawny w smaku",
+    "garnish": "Skórka pomarańczy",
+    "image": "bitter-gold"
+  },
+  {
+    "number": 16,
+    "name": "Lychee Martini",
+    "category": "Wódka i likiery",
+    "ingredients": "45 wódka · 25 liczi · 15 cytryna",
+    "method": "Wstrząsaj składniki z dużą ilością lodu przez 12–15 sekund. Przecedź do schłodzonego kieliszka koktajlowego bez lodu.",
+    "taste": "delikatny, kwiatowy",
+    "garnish": "Ciemne winogrona",
+    "image": "lychee-martini"
+  },
+  {
+    "number": 17,
+    "name": "Lemon Drop*",
+    "category": "Wódka i likiery",
+    "ingredients": "40 wódka · 25 limoncello · 20 cytryna · 5 agawa",
+    "method": "Wstrząsaj składniki z dużą ilością lodu przez 12–15 sekund. Przecedź do schłodzonego kieliszka koktajlowego bez lodu.",
+    "taste": "intensywnie cytrynowy",
+    "garnish": "Spirala z cytryny",
+    "image": "gimlet"
+  },
+  {
+    "number": 18,
+    "name": "Passion Orange",
+    "category": "Wódka i likiery",
+    "ingredients": "40 wódka · 20 Passoã · 40 pomarańcza · 10 cytryna",
+    "method": "Wstrząsaj składniki z dużą ilością lodu przez 12–15 sekund. Przecedź do schłodzonego kieliszka koktajlowego bez lodu.",
+    "taste": "słodko-kwaśny",
+    "garnish": "Półplaster pomarańczy",
+    "image": "sidecar"
+  },
+  {
+    "number": 19,
+    "name": "Peach & Lychee",
+    "category": "Wódka i likiery",
+    "ingredients": "35 wódka · 15 brzoskwinia · 15 liczi · 20 cytryna",
+    "method": "Wstrząsaj składniki z dużą ilością lodu przez 12–15 sekund. Przecedź do schłodzonego kieliszka koktajlowego bez lodu.",
+    "taste": "perfumowany",
+    "garnish": "Ciemne winogrona",
+    "image": "lychee-martini"
+  },
+  {
+    "number": 20,
+    "name": "Pink Lemon",
+    "category": "Wódka i likiery",
+    "ingredients": "35 wódka · 15 limoncello · 20 cytryna · 5 grenadina",
+    "method": "Wstrząsaj składniki z dużą ilością lodu przez 12–15 sekund. Przecedź do schłodzonego kieliszka koktajlowego bez lodu.",
+    "taste": "cierpki, owocowy",
+    "garnish": "Plaster cytryny",
+    "image": "pink-lady"
+  },
+  {
+    "number": 21,
+    "name": "Agave Daiquiri*",
+    "category": "Rum i kokos",
+    "ingredients": "50 rum · 20 cytryna · 10 agawa",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Przecedź do kieliszka bez lodu.",
+    "taste": "rześki",
+    "garnish": "Spirala z cytryny",
+    "image": "gimlet"
+  },
+  {
+    "number": 22,
+    "name": "Rum & Grenadine",
+    "category": "Rum i kokos",
+    "ingredients": "45 rum · 35 pomarańcza · 15 cytryna · 10 grenadina",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Przecedź do kieliszka bez lodu.",
+    "taste": "słodko-kwaśny",
+    "garnish": "Plaster cytryny",
+    "image": "sidecar"
+  },
+  {
+    "number": 23,
+    "name": "Caribbean Sour",
+    "category": "Rum i kokos",
+    "ingredients": "35 rum · 20 Malibu · 15 Passoã · 25 cytryna",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Podaj w niskiej szklance ze świeżym lodem.",
+    "taste": "kokos i marakuja",
+    "garnish": "Plaster cytryny",
+    "image": "whiskey-sour"
+  },
+  {
+    "number": 24,
+    "name": "Coconut Blossom",
+    "category": "Rum i kokos",
+    "ingredients": "30 rum · 25 Malibu · 15 liczi · 20 cytryna",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Podaj w niskiej szklance ze świeżym lodem.",
+    "taste": "kwiatowy, słodki",
+    "garnish": "Zielone winogrona",
+    "image": "grape-smash"
+  },
+  {
+    "number": 25,
+    "name": "Caribbean Sunset",
+    "category": "Rum i kokos",
+    "ingredients": "35 rum · 25 aperitivo · 60 pomarańcza · 15 cytryna",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Podaj w niskiej szklance ze świeżym lodem.",
+    "taste": "owocowy z goryczką",
+    "garnish": "Półplaster pomarańczy",
+    "image": "garibaldi"
+  },
+  {
+    "number": 26,
+    "name": "Screwdriver",
+    "category": "Wysokie szklanki",
+    "ingredients": "40 wódka · 100 pomarańcza",
+    "method": "Napełnij wysoką szklankę kostkami lodu. Wlej składniki i zamieszaj. Jeśli przepis zawiera grenadinę, dolej ją powoli na końcu i już nie mieszaj.",
+    "taste": "pomarańczowy",
+    "garnish": "Półplaster pomarańczy",
+    "image": "screwdriver"
+  },
+  {
+    "number": 27,
+    "name": "Garibaldi*",
+    "category": "Wysokie szklanki",
+    "ingredients": "45 aperitivo · 120 pomarańcza",
+    "method": "Napełnij wysoką szklankę kostkami lodu. Wlej składniki i zamieszaj. Jeśli przepis zawiera grenadinę, dolej ją powoli na końcu i już nie mieszaj.",
+    "taste": "słodko-gorzki",
+    "garnish": "Półplaster pomarańczy",
+    "image": "garibaldi"
+  },
+  {
+    "number": 28,
+    "name": "Gin Garibaldi*",
+    "category": "Wysokie szklanki",
+    "ingredients": "30 gin · 30 aperitivo · 90 pomarańcza · 10 cytryna",
+    "method": "Napełnij wysoką szklankę kostkami lodu. Wlej składniki i zamieszaj. Jeśli przepis zawiera grenadinę, dolej ją powoli na końcu i już nie mieszaj.",
+    "taste": "ziołowo-cytrusowy",
+    "garnish": "Półplaster pomarańczy",
+    "image": "screwdriver"
+  },
+  {
+    "number": 29,
+    "name": "Malibu Sunrise",
+    "category": "Wysokie szklanki",
+    "ingredients": "40 Malibu · 15 rum · 100 pomarańcza · 10 grenadina",
+    "method": "Napełnij wysoką szklankę kostkami lodu. Wlej składniki i zamieszaj. Jeśli przepis zawiera grenadinę, dolej ją powoli na końcu i już nie mieszaj.",
+    "taste": "kokosowy",
+    "garnish": "Półplaster pomarańczy",
+    "image": "sunrise"
+  },
+  {
+    "number": 30,
+    "name": "Sex on the Beach*",
+    "category": "Wysokie szklanki",
+    "ingredients": "35 wódka · 15 brzoskwinia · 70 pomarańcza · 15 Passoã · 5 grenadina",
+    "method": "Napełnij wysoką szklankę kostkami lodu. Wlej składniki i zamieszaj. Jeśli przepis zawiera grenadinę, dolej ją powoli na końcu i już nie mieszaj.",
+    "taste": "słodki, tropikalny",
+    "garnish": "Półplaster pomarańczy",
+    "image": "beach"
+  },
+  {
+    "number": 31,
+    "name": "French Orchard",
+    "category": "Z winnej kiści",
+    "ingredients": "40 koniak · 20 brzoskwinia · 20 cytryna · 4 winogrona",
+    "method": "Lekko rozgnieć winogrona. Dodaj pozostałe składniki i lód, wstrząsaj 12 sekund. Przecedź przez drobne sitko do niskiej szklanki z lodem.",
+    "taste": "brzoskwiniowy",
+    "garnish": "Ciemne winogrona",
+    "image": "orchard"
+  },
+  {
+    "number": 32,
+    "name": "Cognac & Grapes",
+    "category": "Z winnej kiści",
+    "ingredients": "45 koniak · 15 cytryna · 15 pomarańcza · 5 agawa · 8 winogron",
+    "method": "Lekko rozgnieć winogrona. Dodaj pozostałe składniki i lód, wstrząsaj 12 sekund. Przecedź przez drobne sitko do niskiej szklanki z lodem.",
+    "taste": "winny",
+    "garnish": "Ciemne winogrona",
+    "image": "orchard"
+  },
+  {
+    "number": 33,
+    "name": "Grape Whiskey Smash",
+    "category": "Z winnej kiści",
+    "ingredients": "40 whiskey · 15 aperitivo · 20 cytryna · 5 agawa · 6 winogron",
+    "method": "Lekko rozgnieć winogrona. Dodaj pozostałe składniki i lód, wstrząsaj 12 sekund. Przecedź przez drobne sitko do niskiej szklanki z lodem.",
+    "taste": "lekko cierpki",
+    "garnish": "Ciemne winogrona",
+    "image": "orchard"
+  },
+  {
+    "number": 34,
+    "name": "Grape Rum Daiquiri*",
+    "category": "Z winnej kiści",
+    "ingredients": "45 rum · 20 cytryna · 5 agawa · 8 winogron",
+    "method": "Lekko rozgnieć winogrona. Dodaj pozostałe składniki i lód, wstrząsaj 12 sekund. Przecedź przez drobne sitko do niskiej szklanki z lodem.",
+    "taste": "soczysty",
+    "garnish": "Plaster cytryny",
+    "image": "whiskey-sour"
+  },
+  {
+    "number": 35,
+    "name": "Lychee & Vine",
+    "category": "Z winnej kiści",
+    "ingredients": "35 wódka · 20 liczi · 15 cytryna · 6 winogron",
+    "method": "Lekko rozgnieć winogrona. Dodaj pozostałe składniki i lód, wstrząsaj 12 sekund. Przecedź przez drobne sitko do niskiej szklanki z lodem.",
+    "taste": "kwiatowy",
+    "garnish": "Zielone winogrona",
+    "image": "grape-smash"
+  },
+  {
+    "number": 36,
+    "name": "New York Sour",
+    "category": "Sour z pianką",
+    "ingredients": "50 whiskey · 25 cytryna · 15 syrop cukrowy · 15 białko · 20 czerwone wytrawne wino",
+    "method": "Wino zostaw na koniec. Pozostałe składniki wstrząsaj 10 sekund bez lodu, potem 12 sekund z lodem. Przecedź do niskiej szklanki z lodem. Białko jest opcjonalne. Wino wlewaj powoli po wypukłej stronie łyżeczki. Nie mieszaj.",
+    "taste": "winny finisz",
+    "garnish": "Ciemne winogrona",
+    "image": "new-york-sour"
+  },
+  {
+    "number": 37,
+    "name": "Aperol Sour",
+    "category": "Sour z pianką",
+    "ingredients": "60 Aperol · 30 cytryna · 10 agawa · 20 białko",
+    "method": "Wino zostaw na koniec. Pozostałe składniki wstrząsaj 10 sekund bez lodu, potem 12 sekund z lodem. Przecedź do niskiej szklanki z lodem. Białko jest opcjonalne.",
+    "taste": "słodko-gorzki",
+    "garnish": "Skórka pomarańczy",
+    "image": "peach-enzoni"
+  },
+  {
+    "number": 38,
+    "name": "Aperol Gin Sour",
+    "category": "Sour z pianką",
+    "ingredients": "40 Aperol · 30 gin · 25 cytryna · 5 agawa · 15 białko",
+    "method": "Wino zostaw na koniec. Pozostałe składniki wstrząsaj 10 sekund bez lodu, potem 12 sekund z lodem. Przecedź do niskiej szklanki z lodem. Białko jest opcjonalne.",
+    "taste": "ziołowy",
+    "garnish": "Skórka pomarańczy",
+    "image": "bitter-gold"
+  },
+  {
+    "number": 39,
+    "name": "Amaretto Sour",
+    "category": "Sour z pianką",
+    "ingredients": "45 amaretto · 20 whiskey · 25 cytryna · 15 białko",
+    "method": "Wino zostaw na koniec. Pozostałe składniki wstrząsaj 10 sekund bez lodu, potem 12 sekund z lodem. Przecedź do niskiej szklanki z lodem. Białko jest opcjonalne.",
+    "taste": "migdałowy",
+    "garnish": "Plaster cytryny",
+    "image": "pisco-sour"
+  },
+  {
+    "number": 40,
+    "name": "Pisco Sour",
+    "category": "Sour z pianką",
+    "ingredients": "60 pisco · 25 limonka · 20 syrop cukrowy · 15 białko",
+    "method": "Wino zostaw na koniec. Pozostałe składniki wstrząsaj 10 sekund bez lodu, potem 12 sekund z lodem. Przecedź do niskiej szklanki z lodem. Białko jest opcjonalne.",
+    "taste": "rześki",
+    "garnish": "Plaster cytryny",
+    "image": "pisco-sour"
+  },
+  {
+    "number": 41,
+    "name": "Gimlet",
+    "category": "Klasyki w kieliszku",
+    "ingredients": "60 gin · 20 limonka · 15 syrop cukrowy",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Przecedź przez drobne sitko do schłodzonego kieliszka koktajlowego. Enzoni podaj w niskiej szklance ze świeżym lodem.",
+    "taste": "limonkowy",
+    "garnish": "Spirala z cytryny",
+    "image": "gimlet"
+  },
+  {
+    "number": 42,
+    "name": "Sidecar",
+    "category": "Klasyki w kieliszku",
+    "ingredients": "50 koniak · 20 triple sec · 20 cytryna",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Przecedź przez drobne sitko do schłodzonego kieliszka koktajlowego. Enzoni podaj w niskiej szklance ze świeżym lodem.",
+    "taste": "pomarańczowy",
+    "garnish": "Skórka pomarańczy",
+    "image": "sidecar"
+  },
+  {
+    "number": 43,
+    "name": "Daiquiri",
+    "category": "Klasyki w kieliszku",
+    "ingredients": "60 biały rum · 25 limonka · 15 syrop cukrowy",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Przecedź przez drobne sitko do schłodzonego kieliszka koktajlowego. Enzoni podaj w niskiej szklance ze świeżym lodem.",
+    "taste": "lekko kwaśny",
+    "garnish": "Spirala z cytryny",
+    "image": "gimlet"
+  },
+  {
+    "number": 44,
+    "name": "White Lady",
+    "category": "Klasyki w kieliszku",
+    "ingredients": "40 gin · 30 triple sec · 20 cytryna",
+    "method": "Wstrząsaj z lodem przez 12 sekund. Przecedź przez drobne sitko do schłodzonego kieliszka koktajlowego. Enzoni podaj w niskiej szklance ze świeżym lodem.",
+    "taste": "cytrusowy",
+    "garnish": "Spirala z cytryny",
+    "image": "gimlet"
+  },
+  {
+    "number": 45,
+    "name": "Enzoni z Campari",
+    "category": "Klasyki w kieliszku",
+    "ingredients": "30 gin · 30 Campari · 20 cytryna · 15 syrop cukrowy · 5 winogron",
+    "method": "Rozgnieć winogrona w shakerze. Wstrząsaj z lodem przez 12 sekund. Przecedź przez drobne sitko do schłodzonego kieliszka koktajlowego. Enzoni podaj w niskiej szklance ze świeżym lodem.",
+    "taste": "wyraźnie gorzki",
+    "garnish": "Zielone winogrona",
+    "image": "enzoni"
+  },
+  {
+    "number": 46,
+    "name": "Aperol Spritz",
+    "category": "Z prosecco",
+    "ingredients": "90 prosecco · 60 Aperol · 30 woda gazowana",
+    "method": "Do spritzów napełnij duży kieliszek do wina lodem. Wlej schłodzone prosecco, dodaj aperitif lub likier i dopełnij wodą gazowaną. Delikatnie zamieszaj.",
+    "taste": "słodko-gorzki",
+    "garnish": "Półplaster pomarańczy",
+    "image": "aperol-spritz"
+  },
+  {
+    "number": 47,
+    "name": "Campari Spritz",
+    "category": "Z prosecco",
+    "ingredients": "90 prosecco · 60 Campari · 30 woda gazowana",
+    "method": "Do spritzów napełnij duży kieliszek do wina lodem. Wlej schłodzone prosecco, dodaj aperitif lub likier i dopełnij wodą gazowaną. Delikatnie zamieszaj.",
+    "taste": "wyraźnie gorzki",
+    "garnish": "Skórka pomarańczy",
+    "image": "aperol-spritz"
+  },
+  {
+    "number": 48,
+    "name": "Limoncello Spritz",
+    "category": "Z prosecco",
+    "ingredients": "90 prosecco · 45 limoncello · 30 woda gazowana",
+    "method": "Do spritzów napełnij duży kieliszek do wina lodem. Wlej schłodzone prosecco, dodaj aperitif lub likier i dopełnij wodą gazowaną. Delikatnie zamieszaj.",
+    "taste": "cytrynowy",
+    "garnish": "Spirala z cytryny",
+    "image": "limoncello-spritz"
+  },
+  {
+    "number": 49,
+    "name": "Bellini",
+    "category": "Z prosecco",
+    "ingredients": "100 prosecco · 50 purée z białej brzoskwini",
+    "method": "Do schłodzonego kieliszka wlej purée lub sok, powoli dolej prosecco i lekko zamieszaj. Podaj bez lodu.",
+    "taste": "brzoskwiniowy",
+    "garnish": "Zielone winogrona",
+    "image": "bellini"
+  },
+  {
+    "number": 50,
+    "name": "Mimosa",
+    "category": "Z prosecco",
+    "ingredients": "75 prosecco · 75 pomarańcza",
+    "method": "Do schłodzonego kieliszka wlej purée lub sok, powoli dolej prosecco i lekko zamieszaj. Podaj bez lodu.",
+    "taste": "pomarańczowy",
+    "garnish": "Półplaster pomarańczy",
+    "image": "bellini"
+  },
+  {
+    "number": 51,
+    "name": "Gin Basil Smash",
+    "category": "Bazylia i mięta",
+    "ingredients": "60 ml ginu, 25 ml soku z cytryny, 15 ml syropu cukrowego, 12 liści bazylii",
+    "method": "Ugnieć bazylię z sokiem. Dodaj gin, syrop i lód. Wstrząśnij i podwójnie przecedź na lód do niskiej szklanki.",
+    "taste": "",
+    "garnish": "",
+    "image": "basil-smash"
+  },
+  {
+    "number": 52,
+    "name": "Mojito",
+    "category": "Bazylia i mięta",
+    "ingredients": "50 ml białego rumu, 25 ml soku z limonki, 15 ml syropu cukrowego, 8 liści mięty, 50 ml wody gazowanej",
+    "method": "W wysokiej szklance ugnieć miętę z syropem. Dodaj sok, rum i lód. Dolej wodę i delikatnie zamieszaj.",
+    "taste": "",
+    "garnish": "",
+    "image": "mojito"
+  },
+  {
+    "number": 53,
+    "name": "Mint Julep",
+    "category": "Bazylia i mięta",
+    "ingredients": "60 ml bourbonu, 10 ml syropu cukrowego, 8 liści mięty, kruszony lód",
+    "method": "W kubku lub niskiej szklance przyciśnij miętę do dna z syropem. Dodaj bourbon i lód. Mieszaj, aż szkło się schłodzi.",
+    "taste": "",
+    "garnish": "",
+    "image": "mint-julep"
+  },
+  {
+    "number": 54,
+    "name": "Whiskey Smash",
+    "category": "Bazylia i mięta",
+    "ingredients": "50 ml whiskey, pół cytryny w kawałkach, 15 ml syropu cukrowego, 6 liści mięty",
+    "method": "Ugnieć cytrynę w shakerze. Dodaj miętę, whiskey, syrop i lód. Wstrząśnij i przecedź do niskiej szklanki na świeży lód.",
+    "taste": "",
+    "garnish": "",
+    "image": "whiskey-smash"
+  },
+  {
+    "number": 55,
+    "name": "Southside",
+    "category": "Bazylia i mięta",
+    "ingredients": "60 ml ginu, 25 ml soku z limonki, 15 ml syropu cukrowego, 6 liści mięty",
+    "method": "Wstrząśnij wszystkie składniki z lodem. Podwójnie przecedź do schłodzonego kieliszka coupe. Udekoruj listkiem mięty.",
+    "taste": "",
+    "garnish": "",
+    "image": "southside"
+  }
+]

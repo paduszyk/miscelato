@@ -14,20 +14,33 @@ illustration visible and support keyboard navigation on small and large screens.
 The read-only source is `Miscelato-recipes.zip`. Read its README before
 importing. Keep the archive and any extracted source outside this repository.
 
-- Import `data/recipes.pl.json` and `data/recipes.en.json` unchanged into
-  `docs/data/`. Pair translations by integer `number` (initially 1–55).
-  Names and array positions can differ.
-- Preserve the trailing `*` marking a variation on a classic. Keep ingredient
-  text, middle dots, counts and explicit units intact. Liquids default to
-  millilitres per serving. Use the supplied serving and variation guidance.
-  Never invent translations, quantities or structured ingredient data.
-- Both languages share the same `image` key for a recipe. The export maps
-  55 recipes to 25 watercolors. Reuse is intentional. Import only referenced
-  originals from `artwork/cocktails/<image>.webp`.
+The [Polish](docs/data/recipes.pl.json) and [English](docs/data/recipes.en.json)
+catalogues are byte-for-byte copies of the files with the same names in the
+archive’s `data/` directory. Each is a JSON array of 55 recipes. Pair them by
+`number` because names and array positions can differ.
+
+| Field | Meaning |
+| --- | --- |
+| `number` | Stable integer identifier shared across languages, initially 1–55. |
+| `name` | Recipe name. A trailing `*` marks a variation on a classic. |
+| `category` | Localized category label. |
+| `ingredients` | Display text, usually separated by middle dots (`·`). Liquids default to millilitres per serving. |
+| `method` | Preparation instructions, including glassware where supplied. |
+| `taste` | Localized description of the flavor. |
+| `garnish` | Finishing touch for the drink. |
+| `image` | Shared filename stem for `artwork/cocktails/<image>.webp` in the export. |
+
+In both languages, recipes 51–55 use commas between ingredients and supply
+empty strings for `taste` and `garnish`. Keep both fields present.
+
+Preserve the ingredient text, counts and explicit units. Use the supplied
+serving and variation guidance. Never invent translations, quantities or
+structured ingredient data. The 55 pairs intentionally share 25 watercolors.
+Import only referenced originals in the artwork step.
 
 ## Development
 
-This first commit contains documentation only. The site will use native
+The site will use native
 HTML, CSS, ES modules and JSON under `docs/`, with relative paths for GitHub
 Pages project URLs. It will require no build, framework, CDN or runtime
 dependency.
@@ -44,7 +57,7 @@ and English as each language becomes available.
 
 ## Roadmap
 
-After documentation, import the catalogue and add integrity tests. Then
+Next, add integrity tests for the bilingual catalogue. Then
 deliver the Polish list, language switching, recipe details, watercolors,
 search and category filters in separate commits. Finish with GitHub Actions
 running the local checks. Keep deployment disabled and pause for scope review
