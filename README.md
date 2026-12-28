@@ -1,7 +1,8 @@
 # Miscelato
 
-Miscelato will be a bilingual Polish and English cocktail catalogue. Readers
-will be able to browse 55 cocktails, search by name, ingredient, category or
+Miscelato currently lists 55 cocktails in Polish, grouped by category.
+Each entry shows its number, name and taste when supplied. English navigation
+is planned. Readers will be able to search by name, ingredient, category or
 taste, and filter by category. Switching languages will keep the same recipe
 open. Miscelato will remember the language choice and default to Polish.
 
@@ -40,12 +41,11 @@ Import only referenced originals in the artwork step.
 
 ## Development
 
-The site will use native
-HTML, CSS, ES modules and JSON under `docs/`, with relative paths for GitHub
-Pages project URLs. It will require no build, framework, CDN or runtime
+The site uses native HTML, CSS, ES modules and JSON under `docs/`, with
+relative paths for GitHub Pages project URLs. It requires no build, framework, CDN or runtime
 dependency.
 
-Once the site exists, preview it from the repository root with
+Preview the site from the repository root with
 `python3 -m http.server 8000 --bind 127.0.0.1` and open
 [the local catalogue](http://127.0.0.1:8000/docs/). The nested URL helps
 catch links that assume the site lives at the server root.
@@ -56,13 +56,14 @@ language contains every number from 1 to 55 exactly once, that all fields
 follow the rules above and that paired image keys match regardless of order.
 
 Follow [AGENTS.md](AGENTS.md) for the one-commit workflow. Run
-`node --check docs/assets/app.js` once the script exists. Check visible
+`node --check docs/assets/app.js` to check the entry script. Check visible
 changes at narrow and wide widths in Polish and English as each language
-becomes available.
+becomes available. Simulate a delayed response, an empty array and an HTTP
+error for the recipe request to check loading, empty and retry states.
 
 ## Roadmap
 
-Next, deliver the Polish list, language switching, recipe details, watercolors,
+Next, deliver language switching, recipe details, watercolors,
 search and category filters in separate commits. Finish with GitHub Actions
 running the local checks. Keep deployment disabled and pause for scope review
 before planning the quiz, bar guides or browser-only personal recipes.

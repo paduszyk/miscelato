@@ -1,0 +1,154 @@
+:root {
+  --wine: #8d2937;
+  --rule: #d7bfac;
+  color: #33231f;
+  background: #fcf7ed;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+body {
+  max-width: 70rem;
+  margin: auto;
+  padding: clamp(1.5rem, 4vw, 3rem) 5vw;
+}
+
+header {
+  text-align: center;
+  color: var(--wine);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: clamp(3.8rem, 10vw, 6.8rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  padding-right: 0.06em;
+}
+
+header p, h2, li span {
+  font: 600 0.8rem/1.5 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--wine);
+}
+
+header p {
+  margin-top: 1rem;
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+}
+
+header p, h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+header p::before, header p::after, h2::after {
+  content: "";
+  height: 1px;
+  background: var(--rule);
+  flex: 0 1 4rem;
+}
+
+h2::before {
+  content: "";
+  width: 0.48rem;
+  height: 0.48rem;
+  background: currentColor;
+  transform: rotate(45deg);
+  flex: none;
+  margin-left: 0.15rem;
+}
+
+h2::after {
+  flex: 1;
+}
+
+#catalogue {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 7%;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.75rem;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  overflow-wrap: anywhere;
+}
+
+li + li {
+  border-top: 1px dotted var(--rule);
+}
+
+li span {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.2;
+}
+
+li p {
+  margin-left: 1rem;
+  text-align: right;
+  font-style: italic;
+  color: #705b50;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--rule);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+}
+
+a {
+  color: var(--wine);
+  text-underline-offset: 0.2em;
+}
+
+[role="status"], noscript {
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+body:has(#catalogue:empty) footer {
+  display: none;
+}
+
+@media (max-width: 56rem) {
+  #catalogue {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  li p {
+    grid-column: 2 / -1;
+    margin: 0.2rem 0 0;
+    text-align: left;
+  }
+}
