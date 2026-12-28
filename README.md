@@ -50,15 +50,19 @@ Once the site exists, preview it from the repository root with
 [the local catalogue](http://127.0.0.1:8000/docs/). The nested URL helps
 catch links that assume the site lives at the server root.
 
-Follow [AGENTS.md](AGENTS.md) for the one-commit workflow. Use Node.js 24
-for `node --test` once tests exist and `node --check docs/assets/app.js` once
-the script exists. Check visible changes at narrow and wide widths in Polish
-and English as each language becomes available.
+Run `node --test` from the repository root with Node.js 24. The built-in
+test runner needs no dependency installation. The tests check that each
+language contains every number from 1 to 55 exactly once, that all fields
+follow the rules above and that paired image keys match regardless of order.
+
+Follow [AGENTS.md](AGENTS.md) for the one-commit workflow. Run
+`node --check docs/assets/app.js` once the script exists. Check visible
+changes at narrow and wide widths in Polish and English as each language
+becomes available.
 
 ## Roadmap
 
-Next, add integrity tests for the bilingual catalogue. Then
-deliver the Polish list, language switching, recipe details, watercolors,
+Next, deliver the Polish list, language switching, recipe details, watercolors,
 search and category filters in separate commits. Finish with GitHub Actions
 running the local checks. Keep deployment disabled and pause for scope review
 before planning the quiz, bar guides or browser-only personal recipes.
