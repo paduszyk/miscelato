@@ -8,8 +8,11 @@ language choice in local storage under
 `miscelato.language`. A missing, unsupported or inaccessible preference
 defaults to Polish. You can still switch languages if storage is blocked.
 
-Readers will be able to search by name, ingredient, category or taste,
-and filter by category.
+Search as you type to match part of a name, ingredient list, category or
+taste in the active language. Search ignores case, surrounding spaces and
+Polish diacritics. For example, `jalowcowy` matches `jałowcowy`. Switching
+languages keeps the query and searches the translated catalogue. Clear
+the field to restore all recipes without closing expanded rows.
 
 Select a recipe row or focus it and press Enter or Space to enlarge its
 watercolor and show quantities,
@@ -83,6 +86,7 @@ error for the recipe request to check loading, empty and retry states.
 
 ## Roadmap
 
-Next, deliver search and category filters in separate commits. Finish with GitHub Actions
+Next, combine category filters with search and add a reset and result count.
+Finish with GitHub Actions
 running the local checks. Keep deployment disabled and pause for scope review
 before planning the quiz, bar guides or browser-only personal recipes.

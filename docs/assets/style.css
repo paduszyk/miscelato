@@ -15,7 +15,7 @@ body {
 header {
   text-align: center;
   color: var(--wine);
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 2rem;
 }
 
 h1, h2, h3, p, ul {
@@ -70,6 +70,39 @@ h2::before {
 
 h2::after {
   flex: 1;
+}
+
+search:not([hidden]) {
+  position: relative;
+  max-width: 32rem;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+  color: var(--wine);
+}
+
+search svg {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+input[type="search"] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.875rem 0.75rem 0.875rem 3rem;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  background: #fffcf6;
+  color: inherit;
+  font: 1rem/1.35 Georgia, serif;
+  scroll-margin-top: 3.25rem;
+  outline-color: var(--wine);
+}
+
+input::placeholder {
+  color: #705b50;
+  opacity: 1;
 }
 
 #catalogue {
@@ -149,7 +182,7 @@ details[open] h3::after {
   transform: rotate(225deg);
 }
 
-li + li {
+li:not([hidden]) ~ li {
   border-top: 1px dotted var(--rule);
 }
 
@@ -214,7 +247,7 @@ a {
   font-size: 1.25rem;
 }
 
-body:has(#catalogue:empty) footer {
+body:not(:has(#catalogue section:not([hidden]))) footer {
   display: none;
 }
 

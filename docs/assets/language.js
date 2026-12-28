@@ -2,6 +2,9 @@ export const labels = {
   pl: {
     language: "Język",
     menu: "Karta drinków",
+    search: "Szukaj",
+    placeholder: "Szukaj nazwy, składnika lub smaku…",
+    noResults: "Brak wyników.",
     loading: "Wczytywanie…",
     empty: "Brak przepisów w katalogu.",
     error: "Nie udało się odczytać karty.",
@@ -17,6 +20,9 @@ export const labels = {
   en: {
     language: "Language",
     menu: "Cocktail menu",
+    search: "Search",
+    placeholder: "Search by name, ingredient or flavour…",
+    noResults: "No results.",
     loading: "Loading…",
     empty: "No recipes in the catalogue.",
     error: "Could not load the menu.",

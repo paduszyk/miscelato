@@ -1,3 +1,16 @@
+function normalizeText(text) {
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ł", "l");
+}
+
+export function searchRecipes(recipes, query) {
+  const term = normalizeText(query.trim());
+  if (!term) return recipes;
+
+  return recipes.filter(({ name, ingredients, category, taste }) =>
+    [name, ingredients, category, taste].some(field => normalizeText(field).includes(term))
+  );
+}
+
 export function groupRecipes(recipes) {
   if (!Array.isArray(recipes)) {
     throw new TypeError("Expected an array of recipes.");
