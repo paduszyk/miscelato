@@ -64,6 +64,30 @@ The menu, language label, loading message, recipe labels and notes in
 differs by language. Preserve each version as supplied. The empty state refers to
 the catalogue itself, and the error message offers a retry button.
 
+### Alcohol base and flavor
+
+[`filters.json`](docs/data/filters.json) contains editorial metadata for
+the planned filters. The current category selector is unchanged. The
+`labels` object names the controls. The `bases` and `flavors` dictionaries
+give each option a language-independent key and Polish and English labels.
+Look up `recipes` by the decimal string of the recipe number in either
+catalogue. Each entry lists the applicable keys for both controls.
+
+Base tags describe the main alcohols in the drink. A mixed base can have
+several tags, as in gin and aperitivo for Enzoni. A supporting ingredient
+such as the cognac in recipe 10 need not count as a base. Whiskey includes
+bourbon. Aperitivo includes Aperol and Campari.
+
+Flavor tags group the supplied taste descriptions. For example, bittersweet
+matches both sweet and bitter, juniper falls under herbal, and lemon, lime
+and orange fall under citrus. The presence of lemon juice alone does not
+give a drink a citrus tag.
+
+An empty flavor list leaves a recipe available when no flavor is selected.
+Recipes 51–55 lack taste descriptions. The descriptions for 12 (velvety),
+19 (fragrant), 32 (wine), 36 (wine finish) and 39 (almond) remain searchable
+but have no close match among the ten flavor options.
+
 ## Development
 
 The site uses native HTML, CSS, ES modules and JSON under `docs/`, with
