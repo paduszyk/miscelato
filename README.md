@@ -147,6 +147,28 @@ error for the recipe request to check loading, empty and retry states.
 
 ## Scope review
 
-Keep deployment disabled. Review the catalogue before expanding its scope.
-The quiz, bar guides and browser-only personal recipes are separate future
-features. Propose small steps for each before implementation.
+Keep deployment disabled. Personal recipes are deferred. The following
+steps are proposals for review, each with its own tests and documentation.
+
+### Cocktail quiz
+
+1. Extract only the quiz content from both `reference/ui.*.json` files.
+   Check that each of the three questions has four answers and that the
+   four outcomes point to the same recipe numbers in both languages.
+2. Test and implement scoring. Each answer votes for the outcome at the
+   same position. The most votes win. In a tie, use the earliest answer
+   among the tied outcomes.
+3. Add a keyboard-accessible quiz with a result and restart control.
+   Keep answers when switching languages.
+4. Link the result to its recipe by number, even when filters hide it.
+   Provide a way back to the original search and filter selections.
+
+### Bar guides
+
+1. Check both `reference/guides.*.json` files for matching coverage of
+   five sections and 24 entries per language. Preserve the supplied text
+   and verify image references at both section and entry level.
+2. Add bilingual guide navigation and text with a return to the catalogue.
+   Preserve the current section when switching languages.
+3. Import only the referenced guide watercolors. Verify their mappings
+   and check that each illustration fits without cropping.
