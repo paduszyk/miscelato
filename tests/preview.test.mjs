@@ -35,7 +35,10 @@ test("local preview serves the catalogue under its project path", async t => {
   )[1];
   assert.equal(warning.match(/<svg [^>]*aria-hidden="true"/g).length, 3);
   assert.doesNotMatch(footer, /Kamil Paduszyński|author-label/);
-  assert.match(html, /id="catalogue-notes">[\s\S]*?Wariant klasycznego koktajlu[\s\S]*?<\/main>/);
+  assert.match(
+    html,
+    /<p id="catalogue-legend">\* Wariant klasycznego koktajlu<\/p>\s*<div id="catalogue">/,
+  );
   assert.doesNotMatch(footer, /Wariant klasycznego koktajlu/);
   assert.match(
     footer,

@@ -36,7 +36,8 @@ Expand **About cookies** on the age gate to see what the cookie saves, how
 long it lasts and how to remove it in browser settings. The footer always
 shows the same text, dimmed, below the pictograms and repository link.
 
-The variant note and back-to-top link sit below the recipes. The dark footer
+The legend for the variant asterisk sits above the recipes, and the
+back-to-top link sits below them. The dark footer
 shows three pictograms on the left with a shared, localized warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and
 [paduszyk/miscelato](https://github.com/paduszyk/miscelato) link to the repository.

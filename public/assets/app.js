@@ -357,7 +357,7 @@ function setLanguage(language) {
   document.querySelector("#filters-heading").textContent = text.filters;
   skipFilters.textContent = text.skipFilters;
   reset.textContent = text.reset;
-  document.querySelector("#catalogue-notes span").textContent = text.variant;
+  document.querySelector("#catalogue-legend").textContent = text.variant;
   document.querySelector("#catalogue-notes a").textContent = text.top;
   document.querySelector(".alcohol-warning").setAttribute("aria-label", text.alcoholWarning);
   document.querySelector("#age-gate-title").textContent = text.ageTitle;
