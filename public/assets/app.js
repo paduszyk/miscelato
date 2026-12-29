@@ -6,6 +6,13 @@ import { drawQuestions, quizStep, roundLength } from "./quiz.js";
 
 const navigation = document.querySelector("nav");
 const languages = navigation.querySelector('[role="group"]');
+const ageGate = document.querySelector("#age-gate");
+const ageGateLanguages = ageGate.querySelector('[role="group"]');
+const ageGateConfirm = ageGate.querySelector("#age-gate-confirm");
+const ageGateDecline = ageGate.querySelector("#age-gate-decline");
+const ageGateFeedback = ageGate.querySelector("#age-gate-feedback");
+const ageCookie = "miscelato.ageConfirmed";
+const cookiePanels = document.querySelectorAll(".cookie-info");
 
 const menu = document.querySelector("main");
 const guide = document.querySelector("#guide");
@@ -351,6 +358,19 @@ function setLanguage(language) {
   document.querySelector("#catalogue-notes span").textContent = text.variant;
   document.querySelector("#catalogue-notes a").textContent = text.top;
   document.querySelector(".alcohol-warning").setAttribute("aria-label", text.alcoholWarning);
+  document.querySelector("#age-gate-title").textContent = text.ageTitle;
+  document.querySelector("#age-gate-message").textContent = text.ageMessage;
+  for (const panel of cookiePanels) {
+    panel.querySelector("summary").textContent = text.cookieTitle;
+    panel.querySelector("p").textContent = text.cookieInfo;
+    panel.hidden = false;
+  }
+  ageGateConfirm.textContent = text.ageConfirm;
+  ageGateDecline.textContent = text.ageDecline;
+  ageGateLanguages.setAttribute("aria-label", text.language);
+  for (const button of ageGateLanguages.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.lang === language));
+  }
 }
 
 /** Return the selected checkbox values in a filter group. */
@@ -571,6 +591,9 @@ for (const button of languages.querySelectorAll("button")) {
     if (!guide.hidden) loadGuide(button.lang);
   });
 }
+for (const button of ageGateLanguages.querySelectorAll("button")) {
+  button.addEventListener("click", () => setLanguage(button.lang));
+}
 // Keep keyboard and reading order aligned with the stacked navbar.
 const brand = navigation.querySelector("#brand");
 const stackedNav = window.matchMedia("(max-width: 64rem)");
@@ -583,4 +606,35 @@ function arrangeNavigation() {
 stackedNav.addEventListener("change", arrangeNavigation);
 arrangeNavigation();
 navigation.hidden = false;
-loadCatalogue(preferredLanguage(window));
+const initialLanguage = preferredLanguage(window);
+setLanguage(initialLanguage);
+let started = false;
+/** Load the catalogue once after age confirmation. */
+function enterCatalogue() {
+  if (started) return;
+  started = true;
+  loadCatalogue(document.documentElement.lang);
+}
+
+/** Save the age confirmation for six months when cookies are available. */
+function rememberAgeConfirmation() {
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${ageCookie}=1; Max-Age=15552000; Path=/; SameSite=Lax${secure}`;
+}
+
+ageGate.addEventListener("cancel", event => event.preventDefault());
+ageGateConfirm.addEventListener("click", () => {
+  rememberAgeConfirmation();
+  ageGate.close();
+  enterCatalogue();
+});
+ageGateDecline.addEventListener("click", () => {
+  ageGateFeedback.textContent = labels[document.documentElement.lang].ageDeclined;
+  ageGateConfirm.disabled = true;
+  ageGateDecline.disabled = true;
+});
+if (document.cookie.split(";").some(cookie => cookie.trim() === `${ageCookie}=1`)) {
+  enterCatalogue();
+} else {
+  ageGate.showModal();
+}
