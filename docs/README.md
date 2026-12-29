@@ -16,6 +16,7 @@ separate modules under [assets](../public/assets/).
 Miscelato lists 63 cocktails in Polish, English and Italian, grouped by category.
 The tab icon uses a simplified version of the cocktail glass beside the title in the navigation bar.
 On wide screens, search sits between the brand and the menu and language buttons.
+The search field uses 0.5rem of vertical padding on all screens.
 At 64rem and below, the buttons come first, followed by the centered logo and
 brand, then the full-width search field. The rows have 1.25rem gaps.
 A divider separates the guide and quiz. On wide screens, the menu is centered
