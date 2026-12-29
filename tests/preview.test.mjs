@@ -64,6 +64,8 @@ test("local preview serves the catalogue under its project path", async t => {
     ["data/recipes.en.json", "application/json"],
     ["data/recipes.it.json", "application/json"],
     ["artwork/coffee/coffee-old-fashioned.png", "image/png"],
+    ["data/cola.json", "application/json"],
+    ["artwork/cola.svg", "image/svg+xml"],
     ["data/coffee.json", "application/json"],
     ["data/filters.json", "application/json"],
     ["data/guides.pl.json", "application/json"],

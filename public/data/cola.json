@@ -1,0 +1,68 @@
+{
+  "pl": [
+    {
+      "number": 60,
+      "name": "Cuba Libre",
+      "category": "Koktajle z colą",
+      "ingredients": "50 ml białego rumu · 120 ml coli · 10 ml świeżego soku z limonki",
+      "method": "Napełnij szklankę highball lodem. Wlej rum, sok z limonki i colę.",
+      "taste": "rześki, cytrusowy, z nutą coli",
+      "garnish": "Cząstka limonki",
+      "image": "cola"
+    },
+    {
+      "number": 61,
+      "name": "Long Island Iced Tea",
+      "category": "Koktajle z colą",
+      "ingredients": "15 ml wódki · 15 ml tequili · 15 ml białego rumu · 15 ml ginu · 15 ml Cointreau · 25 ml soku z cytryny · 30 ml syropu cukrowego · cola do uzupełnienia",
+      "method": "Napełnij szklankę highball lodem. Wlej alkohole, sok z cytryny i syrop. Uzupełnij colą i delikatnie wymieszaj.",
+      "taste": "słodko-kwaśny, z nutą coli",
+      "garnish": "Plasterek cytryny (opcjonalnie)",
+      "image": "cola"
+    }
+  ],
+  "en": [
+    {
+      "number": 60,
+      "name": "Cuba Libre",
+      "category": "Cola cocktails",
+      "ingredients": "50 ml white rum · 120 ml cola · 10 ml fresh lime juice",
+      "method": "Fill a highball glass with ice. Pour in the rum, lime juice and cola.",
+      "taste": "refreshing, citrusy with a hint of cola",
+      "garnish": "Lime wedge",
+      "image": "cola"
+    },
+    {
+      "number": 61,
+      "name": "Long Island Iced Tea",
+      "category": "Cola cocktails",
+      "ingredients": "15 ml vodka · 15 ml tequila · 15 ml white rum · 15 ml gin · 15 ml Cointreau · 25 ml lemon juice · 30 ml simple syrup · cola to top up",
+      "method": "Fill a highball glass with ice. Pour in the spirits, Cointreau, lemon juice and syrup. Top up with cola and stir gently.",
+      "taste": "sweet and sour with a hint of cola",
+      "garnish": "Lemon slice (optional)",
+      "image": "cola"
+    }
+  ],
+  "it": [
+    {
+      "number": 60,
+      "name": "Cuba Libre",
+      "category": "Cocktail con la cola",
+      "ingredients": "50 ml di rum bianco · 120 ml di cola · 10 ml di succo fresco di lime",
+      "method": "Riempi di ghiaccio un bicchiere highball. Versa il rum, il succo di lime e la cola.",
+      "taste": "rinfrescante, agrumato con una nota di cola",
+      "garnish": "Uno spicchio di lime",
+      "image": "cola"
+    },
+    {
+      "number": 61,
+      "name": "Long Island Iced Tea",
+      "category": "Cocktail con la cola",
+      "ingredients": "15 ml di vodka · 15 ml di tequila · 15 ml di rum bianco · 15 ml di gin · 15 ml di Cointreau · 25 ml di succo di limone · 30 ml di sciroppo di zucchero · cola per completare",
+      "method": "Riempi di ghiaccio un bicchiere highball. Versa i distillati, il Cointreau, il succo di limone e lo sciroppo. Completa con la cola e mescola delicatamente.",
+      "taste": "agrodolce con una nota di cola",
+      "garnish": "Una fetta di limone (facoltativa)",
+      "image": "cola"
+    }
+  ]
+}

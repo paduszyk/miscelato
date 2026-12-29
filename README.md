@@ -2,7 +2,7 @@
 
 [Browse the cocktail catalogue](https://paduszyk.github.io/miscelato/)
 
-Miscelato brings together 59 illustrated cocktail recipes in Polish, English
+Miscelato brings together 61 illustrated cocktail recipes in Polish, English
 and Italian. Each recipe includes ingredient quantities and preparation steps.
 Use the flags to read the same recipe in another
 language without losing your place.
@@ -12,7 +12,8 @@ language without losing your place.
 - **Know the style you want?** Select one or more categories, such as
   **Highballs** or **Frothy sours**.
 - **Have an ingredient in mind?** Search for it or combine filters. For
-  example, select **Gin** and **Vodka** under alcohol base and **Citrus**
+  example, choose **Cola** for Cuba Libre and Long Island Iced Tea.
+  Select **Gin** and **Vodka** under alcohol base and **Citrus**
   under flavor to find citrus cocktails made with either spirit.
 - **Looking for a recommendation?** The **Quiz** draws 12 of 20 questions at random, suggests a
   cocktail and lets you open its recipe directly.

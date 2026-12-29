@@ -106,9 +106,10 @@ export function groupRecipes(recipes) {
  * Resolve a recipe illustration relative to the catalogue page.
  *
  * @param {Recipe} recipe - Recipe with an artwork filename stem.
- * @returns {string} Path to a coffee PNG or an original cocktail WebP.
+ * @returns {string} Path to the recipe illustration.
  */
 export function watercolorPath(recipe) {
+  if (recipe.image === "cola") return "./artwork/cola.svg";
   if (recipe.artwork === "coffee") {
     return `./artwork/coffee/${recipe.image}.png`;
   }
