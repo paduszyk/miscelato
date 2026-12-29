@@ -8,7 +8,7 @@ import {
   watercolorPath,
 } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
-import { drawQuestions, quizStep, roundLength } from "./quiz.js";
+import { drawQuestions, quizStep, resultWait, roundLength } from "./quiz.js";
 
 const navigation = document.querySelector("nav");
 const languages = navigation.querySelector('[role="group"]');
@@ -50,6 +50,8 @@ const panel = document.querySelector("#quiz-panel");
 const answers = [];
 let questionOrder;
 let quizRecipeOpen = false;
+let quizFinishedAt;
+let quizResultTimer;
 
 /** Create an HTML element containing plain text. */
 function element(tag, text) {
@@ -68,8 +70,22 @@ function configureQuiz(recipes, language, signal) {
 
   /** Render the current question or result and optionally move focus to it. */
   function render(focus = true) {
-    const step = quizStep(quiz, answers, recipes, questionOrder);
     const title = element("h2", quiz.quizTitle);
+    clearTimeout(quizResultTimer);
+    const wait = answers.length === roundLength ? resultWait(quizFinishedAt) : 0;
+    if (wait) {
+      const loading = element("p", text.loading);
+      loading.className = "quiz-loading";
+      loading.setAttribute("role", "status");
+      loading.tabIndex = -1;
+      panel.replaceChildren(title, loading);
+      if (focus) loading.focus();
+      quizResultTimer = setTimeout(() => {
+        if (!signal.aborted) render(!panel.hidden && panel.contains(document.activeElement));
+      }, wait);
+      return;
+    }
+    const step = quizStep(quiz, answers, recipes, questionOrder);
     const heading = element("h3", step.recipe ? recipeName(step.recipe) : step.prompt);
     heading.tabIndex = -1;
     panel.replaceChildren(title);
@@ -106,6 +122,7 @@ function configureQuiz(recipes, language, signal) {
       /** Draw a new round and clear previous answers. */
       restart.onclick = () => {
         quizRecipeOpen = false;
+        quizFinishedAt = undefined;
         answers.length = 0;
         questionOrder = drawQuestions(quiz.questions);
         render();
@@ -130,6 +147,7 @@ function configureQuiz(recipes, language, signal) {
         /** Record the selected answer and advance to the next step. */
         button.onclick = () => {
           answers.push(index);
+          if (answers.length === roundLength) quizFinishedAt = Date.now();
           render();
         };
         choices.append(button);
@@ -170,7 +188,7 @@ function configureQuiz(recipes, language, signal) {
     panel.hidden = !panel.hidden;
     quizToggle.setAttribute("aria-expanded", String(!panel.hidden));
     if (!panel.hidden && !panel.childElementCount) load();
-    else if (!panel.hidden) panel.querySelector("h3, button")?.focus();
+    else if (!panel.hidden) panel.querySelector("h3, [role=status], button")?.focus();
   };
   panel.replaceChildren();
   if (!panel.hidden) return load();
