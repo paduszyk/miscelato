@@ -662,6 +662,20 @@ nav button[lang]:hover::after {
   background: currentColor;
 }
 
+#quiz-toggle,
+nav [role="group"] {
+  position: relative;
+}
+
+#quiz-toggle::before,
+nav [role="group"]::before {
+  content: "";
+  position: absolute;
+  inset: 25% auto 25% -0.25rem;
+  border-left: 1px solid currentColor;
+  opacity: 0.4;
+}
+
 nav [role="group"] {
   display: flex;
 }
@@ -685,6 +699,11 @@ nav [role="group"] {
 @media (max-width: 38rem) {
   nav:not([hidden]) {
     column-gap: 0;
+  }
+
+  #quiz-toggle::before,
+  nav [role="group"]::before {
+    left: 0;
   }
 }
 
