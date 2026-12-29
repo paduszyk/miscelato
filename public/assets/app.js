@@ -612,7 +612,8 @@ function arrangeNavigation() {
   const focused = document.activeElement;
   if (stackedNav.matches) navigation.append(brand, searchBar);
   else navigation.prepend(brand, searchBar);
-  if (searchBar.contains(focused)) focused.focus({ preventScroll: true });
+  if (brand.contains(focused) || searchBar.contains(focused))
+    focused.focus({ preventScroll: true });
 }
 stackedNav.addEventListener("change", arrangeNavigation);
 arrangeNavigation();
