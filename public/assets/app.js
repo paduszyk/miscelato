@@ -345,6 +345,7 @@ function setLanguage(language) {
   }
   query.setAttribute("aria-label", text.search);
   query.placeholder = text.placeholder;
+  document.querySelector("#filters-heading").textContent = text.filters;
   skipFilters.textContent = text.skipFilters;
   reset.textContent = text.reset;
   document.querySelector("#catalogue-notes span").textContent = text.variant;
