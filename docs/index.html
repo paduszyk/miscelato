@@ -17,6 +17,15 @@
     <header>
       <svg viewBox="0 0 100 68" width="100" height="68" aria-hidden="true"
            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <defs>
+          <filter id="garnish-paper" color-interpolation-filters="sRGB">
+            <!-- Fade the pale paper to transparent while retaining darker watercolor strokes. -->
+            <feColorMatrix values="1 0 0 0 0
+                                   0 1 0 0 0
+                                   0 0 1 0 0
+                                   0 -10 -10 18.6 0"/>
+          </filter>
+        </defs>
         <path d="M22 18h56c-3 15-15 23-28 23S25 33 22 18ZM50 41v19m-13 2q13-4 26 0Z"/>
         <path d="M26 26q11-4 24 0t24 0M48 33 75 4"/>
         <ellipse cx="60" cy="20" rx="7" ry="5" transform="rotate(-40 60 20)" fill="currentColor"/>

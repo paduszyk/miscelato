@@ -146,6 +146,10 @@ Each `image` value names a file under `reference/artwork/guides/` without
 the `.webp` extension. The [18 original watercolors](docs/artwork/guides/)
 are unchanged copies. They appear above a section or beside an entry with
 padding and `object-fit: contain` to keep the full illustration visible.
+The six garnish files have opaque cream backgrounds. An SVG filter makes
+the pale paper transparent in the guide without altering the WebPs.
+When checking **Garnishes** at both widths, look for a continuous page
+background around each glass and check that stems and picks remain visible.
 Run `node --test tests/guides.test.mjs tests/watercolors.test.mjs` to check
 the content, image mappings, file inventory and WebP headers.
 

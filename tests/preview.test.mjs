@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import test from "node:test";
 import { createPreview } from "../scripts/preview.mjs";
+import guides from "../docs/data/guides.en.json" with { type: "json" };
 
 test("local preview serves the catalogue under its project path", async t => {
   const server = createPreview();
@@ -11,7 +12,14 @@ test("local preview serves the catalogue under its project path", async t => {
   const origin = `http://127.0.0.1:${server.address().port}`;
   const page = await fetch(origin);
   assert.equal(page.url, origin + "/miscelato/");
-  assert.match(await page.text(), /<h1>Miscelato<\/h1>/);
+  const html = await page.text();
+  assert.match(html, /<h1>Miscelato<\/h1>/);
+  assert.match(html, /<filter id="garnish-paper"/);
+  const css = await (await fetch(page.url + "assets/style.css")).text();
+  const selectors = css.match(/([^{}]+)\{\s*filter: url\(#garnish-paper\)/);
+  assert.ok(selectors, "Missing garnish transparency rule");
+  const keys = Array.from(selectors[1].matchAll(/\/([\w-]+)\.webp/g), match => match[1]);
+  assert.deepEqual(keys.sort(), Object.values(guides.Garnishes.entries).map(item => item.image).sort());
 
   for (const [file, type] of [
     ["assets/app.js", "text/javascript"],

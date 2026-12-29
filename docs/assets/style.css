@@ -486,6 +486,15 @@ nav button[aria-pressed="true"], nav button:hover {
   mix-blend-mode: multiply;
 }
 
+#guide img:is(
+  [src$="/green-grapes.webp"], [src$="/dark-grapes.webp"],
+  [src$="/lemon-twist.webp"], [src$="/lemon-wheel.webp"],
+  [src$="/orange-peel.webp"], [src$="/orange-wedge.webp"]
+) {
+  filter: url(#garnish-paper);
+  mix-blend-mode: normal;
+}
+
 #guide dl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
