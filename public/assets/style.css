@@ -542,10 +542,27 @@ footer :is(a, summary):focus-visible {
 }
 
 .cookie-info p {
-  max-width: 24rem;
+  max-width: 40rem;
   color: inherit;
   font-style: normal;
   line-height: 1.5;
+}
+
+footer .cookie-info {
+  flex-basis: 100%;
+  border-top: 1px solid #fcf7ed33;
+  padding-top: 0.25rem;
+}
+
+/* Override the wine color of open and hovered summaries on the dark band. */
+footer .cookie-info summary {
+  /* Offset the padding so the text aligns while the focus ring keeps its space. */
+  margin-inline: -0.375rem;
+  color: inherit;
+}
+
+footer .cookie-info summary:hover {
+  color: white;
 }
 
 #age-gate .cookie-info summary {
