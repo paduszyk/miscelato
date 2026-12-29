@@ -21,6 +21,7 @@ const search = document.querySelector("search");
 const query = search.querySelector("input");
 const skipFilters = search.querySelector("#skip-filters");
 const bases = search.querySelector("#bases");
+const categories = search.querySelector("#categories");
 const flavors = search.querySelector("#flavors");
 const count = search.querySelector("output");
 const reset = search.querySelector("button");
@@ -380,11 +381,14 @@ function configureFilters(recipes, filters, language) {
   const text = labels[language];
   const baseLabel = renderOptions(bases, filters, language);
   const flavorLabel = renderOptions(flavors, filters, language);
+  const categoryLabel = renderOptions(categories, filters, language);
 
   /** Recompute the matches and refresh the filter labels and controls. */
   function refresh() {
     const activeBases = selectedKeys(bases);
     const activeFlavors = selectedKeys(flavors);
+    const activeCategories = selectedKeys(categories);
+    categoryLabel.textContent = selectionLabel(filters.categories, activeCategories, language);
     baseLabel.textContent = selectionLabel(filters.bases, activeBases, language);
     flavorLabel.textContent = selectionLabel(filters.flavors, activeFlavors, language);
     const matches = filterRecipes(
@@ -393,14 +397,17 @@ function configureFilters(recipes, filters, language) {
       query.value,
       activeBases,
       activeFlavors,
+      new Set(Array.from(activeCategories, key => filters.categories[key][language])),
     );
-    reset.disabled = !query.value && !activeBases.size && !activeFlavors.size;
+    reset.disabled =
+      !query.value && !activeBases.size && !activeFlavors.size && !activeCategories.size;
     updateResults(matches, text);
   }
 
   query.oninput = refresh;
   bases.onchange = refresh;
   flavors.onchange = refresh;
+  categories.onchange = refresh;
   /** Clear all filters and return focus to search. */
   reset.onclick = () => {
     query.value = "";
@@ -505,7 +512,11 @@ async function loadCatalogue(language) {
 
     rememberCataloguePosition();
     const sections = document.createDocumentFragment();
+    filters.categories = {};
     for (const [category, entries] of groups) {
+      // The lowest recipe number identifies the group across translations and sort orders.
+      const key = Math.min(...entries.map(recipe => recipe.number));
+      filters.categories[key] = { [language]: category };
       sections.append(renderCategory(category, entries, text));
     }
     setLanguage(language);

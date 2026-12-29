@@ -9,6 +9,8 @@ language without losing your place.
 
 ## Find a drink
 
+- **Know the style you want?** Select one or more categories, such as
+  **Highballs** or **Frothy sours**.
 - **Have an ingredient in mind?** Search for it or combine filters. For
   example, select **Gin** and **Vodka** under alcohol base and **Citrus**
   under flavor to find citrus cocktails made with either spirit.
