@@ -587,7 +587,7 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
 nav:not([hidden]) {
   --nav-background: #301b20;
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   background: var(--nav-background);
   color: #fcf7ed;
   /* Match the footer's full-width band without widening the page. */
@@ -631,7 +631,18 @@ nav button[lang]:hover::after {
   background: currentColor;
 }
 
-#guide-toggle:hover {
+nav [role="group"] {
+  display: flex;
+  margin-left: auto;
+}
+
+nav button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -3px;
+}
+
+nav button[aria-controls]:hover,
+#quiz-toggle[aria-expanded="true"] {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;
@@ -728,29 +739,14 @@ nav button[lang]:hover::after {
   margin: auto;
 }
 
+#quiz:has(#quiz-panel[hidden]) {
+  display: none;
+}
+
 #quiz {
   max-width: 40rem;
   margin: -1rem auto 1.25rem;
   text-align: center;
-}
-
-#quiz > button {
-  scroll-margin-top: 3.25rem;
-  padding: 0 1.25rem;
-  border: 1px solid var(--wine);
-  text-decoration: none;
-  font:
-    600 0.875rem system-ui,
-    sans-serif;
-}
-
-#quiz > button::after {
-  content: "+";
-  margin-left: 0.75rem;
-}
-
-#quiz > button[aria-expanded="true"]::after {
-  content: "−";
 }
 
 #quiz-panel {
@@ -807,7 +803,6 @@ nav button[lang]:hover::after {
   text-wrap: balance;
 }
 
-#quiz > button:hover,
 .choices button:is(:hover, :focus-visible) {
   color: white;
   background: var(--wine);

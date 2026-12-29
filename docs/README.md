@@ -163,7 +163,7 @@ but have no close match among the twelve flavor options.
 
 ### Quiz content
 
-Open **Quiz** above search. Choose one answer to advance, or use
+Open **Quiz** in the catalogue navigation bar. Choose one answer to advance, or use
 **Previous question** to change your last choice. Tab moves between
 buttons and Enter or Space selects an answer.
 Each attempt draws 12 distinct questions from a pool of 20. The quiz shuffles
