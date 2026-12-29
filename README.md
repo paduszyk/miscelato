@@ -2,7 +2,8 @@
 
 Miscelato lists 59 cocktails in Polish and English, grouped by category.
 The tab icon uses a simplified version of the cocktail glass in the header.
-The dark footer credits Kamil Paduszyński and links to the
+The variant note and back-to-top link sit below the recipes. The dark footer
+credits Kamil Paduszyński and uses the GitHub logo to link to the
 [GitHub repository](https://github.com/paduszyk/miscelato).
 Each entry shows its number, name and taste when supplied. Use **PL** or
 **EN** to change languages. Miscelato keeps expanded recipes open by number,

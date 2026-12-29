@@ -282,7 +282,6 @@ function toggleGuide() {
   if (opening) menuScroll = window.scrollY;
   guide.hidden = !opening;
   menu.hidden = opening;
-  document.querySelector("#catalogue-notes").hidden = opening;
   updateHeading(labels[language]);
   if (opening) loadGuide(language);
   else guideRequest?.abort();
@@ -310,7 +309,7 @@ function setLanguage(language) {
   document.querySelector("#catalogue-notes span").textContent = text.variant;
   document.querySelector("#catalogue-notes a").textContent = text.top;
   document.querySelector("#author-label").textContent = text.author;
-  document.querySelector(".credits a span").textContent = text.repository;
+  document.querySelector(".credits a").setAttribute("aria-label", text.repository);
 }
 
 function selectedKeys(group) {

@@ -18,7 +18,9 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./assets/favicon.svg"'));
   const footer = html.match(/<footer>(.*?)<\/footer>/s)[1];
   assert.ok(footer.includes("Kamil Paduszyński"));
-  assert.match(footer, /<a href="https:\/\/github\.com\/paduszyk\/miscelato">\s*<svg[^>]*aria-hidden="true"/);
+  assert.match(html, /id="catalogue-notes">[\s\S]*?Wariant klasycznego koktajlu[\s\S]*?<\/main>/);
+  assert.doesNotMatch(footer, /Wariant klasycznego koktajlu/);
+  assert.match(footer, /<a href="https:\/\/github\.com\/paduszyk\/miscelato" aria-label="Miscelato na GitHubie">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*<\/a>/s);
   const css = await (await fetch(page.url + "assets/style.css")).text();
   const selectors = css.match(/([^{}]+)\{\s*filter: url\(#garnish-paper\)/);
   assert.ok(selectors, "Missing garnish transparency rule");
