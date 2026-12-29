@@ -1,6 +1,12 @@
 /** @file Browser entry point for catalogue, language, guide, and quiz interaction. */
 
-import { filterRecipes, groupRecipes, recipeDetails, watercolorPath } from "./catalogue.js";
+import {
+  filterRecipes,
+  groupRecipes,
+  recipeDetails,
+  recipeName,
+  watercolorPath,
+} from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
 import { drawQuestions, quizStep, roundLength } from "./quiz.js";
 
@@ -64,7 +70,7 @@ function configureQuiz(recipes, language, signal) {
   function render(focus = true) {
     const step = quizStep(quiz, answers, recipes, questionOrder);
     const title = element("h2", quiz.quizTitle);
-    const heading = element("h3", step.recipe ? step.recipe.name : step.prompt);
+    const heading = element("h3", step.recipe ? recipeName(step.recipe) : step.prompt);
     heading.tabIndex = -1;
     panel.replaceChildren(title);
     if (step.recipe) {
@@ -186,14 +192,14 @@ quizSection.onkeydown = quizToggle.onkeydown = event => {
 
 /** Build a recipe disclosure with its summary and localized details. */
 function renderRecipe(recipe, text) {
-  const { number, name, taste } = recipe;
+  const { number, taste } = recipe;
   const details = document.createElement("details");
   const summary = document.createElement("summary");
   summary.id = `summary-${number}`;
   const heading = document.createElement("h3");
   heading.append(element("span", String(number).padStart(2, "0")));
   if (recipe.image) heading.append(watercolor(watercolorPath(recipe)));
-  const title = element("span", name);
+  const title = element("span", recipeName(recipe));
   if (taste) title.append(element("i", taste));
   heading.append(title);
   summary.append(heading);
@@ -224,7 +230,11 @@ function recipeBody(recipe, text) {
     list.append(element("dt", label), element("dd", value));
   }
   body.append(list);
-  for (const note of notes) body.append(element("p", note));
+  for (const note of notes) {
+    const paragraph = element("p", note);
+    if (note === text.variant) paragraph.className = "variant";
+    body.append(paragraph);
+  }
   return body;
 }
 
@@ -357,7 +367,6 @@ function setLanguage(language) {
   document.querySelector("#filters-heading").textContent = text.filters;
   skipFilters.textContent = text.skipFilters;
   reset.textContent = text.reset;
-  document.querySelector("#catalogue-notes span").textContent = text.variant;
   document.querySelector("#catalogue-notes a").textContent = text.top;
   document.querySelector(".alcohol-warning").setAttribute("aria-label", text.alcoholWarning);
   document.querySelector("#age-gate-title").textContent = text.ageTitle;

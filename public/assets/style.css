@@ -588,6 +588,7 @@ footer a:focus-visible {
 }
 
 #catalogue-notes {
+  justify-content: flex-end;
   padding-top: 1.25rem;
 }
 
@@ -1080,6 +1081,16 @@ nav button[aria-controls]:hover,
 #quiz-recipe p {
   color: #705b50;
   font-style: italic;
+}
+
+:is(details, #quiz-recipe) p.variant {
+  margin: 0.75rem 0;
+  border-left: 4px solid var(--wine);
+  padding: 0.5rem 0.75rem;
+  background: #f3e5dc;
+  color: var(--wine);
+  font-style: normal;
+  font-weight: bold;
 }
 
 .quiz-actions {

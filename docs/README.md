@@ -36,7 +36,7 @@ Expand **About cookies** on the age gate to see what the cookie saves, how
 long it lasts and how to remove it in browser settings. The footer always
 shows the same text, dimmed, below the pictograms and repository link.
 
-The variant note and back-to-top link sit below the recipes. The dark footer
+The back-to-top link sits below the recipes. The dark footer
 shows three pictograms on the left with a shared, localized warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and
 [paduszyk/miscelato](https://github.com/paduszyk/miscelato) link to the repository.
@@ -80,6 +80,9 @@ skip the filters and focus the first matching recipe.
 Select a recipe row or focus it and press Enter or Space to enlarge its
 watercolor and show quantities,
 method, garnish when supplied, serving guidance and any variant note.
+Names appear without asterisks. Only the expanded recipe says that it is
+a twist on a classic, in a highlighted note that stands apart from the
+serving guidance.
 Select the row again to collapse it. The Close button or Escape inside the
 recipe returns focus to its summary.
 
@@ -129,7 +132,8 @@ The menu, language label, loading message, recipe labels and notes in
 `reference/ui.pl.json` and `reference/ui.en.json`. The Italian strings are
 translations of the English ones. The serving guidance differs between Polish
 and English. Preserve each version as supplied. The empty state refers to
-the catalogue itself, and the error message offers a retry button.
+the catalogue itself, and the error message offers a retry button. The export’s
+variant note starts with an asterisk, which the interface omits.
 
 ### Coffee cocktails
 

@@ -35,8 +35,7 @@ test("local preview serves the catalogue under its project path", async t => {
   )[1];
   assert.equal(warning.match(/<svg [^>]*aria-hidden="true"/g).length, 3);
   assert.doesNotMatch(footer, /Kamil Paduszyński|author-label/);
-  assert.match(html, /id="catalogue-notes">[\s\S]*?Wariant klasycznego koktajlu[\s\S]*?<\/main>/);
-  assert.doesNotMatch(footer, /Wariant klasycznego koktajlu/);
+  assert.doesNotMatch(html, /Wariant klasycznego koktajlu/);
   assert.match(
     footer,
     /<a href="https:\/\/github\.com\/paduszyk\/miscelato">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*paduszyk\/miscelato\s*<\/a>\s*<!-- deployed-commit -->/s,
