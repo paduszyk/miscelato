@@ -15,6 +15,12 @@ const types = new Map([
   [".webp", "image/webp"],
 ]);
 
+/**
+ * Create an HTTP server that serves the public catalogue under `/miscelato/`.
+ * Callers choose the listen address and port and close the server when finished.
+ *
+ * @returns {import("node:http").Server} Preview server ready to listen.
+ */
 export function createPreview() {
   // Requests can only select files from the public tree enumerated at startup.
   const files = new Map();

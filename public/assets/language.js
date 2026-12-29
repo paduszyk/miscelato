@@ -1,3 +1,4 @@
+/** Interface labels and default recipe notes keyed by language code. */
 export const labels = {
   pl: {
     language: "Język",
@@ -63,12 +64,27 @@ export const labels = {
   },
 };
 
+/**
+ * Join the labels for selected filter options in selection order.
+ *
+ * @param {Record<string, {pl: string, en: string}>} options - Labels keyed by filter option.
+ * @param {Set<string>} selected - Active keys from the option table.
+ * @param {"pl" | "en"} language - Language of the resulting labels.
+ * @returns {string} Comma-separated labels, or an empty string for an empty selection.
+ */
 export function selectionLabel(options, selected, language) {
   return Array.from(selected, key => options[key][language]).join(", ");
 }
 
 const key = "miscelato.language";
 
+/**
+ * Read the saved language, defaulting to Polish when the preference is missing,
+ * unsupported, or inaccessible.
+ *
+ * @param {{localStorage: Pick<Storage, "getItem">}} browser - Browser or storage adapter.
+ * @returns {"pl" | "en"} Language to load.
+ */
 export function preferredLanguage(browser) {
   try {
     return browser.localStorage.getItem(key) === "en" ? "en" : "pl";
@@ -77,6 +93,13 @@ export function preferredLanguage(browser) {
   }
 }
 
+/**
+ * Save the language for the next visit when local storage is available.
+ * Storage failures are ignored so the current language switch can proceed.
+ *
+ * @param {{localStorage: Pick<Storage, "setItem">}} browser - Browser or storage adapter.
+ * @param {"pl" | "en"} language - Language to save.
+ */
 export function rememberLanguage(browser, language) {
   try {
     browser.localStorage.setItem(key, language);

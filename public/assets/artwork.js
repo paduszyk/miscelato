@@ -1,4 +1,8 @@
-// Original pixel dimensions followed by the painted bounds (left, top, right, bottom).
+/**
+ * Original dimensions and painted bounds in pixels, keyed by artwork filename stem.
+ *
+ * @type {Record<string, [width: number, height: number, left: number, top: number, right: number, bottom: number]>}
+ */
 export const artworkBounds = {
   "irish-coffee": [627, 627, 167, 13, 537, 572],
   "bourbon-espresso-martini": [627, 627, 111, 38, 505, 576],
@@ -49,7 +53,13 @@ export const artworkBounds = {
   wine: [627, 627, 82, 33, 580, 577],
 };
 
-// Fit the painting inside a square, leaving 7% of the frame clear on each side.
+/**
+ * Center the painting in a square and fit its longest side to 86% of the frame.
+ *
+ * @param {string} key - Artwork filename stem.
+ * @returns {{scale: number, x: number, y: number}} CSS scale and translation fractions
+ * of the image element. An unknown key yields unit scale and zero offsets.
+ */
 export function artworkLayout(key) {
   const bounds = artworkBounds[key];
   if (!bounds) return { scale: 1, x: 0, y: 0 };
