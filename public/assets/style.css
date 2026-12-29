@@ -496,13 +496,19 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
 }
 
 nav:not([hidden]) {
+  --nav-background: #301b20;
   position: sticky;
   top: 0;
   z-index: 1;
   display: flex;
   justify-content: space-between;
-  background: #fcf7ed;
-  margin-top: -1.5rem;
+  background: var(--nav-background);
+  color: #fcf7ed;
+  /* Match the footer's full-width band without widening the page. */
+  box-shadow: 0 0 0 100vmax var(--nav-background);
+  clip-path: inset(0 -100vmax);
+  margin-top: calc(-1 * clamp(1.5rem, 4vw, 3rem));
+  margin-bottom: clamp(1rem, 1.5vw, 1.25rem);
 }
 
 button {
@@ -517,6 +523,7 @@ button {
 }
 
 nav button {
+  color: inherit;
   min-width: 2.75rem;
   font:
     600 0.85rem system-ui,
