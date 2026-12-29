@@ -29,7 +29,8 @@ export const labels = {
       "1 porcja · płyny w ml, winogrona w sztukach. Cytrusy oznaczają sok, agawa to syrop, liczi i brzoskwinia to likiery. Użyj pasteryzowanego białka.",
     close: "Zamknij",
     variant: "* Wariant klasycznego koktajlu",
-    repository: "Miscelato na GitHubie",
+    alcoholWarning:
+      "Nie pij alkoholu, jeśli masz mniej niż 18 lat, jesteś w ciąży lub planujesz prowadzić pojazd.",
     top: "Wróć na górę ↑",
   },
   en: {
@@ -59,7 +60,7 @@ export const labels = {
       "One serving · Liquids are measured in ml. Grapes are counted individually. Use pasteurised egg white.",
     close: "Close",
     variant: "* A twist on a classic cocktail",
-    repository: "Miscelato on GitHub",
+    alcoholWarning: "Do not drink alcohol if you are under 18, pregnant or planning to drive.",
     top: "Back to top ↑",
   },
   it: {
@@ -89,7 +90,7 @@ export const labels = {
       "Una porzione · I liquidi sono in ml e l’uva si conta in acini. Usa albume pastorizzato.",
     close: "Chiudi",
     variant: "* Variante di un cocktail classico",
-    repository: "Miscelato su GitHub",
+    alcoholWarning: "Non bere alcol se hai meno di 18 anni, sei in gravidanza o devi guidare.",
     top: "Torna su ↑",
   },
 };

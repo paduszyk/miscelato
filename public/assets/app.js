@@ -345,7 +345,7 @@ function setLanguage(language) {
   reset.textContent = text.reset;
   document.querySelector("#catalogue-notes span").textContent = text.variant;
   document.querySelector("#catalogue-notes a").textContent = text.top;
-  document.querySelector(".credits a").setAttribute("aria-label", text.repository);
+  document.querySelector(".alcohol-warning").setAttribute("aria-label", text.alcoholWarning);
 }
 
 /** Return the selected checkbox values in a filter group. */

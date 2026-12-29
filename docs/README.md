@@ -16,8 +16,13 @@ separate modules under [assets](../public/assets/).
 Miscelato lists 59 cocktails in Polish, English and Italian, grouped by category.
 The tab icon uses a simplified version of the cocktail glass in the header.
 The variant note and back-to-top link sit below the recipes. The dark footer
-uses the GitHub logo to link to the
-[GitHub repository](https://github.com/paduszyk/miscelato).
+shows three pictograms on the left with a shared, localized warning against
+drinking under 18, during pregnancy or before driving. The GitHub logo and
+[paduszyk/miscelato](https://github.com/paduszyk/miscelato) link to the repository.
+The Pages and Vercel preview workflows replace the `<!-- deployed-commit -->`
+marker with an eight-character commit link below the repository name. A branch
+icon appears beside the commit hash. The GitHub logo is centered vertically
+beside both links. Local previews omit the commit link.
 Each entry shows its number, name and taste when supplied. Use **PL**, **EN** or
 **IT** to change languages. The current catalogue stays visible while the
 translation loads. Miscelato keeps expanded recipes open by number and
@@ -86,7 +91,7 @@ empty strings for `taste` and `garnish`. Keep both fields present.
 
 Preserve the ingredient text, counts and explicit units. Use the supplied
 serving and variation guidance. Never invent translations, quantities or
-structured ingredient data. The 55 pairs intentionally share 25 watercolors.
+structured ingredient data. The 55 recipes intentionally share 25 watercolors.
 The [cocktail artwork](../public/artwork/cocktails/) contains square display
 copies of the 25 referenced originals. The unedited WebPs are in the export.
 The display files crop or pad the source canvas around the painted area.
@@ -96,8 +101,9 @@ illustrations use empty alternative text because adjacent labels identify them.
 
 The menu, language label, loading message, recipe labels and notes in
 [`language.js`](../public/assets/language.js) come from the export’s
-`reference/ui.pl.json` and `reference/ui.en.json`. The serving guidance
-differs by language. Preserve each version as supplied. The empty state refers to
+`reference/ui.pl.json` and `reference/ui.en.json`. The Italian strings are
+translations of the English ones. The serving guidance differs between Polish
+and English. Preserve each version as supplied. The empty state refers to
 the catalogue itself, and the error message offers a retry button.
 
 ### Coffee cocktails
@@ -157,8 +163,9 @@ intact. Choose **Try again** to start over.
 The [Polish](../public/data/quiz.pl.json) and [English](../public/data/quiz.en.json)
 files contain twenty questions each. The title, recipe and retry button labels,
 questions 1–3 and the four original outcomes come unchanged from the corresponding
-`reference/ui.*.json` in the export. Questions 4–20 are original
-additions for Miscelato.
+`reference/ui.*.json` in the export. Questions 4–20 are original additions
+for Miscelato, written in Polish and English. The
+[Italian quiz](../public/data/quiz.it.json) is translated from English.
 
 Each question starts with a prompt followed by four answers. Keep questions
 and answers aligned by position across languages. In JSON order, the answers vote
@@ -201,7 +208,9 @@ Your search, filter selections and quiz progress stay in place.
 
 The [Polish](../public/data/guides.pl.json) and [English](../public/data/guides.en.json)
 files are unchanged copies of `reference/guides.pl.json` and
-`reference/guides.en.json` from the export. Each file uses localized section
+`reference/guides.en.json` from the export. The
+[Italian guide](../public/data/guides.it.json) is translated from English.
+Each file uses localized section
 titles as keys. Within each section, `entries` maps localized names to objects
 with a `text` description. The five sections have the same order in all three
 languages and contain 24 entries in total per language.

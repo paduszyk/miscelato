@@ -2,10 +2,10 @@
 
 [Browse the cocktail catalogue](https://paduszyk.github.io/miscelato/)
 
-Miscelato brings together 59 illustrated cocktail recipes in Polish and
-English. Each recipe includes ingredient quantities and preparation steps.
-Switch between **PL** and **EN** to read the same recipe in both languages
-without losing your place.
+Miscelato brings together 59 illustrated cocktail recipes in Polish, English
+and Italian. Each recipe includes ingredient quantities and preparation steps.
+Switch between **PL**, **EN** and **IT** to read the same recipe in another
+language without losing your place.
 
 ## Find a drink
 
@@ -20,8 +20,8 @@ without losing your place.
 ## Contribute
 
 Missing a favorite cocktail? [Suggest a recipe](CONTRIBUTING.md#suggest-a-cocktail)
-in Polish or English. You can share it in one language without an illustration
-or any changes to the code.
+in Polish, English or Italian. You can share it in one language without an
+illustration or any changes to the code.
 
 The site uses HTML, CSS, vanilla JavaScript and JSON. To preview it locally,
 run `npm start` from the repository root with Node.js 24.2 or later in the

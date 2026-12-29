@@ -450,11 +450,73 @@ footer a:focus-visible {
   padding-top: 1.25rem;
 }
 
-.credits a {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+.alcohol-warning {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.alcohol-warning svg {
+  width: 40px;
+  height: 40px;
+}
+
+.warning-ring {
+  fill: none;
+  stroke: #ff8176;
+  stroke-width: 3;
+}
+
+.repository {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: auto;
+  padding-left: 3.25rem;
+  min-height: 2.25rem;
+  justify-content: center;
+  font-size: 0.875rem;
+  line-height: 1.125rem;
+}
+
+.repository svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.repository a {
+  display: flex;
+  align-items: center;
+  min-height: 1.5rem;
+  text-decoration: none;
+}
+
+.repository a:hover {
+  color: white;
+}
+
+.repository code {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: #ffb6ab;
+}
+
+.repository a:hover code {
+  color: inherit;
+}
+
+.repository code::before {
+  content: "";
+  width: 0.8125rem;
+  height: 0.8125rem;
+  background: currentColor;
+  mask: url("./branch.svg") center / contain no-repeat;
 }
 
 a {
