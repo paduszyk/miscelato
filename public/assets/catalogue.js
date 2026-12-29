@@ -1,3 +1,5 @@
+/** @file Search, filter, group, and format recipe catalogue data. */
+
 /**
  * A recipe in the active catalogue language.
  *

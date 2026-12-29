@@ -1,3 +1,5 @@
+/** @file Language labels and preference helpers for the browser interface. */
+
 /** Interface labels and default recipe notes keyed by language code. */
 export const labels = {
   pl: {

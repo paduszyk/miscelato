@@ -3,6 +3,8 @@ import { createServer } from "node:http";
 import { extname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
+/** @file Local HTTP preview server for the public catalogue files. */
+
 const root = fileURLToPath(new URL("../public/", import.meta.url));
 const base = "/miscelato/";
 const types = new Map([

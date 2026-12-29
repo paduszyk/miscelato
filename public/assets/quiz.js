@@ -1,3 +1,5 @@
+/** @file Quiz question progression and recipe outcome scoring. */
+
 /**
  * Localized quiz content. Each answer position maps to the outcome at the same index.
  *

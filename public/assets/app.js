@@ -1,9 +1,12 @@
+/** @file Browser entry point for catalogue, language, guide, and quiz interaction. */
+
 import { filterRecipes, groupRecipes, recipeDetails, watercolorPath } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
 import { quizStep } from "./quiz.js";
 
 const navigation = document.querySelector("nav");
 const languages = navigation.querySelector('[role="group"]');
+
 const menu = document.querySelector("main");
 const guide = document.querySelector("#guide");
 const guideToggle = document.querySelector("#guide-toggle");
@@ -13,6 +16,7 @@ const guideBack = guide.querySelector(":scope > button");
 let topicIndex = 0;
 let guideRequest;
 let menuScroll = 0;
+
 const search = document.querySelector("search");
 const query = search.querySelector("input");
 const skipFilters = search.querySelector("#skip-filters");
@@ -21,6 +25,7 @@ const flavors = search.querySelector("#flavors");
 const count = search.querySelector("output");
 const reset = search.querySelector("button");
 const status = document.querySelector('[role="status"]');
+
 const catalogue = document.querySelector("#catalogue");
 const quizSection = document.querySelector("#quiz");
 const quizToggle = quizSection.querySelector("button");
@@ -28,18 +33,21 @@ const panel = document.querySelector("#quiz-panel");
 const answers = [];
 let quizRecipeOpen = false;
 
+/** Create an HTML element containing plain text. */
 function element(tag, text) {
   const node = document.createElement(tag);
   node.textContent = text;
   return node;
 }
 
+/** Configure quiz controls and load quiz data on first open. */
 function configureQuiz(recipes, language, signal) {
   const text = labels[language];
   let quiz;
   quizToggle.textContent = text.quiz;
   quizSection.hidden = false;
 
+  /** Render the current question or result and optionally move focus to it. */
   function render(focus = true) {
     const step = quizStep(quiz, answers, recipes);
     const title = element("h2", quiz.quizTitle);
@@ -54,6 +62,7 @@ function configureQuiz(recipes, language, signal) {
       const body = recipeBody(step.recipe, text);
       body.id = "quiz-recipe";
       show.setAttribute("aria-controls", body.id);
+      /** Show either the result illustration or its full recipe details. */
       function setOpen(open) {
         quizRecipeOpen = open;
         image.hidden = open;
@@ -63,16 +72,19 @@ function configureQuiz(recipes, language, signal) {
         show.textContent = open ? text.close : quiz.show;
       }
       setOpen(quizRecipeOpen);
+      /** Toggle the result recipe and bring its heading into view. */
       show.onclick = () => {
         setOpen(!quizRecipeOpen);
         heading.scrollIntoView({ block: "start" });
       };
       const back = element("button", text.backToMenu);
+      /** Close the quiz and return focus to catalogue search. */
       back.onclick = () => {
         quizToggle.click();
         query.focus();
       };
       const restart = element("button", quiz.retry);
+      /** Clear all answers and render the first quiz question again. */
       restart.onclick = () => {
         quizRecipeOpen = false;
         answers.length = 0;
@@ -92,6 +104,7 @@ function configureQuiz(recipes, language, signal) {
       choices.className = "choices";
       step.choices.forEach((choice, index) => {
         const button = element("button", choice);
+        /** Record the selected answer and advance to the next step. */
         button.onclick = () => {
           answers.push(index);
           render();
@@ -101,6 +114,7 @@ function configureQuiz(recipes, language, signal) {
       panel.append(heading, choices);
       if (answers.length) {
         const previous = element("button", text.previous);
+        /** Remove the most recent answer and return to the previous question. */
         previous.onclick = () => {
           answers.pop();
           render();
@@ -111,6 +125,7 @@ function configureQuiz(recipes, language, signal) {
     if (focus) heading.focus();
   }
 
+  /** Fetch the localized quiz and show its loading or error state. */
   async function load() {
     panel.replaceChildren(element("p", text.loading));
     try {
@@ -125,6 +140,7 @@ function configureQuiz(recipes, language, signal) {
     if (!signal.aborted) render(document.activeElement === quizToggle && !panel.hidden);
   }
 
+  /** Toggle the quiz panel and load its content when first opened. */
   quizToggle.onclick = () => {
     panel.hidden = !panel.hidden;
     quizToggle.setAttribute("aria-expanded", String(!panel.hidden));
@@ -134,6 +150,7 @@ function configureQuiz(recipes, language, signal) {
   if (!panel.hidden) return load();
 }
 
+/** Handle Escape by closing an open result recipe or the quiz panel. */
 quizSection.onkeydown = event => {
   if (event.key === "Escape" && !panel.hidden) {
     const show = panel.querySelector(".show-recipe[aria-expanded=true]");
@@ -147,6 +164,7 @@ quizSection.onkeydown = event => {
   }
 };
 
+/** Build a recipe disclosure with its summary and localized details. */
 function renderRecipe(recipe, text) {
   const { number, name, taste } = recipe;
   const details = document.createElement("details");
@@ -162,11 +180,13 @@ function renderRecipe(recipe, text) {
 
   const body = recipeBody(recipe, text);
   const close = element("button", text.close);
+  /** Close the recipe disclosure and return focus to its summary. */
   function collapse() {
     details.open = false;
     summary.focus();
   }
   close.addEventListener("click", collapse);
+  /** Close an expanded recipe when Escape is pressed inside it. */
   details.addEventListener("keydown", event => {
     if (event.key === "Escape" && details.open) collapse();
   });
@@ -175,6 +195,7 @@ function renderRecipe(recipe, text) {
   return details;
 }
 
+/** Build the labeled recipe fields and serving notes. */
 function recipeBody(recipe, text) {
   const body = document.createElement("div");
   const { fields, notes } = recipeDetails(recipe, text);
@@ -187,6 +208,7 @@ function recipeBody(recipe, text) {
   return body;
 }
 
+/** Build one category section with its recipe disclosures. */
 function renderCategory(category, recipes, text) {
   const section = document.createElement("section");
   const list = document.createElement("ul");
@@ -202,6 +224,7 @@ function renderCategory(category, recipes, text) {
   return section;
 }
 
+/** Update the document title and header for the active view and language. */
 function updateHeading(text) {
   const title = guide.hidden ? text.menu : text.guide;
   document.title = `Miscelato — ${title}`;
@@ -210,6 +233,7 @@ function updateHeading(text) {
   guideToggle.setAttribute("aria-expanded", String(!guide.hidden));
 }
 
+/** Create a decorative watercolor image frame. */
 function watercolor(path) {
   const frame = document.createElement("span");
   frame.className = "watercolor";
@@ -220,6 +244,7 @@ function watercolor(path) {
   return frame;
 }
 
+/** Load and render the localized guide, aborting any earlier request. */
 async function loadGuide(language) {
   guideRequest?.abort();
   guideRequest = new AbortController();
@@ -237,6 +262,7 @@ async function loadGuide(language) {
     const data = await loadData(`./data/guides.${language}.json`, signal);
     if (signal.aborted) return;
     const sections = Object.entries(data);
+    /** Render the selected guide section and update its pressed state. */
     function select(index) {
       topicIndex = index;
       const [title, { entries, image }] = sections[index];
@@ -251,12 +277,14 @@ async function loadGuide(language) {
         row.append(term, element("dd", entry.text));
         list.append(row);
       }
+      /** Mark the selected section button as pressed. */
       Array.from(topics.children).forEach((button, i) => {
         button.setAttribute("aria-pressed", String(i === index));
       });
     }
     sections.forEach(([title], index) => {
       const button = element("button", title);
+      /** Select this guide section and move focus to its heading. */
       button.onclick = () => {
         select(index);
         topic.focus();
@@ -269,11 +297,13 @@ async function loadGuide(language) {
   } catch {
     if (signal.aborted) return;
     const retry = element("button", text.retry);
+    /** Retry loading this guide language. */
     retry.onclick = () => loadGuide(language);
     message.replaceChildren(text.guideError + " ", retry);
   }
 }
 
+/** Switch between the catalogue and guide while preserving catalogue scroll. */
 function toggleGuide() {
   const language = document.documentElement.lang;
   const opening = guide.hidden;
@@ -288,10 +318,12 @@ function toggleGuide() {
 }
 
 guideToggle.onclick = guideBack.onclick = toggleGuide;
+/** Return from the guide to the catalogue when Escape is pressed. */
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !guide.hidden) toggleGuide();
 });
 
+/** Update visible interface labels and language metadata. */
 function setLanguage(language) {
   const text = labels[language];
   document.documentElement.lang = language;
@@ -309,10 +341,12 @@ function setLanguage(language) {
   document.querySelector(".credits a").setAttribute("aria-label", text.repository);
 }
 
+/** Return the selected checkbox values in a filter group. */
 function selectedKeys(group) {
   return new Set(Array.from(group.querySelectorAll(":checked"), input => input.value));
 }
 
+/** Rebuild one filter group and preserve its current selections. */
 function renderOptions(group, filters, language) {
   const selected = selectedKeys(group);
   const title = filters.labels[group.id][language];
@@ -334,11 +368,13 @@ function renderOptions(group, filters, language) {
   return selection;
 }
 
+/** Connect search and filter controls to catalogue results. */
 function configureFilters(recipes, filters, language) {
   const text = labels[language];
   const baseLabel = renderOptions(bases, filters, language);
   const flavorLabel = renderOptions(flavors, filters, language);
 
+  /** Recompute the matches and refresh the filter labels and controls. */
   function refresh() {
     const activeBases = selectedKeys(bases);
     const activeFlavors = selectedKeys(flavors);
@@ -358,6 +394,7 @@ function configureFilters(recipes, filters, language) {
   query.oninput = refresh;
   bases.onchange = refresh;
   flavors.onchange = refresh;
+  /** Clear all filters and return focus to search. */
   reset.onclick = () => {
     query.value = "";
     for (const input of search.querySelectorAll(":checked")) input.checked = false;
@@ -367,6 +404,7 @@ function configureFilters(recipes, filters, language) {
   refresh();
 }
 
+/** Show matching recipes and update result count, skip link, and status. */
 function updateResults(matches, text) {
   const ids = new Set(matches.map(recipe => `recipe-${recipe.number}`));
   for (const item of catalogue.querySelectorAll("li")) {
@@ -382,6 +420,7 @@ function updateResults(matches, text) {
   status.textContent = matches.length ? "" : text.noResults;
 }
 
+/** Find the first visible recipe, preferring an expanded recipe. */
 function visibleRecipe() {
   let first;
   for (const item of catalogue.querySelectorAll("li")) {
@@ -399,24 +438,25 @@ let request;
 let requestedLanguage;
 let position;
 
+/** Save open recipe IDs and the visible recipe position before a rerender. */
 function rememberCataloguePosition() {
   if (!catalogue.childElementCount) return;
   expanded.clear();
   for (const details of catalogue.querySelectorAll("details[open]")) {
     expanded.add(details.parentElement.id);
   }
-  const quizVisible =
-    !panel.hidden &&
-    panel.getBoundingClientRect().bottom > 0;
+  const quizVisible = !panel.hidden && panel.getBoundingClientRect().bottom > 0;
   position = quizVisible ? undefined : visibleRecipe();
 }
 
+/** Restore the saved recipe position after the catalogue is rendered. */
 function restoreCataloguePosition() {
   if (!position || menu.hidden) return;
   const item = document.getElementById(position.id);
   if (item && !item.hidden) window.scrollBy(0, item.getBoundingClientRect().top - position.top);
 }
 
+/** Replace catalogue content with a localized status message. */
 function showCatalogueStatus(language, message) {
   rememberCataloguePosition();
   catalogue.replaceChildren();
@@ -426,12 +466,14 @@ function showCatalogueStatus(language, message) {
   status.textContent = message;
 }
 
+/** Fetch and parse JSON data, rejecting unsuccessful HTTP responses. */
 async function loadData(path, signal) {
   const response = await fetch(path, { signal });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
 }
 
+/** Load catalogue data and render recipes, filters, and quiz controls. */
 async function loadCatalogue(language) {
   request?.abort();
   request = new AbortController();
@@ -475,6 +517,7 @@ async function loadCatalogue(language) {
     if (signal.aborted) return;
     showCatalogueStatus(language, text.error + " ");
     const retry = element("button", text.retry);
+    /** Retry loading the same catalogue language. */
     retry.addEventListener("click", () => loadCatalogue(language));
     status.append(retry);
   } finally {
@@ -484,6 +527,7 @@ async function loadCatalogue(language) {
 
 for (const panel of search.querySelectorAll("details")) {
   panel.open = window.matchMedia("(width > 56rem)").matches;
+  /** Close an open filter panel on Escape and return focus to its summary. */
   panel.addEventListener("keydown", event => {
     if (event.key === "Escape" && panel.open) {
       panel.open = false;
@@ -493,6 +537,7 @@ for (const panel of search.querySelectorAll("details")) {
 }
 
 for (const button of languages.querySelectorAll("button")) {
+  /** Save and load the selected language, including an open guide. */
   button.addEventListener("click", () => {
     if (button.lang === requestedLanguage) return;
     rememberLanguage(window, button.lang);
