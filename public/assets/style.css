@@ -1054,9 +1054,16 @@ nav button[aria-controls]:hover,
   text-wrap: balance;
 }
 
-.choices button:is(:hover, :focus-visible) {
+.choices button:focus-visible {
   color: white;
   background: var(--wine);
+}
+
+@media (hover: hover) {
+  .choices button:hover {
+    color: white;
+    background: var(--wine);
+  }
 }
 
 #quiz .watercolor {

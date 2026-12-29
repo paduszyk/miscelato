@@ -196,6 +196,8 @@ but have no close match among the twelve flavor options.
 Open **Quiz** in the catalogue navigation bar. Choose one answer to advance, or use
 **Previous question** to change your last choice. Tab moves between
 buttons and Enter or Space selects an answer.
+Answer hover styling is shown only on devices that support hover; keyboard
+focus remains visible on all devices.
 Each attempt draws 12 distinct questions from a pool of 20. The quiz shuffles
 each question’s four answers independently. Going back, closing the quiz
 or switching languages preserves both orders and your progress.
