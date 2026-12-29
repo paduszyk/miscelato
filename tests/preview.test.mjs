@@ -41,6 +41,15 @@ test("local preview serves the catalogue under its project path", async t => {
     /<a href="https:\/\/github\.com\/paduszyk\/miscelato">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*paduszyk\/miscelato\s*<\/a>\s*<!-- deployed-commit -->/s,
   );
   const css = await (await fetch(page.url + "assets/style.css")).text();
+  assert.match(
+    css,
+    /\.choices button:focus-visible\s*\{\s*color: white;\s*background: var\(--wine\);/,
+  );
+  assert.match(
+    css,
+    /@media \(hover: hover\)\s*\{\s*\.choices button:hover\s*\{\s*color: white;\s*background: var\(--wine\);/,
+  );
+  assert.equal((css.match(/\.choices button:hover\b/g) || []).length, 1);
   const selectors = css.match(/([^{}]+)\{\s*filter: url\(#garnish-paper\)/);
   assert.ok(selectors, "Missing garnish transparency rule");
   const keys = Array.from(selectors[1].matchAll(/\/([\w-]+)\.webp/g), match => match[1]);
