@@ -30,7 +30,7 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.doesNotMatch(footer, /Wariant klasycznego koktajlu/);
   assert.match(
     footer,
-    /<a href="https:\/\/github\.com\/paduszyk\/miscelato" aria-label="Miscelato na GitHubie">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*<\/a>/s,
+    /<a href="https:\/\/github\.com\/paduszyk\/miscelato">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*paduszyk\/miscelato\s*<\/a>\s*<!-- deployed-commit -->/s,
   );
   const css = await (await fetch(page.url + "assets/style.css")).text();
   const selectors = css.match(/([^{}]+)\{\s*filter: url\(#garnish-paper\)/);

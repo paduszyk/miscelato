@@ -31,7 +31,6 @@ export const labels = {
     variant: "* Wariant klasycznego koktajlu",
     alcoholWarning:
       "Nie pij alkoholu, jeśli masz mniej niż 18 lat, jesteś w ciąży lub planujesz prowadzić pojazd.",
-    repository: "Miscelato na GitHubie",
     top: "Wróć na górę ↑",
   },
   en: {
@@ -62,7 +61,6 @@ export const labels = {
     close: "Close",
     variant: "* A twist on a classic cocktail",
     alcoholWarning: "Do not drink alcohol if you are under 18, pregnant or planning to drive.",
-    repository: "Miscelato on GitHub",
     top: "Back to top ↑",
   },
   it: {
@@ -93,7 +91,6 @@ export const labels = {
     close: "Chiudi",
     variant: "* Variante di un cocktail classico",
     alcoholWarning: "Non bere alcol se hai meno di 18 anni, sei in gravidanza o devi guidare.",
-    repository: "Miscelato su GitHub",
     top: "Torna su ↑",
   },
 };
