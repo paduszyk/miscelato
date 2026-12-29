@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="glass">
+      <stop stop-color="#9fbbbe"/>
+      <stop offset=".25" stop-color="#fff"/>
+      <stop offset=".7" stop-color="#cedede"/>
+      <stop offset="1" stop-color="#81a0a9"/>
+    </linearGradient>
+    <linearGradient id="cola" x2=".3" y2="1">
+      <stop stop-color="#e99c43"/>
+      <stop offset=".3" stop-color="#883915"/>
+      <stop offset=".7" stop-color="#42181a"/>
+      <stop offset="1" stop-color="#ac501a"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="104" cy="181" rx="50" ry="7" fill="#825237" opacity=".16"/>
+  <path d="M56 24Q100 10 144 24L136 177Q100 190 64 177Z" fill="url(#glass)" stroke="#81969b"/>
+  <path d="M60 39H140L133 167Q100 179 67 167Z" fill="url(#cola)"/>
+  <ellipse cx="100" cy="39" rx="40" ry="7" fill="#a24a18" stroke="#f8c575" stroke-width="3"/>
+  <g fill="#fff3d4" fill-opacity=".4" stroke="#fff9e1" stroke-opacity=".7" stroke-width="2">
+    <path d="M66 31L90 22L103 47L77 57Z"/>
+    <path d="M110 27L136 34L129 61L102 52Z"/>
+    <path d="M82 63L108 54L117 80L90 89Z"/>
+  </g>
+  <path d="M56 24Q100 38 144 24M68 45L74 161M135 63L130 149" fill="none" stroke="white" opacity=".6" stroke-width="4"/>
+  <g fill="#ffdb8d">
+    <circle cx="118" cy="94" r="3"/>
+    <circle cx="114" cy="106" r="2"/>
+    <circle cx="86" cy="131" r="2"/>
+    <circle cx="88" cy="119" r="3"/>
+    <circle cx="109" cy="147" r="2"/>
+  </g>
+</svg>

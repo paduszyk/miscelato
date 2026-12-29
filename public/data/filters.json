@@ -7,6 +7,7 @@
   "bases": {
     "gin": { "pl": "Gin", "en": "Gin", "it": "Gin" },
     "vodka": { "pl": "Wódka", "en": "Vodka", "it": "Vodka" },
+    "tequila": { "pl": "Tequila", "en": "Tequila", "it": "Tequila" },
     "rum": { "pl": "Rum", "en": "Rum", "it": "Rum" },
     "whiskey": { "pl": "Whiskey", "en": "Whiskey", "it": "Whisky" },
     "cognac": { "pl": "Koniak", "en": "Cognac", "it": "Cognac" },
@@ -26,6 +27,7 @@
     "tropical": { "pl": "Tropikalny", "en": "Tropical", "it": "Tropicale" },
     "refreshing": { "pl": "Rześki", "en": "Refreshing", "it": "Rinfrescante" },
     "coffee": { "pl": "Kawa", "en": "Coffee", "it": "Caffè" },
+    "cola": { "pl": "Cola", "en": "Cola", "it": "Cola" },
     "dry": { "pl": "Wytrawny", "en": "Dry", "it": "Secco" }
   },
   "recipes": {
@@ -87,6 +89,8 @@
     "56": { "bases": ["whiskey"], "flavors": ["coffee", "sweet"] },
     "57": { "bases": ["whiskey"], "flavors": ["coffee", "sweet", "bitter"] },
     "58": { "bases": ["vodka"], "flavors": ["coffee", "sweet", "bitter"] },
-    "59": { "bases": ["whiskey"], "flavors": ["coffee", "sweet", "bitter", "citrus"] }
+    "59": { "bases": ["whiskey"], "flavors": ["coffee", "sweet", "bitter", "citrus"] },
+    "60": { "bases": ["rum"], "flavors": ["cola", "refreshing", "citrus"] },
+    "61": { "bases": ["vodka", "tequila", "rum", "gin", "liqueur"], "flavors": ["cola", "sweet", "sour"] }
   }
 }
