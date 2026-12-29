@@ -25,6 +25,8 @@ test("local preview serves the catalogue under its project path", async t => {
     ["data/guides.pl.json", "application/json"],
     ["data/guides.en.json", "application/json"],
     ["artwork/cocktails/enzoni.webp", "image/webp"],
+    ["artwork/guides/spirits.webp", "image/webp"],
+    ["artwork/guides/jigger.webp", "image/webp"],
   ]) {
     const response = await fetch(page.url + file);
     assert.equal(response.status, 200, file);

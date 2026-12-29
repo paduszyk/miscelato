@@ -475,6 +475,17 @@ nav button[aria-pressed="true"], nav button:hover {
   outline-color: var(--wine);
 }
 
+#guide img {
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 14rem);
+  height: 12rem;
+  margin: 1rem auto 0;
+  padding: 0.5rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
 #guide dl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
@@ -485,6 +496,23 @@ nav button[aria-pressed="true"], nav button:hover {
 #guide dl div {
   padding: 1.25rem 0;
   border-bottom: 1px dotted var(--rule);
+}
+
+#guide dl div:has(img) {
+  --size: clamp(5rem, 23vw, 8rem);
+  position: relative;
+  min-height: var(--size);
+  padding-left: calc(var(--size) + 0.75rem);
+}
+
+#guide dt img {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: var(--size);
+  height: var(--size);
+  margin: 0;
 }
 
 #guide dt {

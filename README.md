@@ -143,8 +143,11 @@ languages and contain 24 entries in total per language.
 Base spirits and Liqueurs and wines each share one section illustration.
 Garnishes, Bar tools and Glassware and ice have one illustration per entry.
 Each `image` value names a file under `reference/artwork/guides/` without
-the `.webp` extension. Run `node --test tests/guides.test.mjs` to check
-section order, entry counts, text and the 18 image references per language.
+the `.webp` extension. The [18 original watercolors](docs/artwork/guides/)
+are unchanged copies. They appear above a section or beside an entry with
+padding and `object-fit: contain` to keep the full illustration visible.
+Run `node --test tests/guides.test.mjs tests/watercolors.test.mjs` to check
+the content, image mappings, file inventory and WebP headers.
 
 ## Development
 
@@ -212,5 +215,4 @@ steps are proposals for review, each with its own tests and documentation.
 
 1. Complete. Import and validate both [bar guide files](#bar-guide-content).
 2. Complete. Add bilingual guide navigation, text and a return to the catalogue.
-3. Import only the referenced guide watercolors. Verify their mappings
-   and check that each illustration fits without cropping.
+3. Complete. Display and verify all 18 original guide watercolors.

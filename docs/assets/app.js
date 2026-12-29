@@ -212,6 +212,13 @@ function updateHeading(text) {
   guideToggle.setAttribute("aria-expanded", String(!guide.hidden));
 }
 
+function guideWatercolor(key) {
+  const image = document.createElement("img");
+  image.alt = "";
+  image.src = `./artwork/guides/${key}.webp`;
+  return image;
+}
+
 async function loadGuide(language) {
   guideRequest?.abort();
   guideRequest = new AbortController();
@@ -231,12 +238,16 @@ async function loadGuide(language) {
     const sections = Object.entries(data);
     function select(index) {
       topicIndex = index;
-      const [title, { entries }] = sections[index];
+      const [title, { entries, image }] = sections[index];
       topic.textContent = title;
+      section.replaceChildren(topic, list);
+      if (image) topic.after(guideWatercolor(image));
       list.replaceChildren();
       for (const [name, entry] of Object.entries(entries)) {
         const row = document.createElement("div");
-        row.append(element("dt", name), element("dd", entry.text));
+        const term = element("dt", name);
+        if (entry.image) term.prepend(guideWatercolor(entry.image));
+        row.append(term, element("dd", entry.text));
         list.append(row);
       }
       Array.from(topics.children).forEach((button, i) => {
