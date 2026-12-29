@@ -25,7 +25,7 @@ The browser tab shows the localized view name and a simplified version of
 the cocktail glass logo.
 
 Before opening the catalogue, visitors confirm that they are at least 18.
-Visitors who check **Remember me for 6 months** (unchecked by default) get the
+Visitors who check **Remember me** (unchecked by default) get the
 confirmation saved in the `miscelato.ageConfirmed` cookie for six months
 (`Path=/`, `SameSite=Lax`). It is used only to remember the confirmation and is
 not used for tracking. Without it, no cookie is saved and the gate returns on
