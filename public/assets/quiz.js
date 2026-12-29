@@ -11,6 +11,11 @@
 
 export const roundLength = 12;
 
+/** Return the remaining time before a completed quiz result can be shown. */
+export function resultWait(finishedAt, now = Date.now()) {
+  return Math.max(0, finishedAt + 1500 - now);
+}
+
 /** Sample indices without replacement. */
 function drawIndices(size, count, random) {
   const remaining = Array.from({ length: size }, (_, index) => index);

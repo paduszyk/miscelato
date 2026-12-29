@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { drawQuestions, quizStep } from "../public/assets/quiz.js";
+import { drawQuestions, quizStep, resultWait } from "../public/assets/quiz.js";
 import { filterRecipes } from "../public/assets/catalogue.js";
 import filters from "../public/data/filters.json" with { type: "json" };
 import recipesPL from "../public/data/recipes.pl.json" with { type: "json" };
@@ -11,6 +11,13 @@ import english from "../public/data/quiz.en.json" with { type: "json" };
 import recipes from "../public/data/recipes.en.json" with { type: "json" };
 
 const order = drawQuestions(english.questions, () => 0.99);
+
+test("the result waits 1.5 seconds after the final answer", () => {
+  assert.equal(resultWait(1000, 1000), 1500);
+  assert.equal(resultWait(1000, 2499), 1);
+  assert.equal(resultWait(1000, 2500), 0);
+  assert.equal(resultWait(1000, 4000), 0);
+});
 
 test("a round draws twelve distinct questions without changing the pool", () => {
   const pool = Object.freeze([...english.questions]);

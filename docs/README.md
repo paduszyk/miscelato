@@ -202,7 +202,8 @@ Each attempt draws 12 distinct questions from a pool of 20. The quiz shuffles
 each question’s four answers independently. Going back, closing the quiz
 or switching languages preserves both orders and your progress.
 Reloading or choosing **Try again** starts a fresh draw.
-After question twelve, the result shows your cocktail and its watercolor.
+After question twelve, a loading indicator appears briefly before the result
+shows your cocktail and its watercolor.
 Choose **View recipe** to read the full recipe inside the quiz, even if
 your filters exclude it. Escape closes the recipe first, then the quiz.
 **Back to menu** returns focus to search with your query and selections
@@ -381,4 +382,5 @@ with a fresh page in Polish and no filters.
    to **Polish**. Return to the menu and check the same question and search.
 5. Check that the bar still shows 2/12. Go back one question and confirm
    it returns to 1/12. Finish the quiz and check that the bar fills on
-   question 12, disappears on the result and resets to 1/12 on retry.
+   question 12, gives way to a loading indicator before the result and resets
+   to 1/12 on retry.
