@@ -90,7 +90,7 @@ empty strings for `taste` and `garnish`. Keep both fields present.
 
 Preserve the ingredient text, counts and explicit units. Use the supplied
 serving and variation guidance. Never invent translations, quantities or
-structured ingredient data. The 55 pairs intentionally share 25 watercolors.
+structured ingredient data. The 55 recipes intentionally share 25 watercolors.
 The [cocktail artwork](../public/artwork/cocktails/) contains square display
 copies of the 25 referenced originals. The unedited WebPs are in the export.
 The display files crop or pad the source canvas around the painted area.
@@ -100,8 +100,9 @@ illustrations use empty alternative text because adjacent labels identify them.
 
 The menu, language label, loading message, recipe labels and notes in
 [`language.js`](../public/assets/language.js) come from the export’s
-`reference/ui.pl.json` and `reference/ui.en.json`. The serving guidance
-differs by language. Preserve each version as supplied. The empty state refers to
+`reference/ui.pl.json` and `reference/ui.en.json`. The Italian strings are
+translations of the English ones. The serving guidance differs between Polish
+and English. Preserve each version as supplied. The empty state refers to
 the catalogue itself, and the error message offers a retry button.
 
 ### Coffee cocktails
@@ -158,8 +159,9 @@ intact. Choose **Try again** to start over.
 The [Polish](../public/data/quiz.pl.json) and [English](../public/data/quiz.en.json)
 files contain ten questions each. The title, recipe and retry button labels,
 questions 1–3 and all outcomes come unchanged from the corresponding
-`reference/ui.*.json` in the export. Questions 4–10 are original bilingual
-additions for Miscelato.
+`reference/ui.*.json` in the export. Questions 4–10 are original additions
+for Miscelato, written in Polish and English. The
+[Italian quiz](../public/data/quiz.it.json) is translated from English.
 
 Each question starts with a prompt followed by four answers. Keep questions
 and answers aligned by position across languages. In order, the answers vote
@@ -182,7 +184,9 @@ Your search, filter selections and quiz progress stay in place.
 
 The [Polish](../public/data/guides.pl.json) and [English](../public/data/guides.en.json)
 files are unchanged copies of `reference/guides.pl.json` and
-`reference/guides.en.json` from the export. Each file uses localized section
+`reference/guides.en.json` from the export. The
+[Italian guide](../public/data/guides.it.json) is translated from English.
+Each file uses localized section
 titles as keys. Within each section, `entries` maps localized names to objects
 with a `text` description. The five sections have the same order in all three
 languages and contain 24 entries in total per language.

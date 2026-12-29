@@ -26,7 +26,7 @@ translation, draw an illustration or edit the catalogue files.
    JavaScript modules and JSON. See the [technical guide](docs/README.md)
    for the project structure and content rules.
 4. For visible changes, run `npm start` and open the
-   [local catalogue](http://127.0.0.1:8000/miscelato/). Check both languages
+   [local catalogue](http://127.0.0.1:8000/miscelato/). Check all three languages
    on narrow and wide screens and try navigating with the keyboard.
 5. Run `npm run format:check`, `npm run lint` and `npm test`.
 6. Open a pull request against `main`. Describe the change, link any related
