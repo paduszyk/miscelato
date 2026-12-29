@@ -28,6 +28,7 @@ body {
 #brand {
   display: grid;
   grid-template-columns: auto auto;
+  column-gap: 0.5rem;
   align-items: center;
   justify-content: center;
   text-align: center;
