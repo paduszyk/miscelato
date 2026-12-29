@@ -50,7 +50,9 @@ translated text. **Reset filters** clears all controls and returns focus
 to search. Expanded rows stay open.
 
 Filter groups start collapsed above the recipes on narrow screens. Above
-56rem, they start open in a sidebar to the left of the recipes.
+56rem, they start open in a sidebar to the left of the recipes. Headings,
+option rows and the recipe count share a left edge. The arrows and reset
+button sit on the right.
 Use any heading to toggle its options. Click an option or focus it and
 press Space to toggle it. Selected options have bold text on a burgundy
 background. Press Escape within an open group

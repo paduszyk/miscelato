@@ -572,6 +572,26 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
     margin-inline: 0;
   }
 
+  search summary {
+    grid-template-columns: 0 1fr auto;
+  }
+
+  search summary span {
+    text-align: left;
+  }
+
+  search fieldset {
+    justify-content: flex-start;
+  }
+
+  search output {
+    padding-left: 0;
+  }
+
+  search button {
+    padding-right: 0;
+  }
+
   search + [role="status"]:empty {
     margin: 0;
   }
