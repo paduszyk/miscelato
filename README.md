@@ -200,19 +200,26 @@ error for the recipe request to check loading, empty and retry states.
 
 ## Scope review
 
-Keep deployment disabled. Personal recipes are deferred. The following
-steps are proposals for review, each with its own tests and documentation.
+The current scope is complete in Polish and English.
 
-### Cocktail quiz
+| Area | Coverage |
+| --- | --- |
+| [Catalogue](#content) | 55 recipes, 25 watercolors, text search and combined alcohol base and flavor filters |
+| [Quiz](#quiz-content) | 10 questions, four outcomes and access to the winning recipe regardless of filters |
+| [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors |
 
-1. Complete. Prepare and validate the ten bilingual questions and four
-   outcomes described in [Quiz content](#quiz-content).
-2. Complete. Implement and test scoring and tie-breaking.
-3. Complete. Add a bilingual quiz with keyboard controls, results and restart.
-4. Complete. Show the matching recipe by number and return to the filtered menu.
+Personal recipes remain deferred. Deployment stays disabled.
 
-### Bar guides
+### Check progress across views
 
-1. Complete. Import and validate both [bar guide files](#bar-guide-content).
-2. Complete. Add bilingual guide navigation, text and a return to the catalogue.
-3. Complete. Display and verify all 18 original guide watercolors.
+Use the [local preview](#local-preview) at narrow and wide widths. Start
+with a fresh page in Polish and no filters.
+
+1. Search for `Enzoni`. Confirm that four recipes match. Open the quiz and
+   choose the first answer to reach question 2.
+2. Open **Przewodnik**, select **Akcesoria barmańskie** and switch to
+   **EN**. Confirm that **Bar tools** remains selected.
+3. Press Escape. Check that the quiz is on question 2 and the search still
+   shows `Enzoni` with four matches.
+4. Reopen **Bar guide**, check that **Bar tools** is selected and switch
+   to **PL**. Return to the menu and check the same question and search.
