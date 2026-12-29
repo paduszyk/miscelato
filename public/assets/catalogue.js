@@ -109,7 +109,7 @@ export function groupRecipes(recipes) {
  * @returns {string} Path to the recipe illustration.
  */
 export function watercolorPath(recipe) {
-  if (recipe.image === "cola") return "./artwork/cola.svg";
+  if (recipe.image === "cola") return "./artwork/cola.png";
   if (recipe.artwork === "coffee") {
     return `./artwork/coffee/${recipe.image}.png`;
   }

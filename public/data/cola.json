@@ -19,6 +19,26 @@
       "taste": "słodko-kwaśny, z nutą coli",
       "garnish": "Plasterek cytryny (opcjonalnie)",
       "image": "cola"
+    },
+    {
+      "number": 62,
+      "name": "Whiskey & Cola",
+      "category": "Koktajle z colą",
+      "ingredients": "1 miarka irlandzkiej whiskey Jameson Original · 150 ml schłodzonej coli",
+      "method": "Napełnij schłodzoną szklankę highball dużymi kostkami lodu. Wlej whiskey i powoli dolej colę, aby zachować bąbelki.",
+      "taste": "słodki, z nutami coli i wanilii",
+      "garnish": "Cząstka cytryny lub pomarańczy (opcjonalnie)",
+      "image": "cola"
+    },
+    {
+      "number": 63,
+      "name": "Batanga",
+      "category": "Koktajle z colą",
+      "ingredients": "60 ml tequili Olmeca Silver · 150 ml coli · 15 ml soku z limonki lub cytryny · sól do ozdobienia brzegu szklanki",
+      "method": "Ozdób brzeg szklanki solą. Dodaj lód i wlej tequilę. Dolej colę i sok, a następnie wymieszaj.",
+      "taste": "cytrusowy, z nutą coli i słonym akcentem",
+      "garnish": "",
+      "image": "cola"
     }
   ],
   "en": [
@@ -41,6 +61,26 @@
       "taste": "sweet and sour with a hint of cola",
       "garnish": "Lemon slice (optional)",
       "image": "cola"
+    },
+    {
+      "number": 62,
+      "name": "Whiskey & Cola",
+      "category": "Cola cocktails",
+      "ingredients": "1 measure Jameson Original Irish whiskey · 150 ml chilled cola",
+      "method": "Fill a chilled highball with large ice cubes. Add the whiskey, then slowly pour in the cola to keep the fizz.",
+      "taste": "sweet with notes of cola and vanilla",
+      "garnish": "Lemon or orange wedge (optional)",
+      "image": "cola"
+    },
+    {
+      "number": 63,
+      "name": "Batanga",
+      "category": "Cola cocktails",
+      "ingredients": "60 ml Olmeca Silver tequila · 150 ml cola · 15 ml lime or lemon juice · salt for the rim",
+      "method": "Salt the rim of the glass. Add ice and pour in the tequila. Add the cola and juice, then stir.",
+      "taste": "citrusy with notes of cola and a salty finish",
+      "garnish": "",
+      "image": "cola"
     }
   ],
   "it": [
@@ -62,6 +102,26 @@
       "method": "Riempi di ghiaccio un bicchiere highball. Versa i distillati, il Cointreau, il succo di limone e lo sciroppo. Completa con la cola e mescola delicatamente.",
       "taste": "agrodolce con una nota di cola",
       "garnish": "Una fetta di limone (facoltativa)",
+      "image": "cola"
+    },
+    {
+      "number": 62,
+      "name": "Whiskey & Cola",
+      "category": "Cocktail con la cola",
+      "ingredients": "1 misurino di whiskey irlandese Jameson Original · 150 ml di cola fredda",
+      "method": "Riempi un bicchiere highball freddo con cubetti di ghiaccio grandi. Versa il whiskey, poi aggiungi lentamente la cola per preservarne le bollicine.",
+      "taste": "dolce con note di cola e vaniglia",
+      "garnish": "Uno spicchio di limone o di arancia (facoltativo)",
+      "image": "cola"
+    },
+    {
+      "number": 63,
+      "name": "Batanga",
+      "category": "Cocktail con la cola",
+      "ingredients": "60 ml di tequila Olmeca Silver · 150 ml di cola · 15 ml di succo di lime o di limone · sale per il bordo del bicchiere",
+      "method": "Passa il bordo del bicchiere nel sale. Aggiungi il ghiaccio e versa la tequila. Unisci la cola e il succo, poi mescola.",
+      "taste": "agrumato con note di cola e un finale salato",
+      "garnish": "",
       "image": "cola"
     }
   ]

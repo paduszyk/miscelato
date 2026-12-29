@@ -13,7 +13,7 @@ separate modules under [assets](../public/assets/).
 
 ## Catalogue behavior
 
-Miscelato lists 61 cocktails in Polish, English and Italian, grouped by category.
+Miscelato lists 63 cocktails in Polish, English and Italian, grouped by category.
 The tab icon uses a simplified version of the cocktail glass in the header.
 The variant note and back-to-top link sit below the recipes. The dark footer
 shows three pictograms on the left with a shared, localized warning against
@@ -125,12 +125,16 @@ for Miscelato and saved as square transparent PNGs.
 
 ### Cola cocktails
 
-[Cola recipes](../public/data/cola.json) follow the IBA specifications for
+The first two [cola recipes](../public/data/cola.json) follow the IBA specifications for
 [Cuba Libre](https://iba-world.com/iba-cocktail/cuba-libre/) (60) and
 [Long Island Iced Tea](https://iba-world.com/iba-cocktail/long-island-iced-tea/) (61).
 The former uses 120 ml of cola. The latter uses cola to top up the glass.
-Both share a [highball illustration](../public/artwork/cola.svg) and the
-**Cola** flavor tag. Add **Tequila** to narrow the results to recipe 61.
+Whiskey & Cola (62) follows [Jameson](https://www.jamesonwhiskey.com/en-gb/cocktail-recipes/whiskey-and-coke/)
+and keeps its serving of one measure of whiskey. Batanga (63) follows
+[Olmeca](https://olmecatequila.com/cocktail/batanga-3/) and allows lime or lemon juice.
+
+All four share an AI-generated [highball watercolor](../public/artwork/cola.png)
+and the **Cola** flavor tag. Add **Tequila** to find recipes 61 and 63.
 
 ### Alcohol base and flavor
 
@@ -308,7 +312,7 @@ loading, empty and retry states.
 Check the compact filters with all three groups open. Tab to **Gin**, press
 Space and verify that the whole button shows focus and selection without
 a visible checkbox. Select **Citrus** and **Gin and citrus**, switch languages and check all three
-choices. Reset and confirm all 61 recipes return. At phone widths, check
+choices. Reset and confirm all 63 recipes return. At phone widths, check
 that options wrap without scrolling sideways and remain at least 44px tall.
 
 Check short and tall glasses in thumbnails, expanded recipes, the quiz
@@ -322,7 +326,7 @@ The current scope is complete in Polish, English and Italian.
 
 | Area                            | Coverage                                                                                 |
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Catalogue](#content)           | 61 recipes, 30 illustrations, text search and combined base, flavor and category filters |
+| [Catalogue](#content)           | 63 recipes, 30 illustrations, text search and combined base, flavor and category filters |
 | [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters   |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                                |
 

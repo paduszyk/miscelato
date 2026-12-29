@@ -101,7 +101,7 @@ test("coffee and whiskey select the same three drinks in all languages", () => {
     ["it", italian],
   ]) {
     const recipes = originals.concat(coffee[language], cola[language]);
-    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 61);
+    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 63);
     const matches = bases =>
       filterRecipes(recipes, filters.recipes, "", new Set(bases), new Set(["coffee"]));
     assert.deepEqual(
@@ -118,19 +118,20 @@ test("coffee and whiskey select the same three drinks in all languages", () => {
   }
 });
 
-test("cola finds both highballs and tequila narrows the results to Long Island Iced Tea", () => {
+test("cola combines with tequila and whiskey in all three languages", () => {
   for (const recipes of [cola.pl, cola.en, cola.it]) {
     const matches = bases =>
       filterRecipes(recipes, filters.recipes, "cola", new Set(bases), new Set(["cola"])).map(
         recipe => recipe.number,
       );
-    assert.deepEqual(matches([]), [60, 61]);
-    assert.deepEqual(matches(["tequila"]), [61]);
+    assert.deepEqual(matches([]), [60, 61, 62, 63]);
+    assert.deepEqual(matches(["tequila"]), [61, 63]);
+    assert.deepEqual(matches(["whiskey"]), [62]);
     for (const recipe of recipes) {
       const source = cola.en.find(entry => entry.number === recipe.number);
       assert.equal(recipe.name, source.name);
       assert.deepEqual(recipe.ingredients.match(/\d+ ml/g), source.ingredients.match(/\d+ ml/g));
-      assert.ok(recipe.method && recipe.garnish && recipe.taste);
+      assert.ok(recipe.method && typeof recipe.garnish === "string" && recipe.taste);
     }
   }
 });
