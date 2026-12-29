@@ -19,6 +19,7 @@ On wide screens, search sits between the brand and the menu and language buttons
 At 64rem and below, the buttons come first, followed by the centered logo and
 brand, then the full-width search field. The rows have 1.25rem gaps.
 A divider separates the guide and quiz. Above 64rem, a second divider precedes the flags.
+The stacked navbar uses smaller flags with the same tap targets. The wide navbar uses larger menu text.
 The glass logo matches the combined height of the title and subtitle, with
 a 0.5rem gap between the logo and text.
 The variant note and back-to-top link sit below the recipes. The dark footer
