@@ -21,7 +21,7 @@ brand, then the full-width search field. The rows have 1.25rem gaps.
 A divider separates the guide and quiz. On wide screens, the menu is centered
 between search and the language selector.
 The stacked navbar uses smaller flags with the same tap targets. The wide navbar uses larger menu text.
-The glass logo sits beside the Miscelato title. The browser tab shows the
+The glass logo matches the font size of the Miscelato title. The browser tab shows the
 localized name of the current view.
 The variant note and back-to-top link sit below the recipes. The dark footer
 shows three pictograms on the left with a shared, localized warning against
