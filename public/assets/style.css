@@ -36,8 +36,8 @@ body {
 
 #brand svg {
   grid-row: span 2;
-  width: 4.5rem;
-  height: auto;
+  width: auto;
+  height: 3.625rem;
 }
 
 #brand p {
@@ -667,6 +667,10 @@ nav [role="group"] {
 }
 
 @media (max-width: 64rem) {
+  nav:not([hidden]) {
+    row-gap: 1.25rem;
+  }
+
   nav [role="group"] {
     margin-left: auto;
   }
