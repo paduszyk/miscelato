@@ -571,5 +571,16 @@ for (const button of languages.querySelectorAll("button")) {
     if (!guide.hidden) loadGuide(button.lang);
   });
 }
+// Keep keyboard and reading order aligned with the stacked navbar.
+const brand = navigation.querySelector("#brand");
+const stackedNav = window.matchMedia("(max-width: 64rem)");
+function arrangeNavigation() {
+  const focused = document.activeElement;
+  if (stackedNav.matches) navigation.append(brand, searchBar);
+  else navigation.prepend(brand, searchBar);
+  if (searchBar.contains(focused)) focused.focus({ preventScroll: true });
+}
+stackedNav.addEventListener("change", arrangeNavigation);
+arrangeNavigation();
 navigation.hidden = false;
 loadCatalogue(preferredLanguage(window));

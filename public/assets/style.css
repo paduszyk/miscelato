@@ -651,6 +651,7 @@ nav [role="group"] {
     margin-left: auto;
   }
 
+  #brand,
   #search-bar {
     flex-basis: 100%;
     max-width: none;
@@ -658,10 +659,6 @@ nav [role="group"] {
 }
 
 @media (max-width: 38rem) {
-  #brand {
-    flex-basis: 100%;
-  }
-
   nav:not([hidden]) {
     column-gap: 0;
   }
