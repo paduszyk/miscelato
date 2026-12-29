@@ -10,7 +10,7 @@ It explores responsive layouts, keyboard navigation and how to keep your
 place when switching languages. The app runs in the browser without a
 framework, build step or runtime dependencies.
 
-[GitHub Pages](https://paduszyk.github.io/miscelato/) · [Technical guide](docs/README.md)
+[GitHub Pages](https://paduszyk.github.io/miscelato/) · [Technical guide](docs/README.md) · [Contributing](CONTRIBUTING.md)
 
 The [GitHub Pages workflow](.github/workflows/deploy.yml) deploys `public/`
 when changes reach `main`. In repository settings, set Pages' build and
