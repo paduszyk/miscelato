@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { artworkBounds, artworkLayout } from "../docs/assets/artwork.js";
 import { watercolorPath } from "../docs/assets/catalogue.js";
 import polish from "../docs/data/recipes.pl.json" with { type: "json" };
 import english from "../docs/data/recipes.en.json" with { type: "json" };
@@ -10,6 +11,29 @@ import guidesEN from "../docs/data/guides.en.json" with { type: "json" };
 const site = new URL("../docs/", import.meta.url);
 const directory = new URL("artwork/cocktails/", site);
 const guidesDirectory = new URL("artwork/guides/", site);
+
+test("every watercolor is centered with clearance on all four sides", () => {
+  const keys = [directory, guidesDirectory].flatMap(folder =>
+    readdirSync(folder).map(file => file.replace(/\.webp$/, ""))
+  );
+  assert.deepEqual(Object.keys(artworkBounds).sort(), keys.sort());
+  for (const key of keys) {
+    const [width, height, left, top, right, bottom] = artworkBounds[key];
+    assert.ok(0 <= left && left < right && right <= width, key);
+    assert.ok(0 <= top && top < bottom && bottom <= height, key);
+    const { scale, x, y } = artworkLayout(key);
+    const unit = scale / Math.max(width, height);
+    const margins = [
+      0.5 + x + (left - width / 2) * unit,
+      0.5 - x - (right - width / 2) * unit,
+      0.5 + y + (top - height / 2) * unit,
+      0.5 - y - (bottom - height / 2) * unit,
+    ];
+    assert.ok(Math.abs(margins[0] - margins[1]) < 1e-8, key);
+    assert.ok(Math.abs(margins[2] - margins[3]) < 1e-8, key);
+    assert.ok(Math.abs(Math.min(...margins) - 0.07) < 1e-8, key);
+  }
+});
 
 test("both catalogues reference exactly the published watercolors", () => {
   const files = readdirSync(directory).sort();

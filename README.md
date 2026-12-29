@@ -64,9 +64,12 @@ serving and variation guidance. Never invent translations, quantities or
 structured ingredient data. The 55 pairs intentionally share 25 watercolors.
 The [cocktail artwork](docs/artwork/cocktails/) contains only the referenced
 WebP originals, copied unchanged from the same directory in the export.
-Thumbnails and expanded illustrations use padding and `object-fit: contain`
-to keep the entire glass and garnish visible. Each image sits beside its
-recipe name and has empty alternative text to avoid repeating the name.
+The [artwork layout](docs/assets/artwork.js) records the source dimensions
+and painted bounds in pixels for each cocktail and guide watercolor.
+The browser centers the painted area in a square and scales its longest
+side to 86% of the frame. Only surplus paper margins fall outside the
+frame. The illustrations use `object-fit: contain` and empty alternative
+text because the adjacent labels already identify them.
 
 The menu, language label, loading message, recipe labels and notes in
 [`language.js`](docs/assets/language.js) come from the export’s
@@ -147,7 +150,7 @@ Garnishes, Bar tools and Glassware and ice have one illustration per entry.
 Each `image` value names a file under `reference/artwork/guides/` without
 the `.webp` extension. The [18 original watercolors](docs/artwork/guides/)
 are unchanged copies. They appear above a section or beside an entry with
-padding and `object-fit: contain` to keep the full illustration visible.
+the same framing as the cocktail illustrations.
 The six garnish files have opaque cream backgrounds. An SVG filter makes
 the pale paper transparent in the guide without altering the WebPs.
 When checking **Garnishes** at both widths, look for a continuous page
@@ -209,6 +212,11 @@ Space and verify that the whole button shows focus and selection without
 a visible checkbox. Select **Citrus**, switch languages and check both
 choices. Reset and confirm all 55 recipes return. At phone widths, check
 that options wrap without scrolling sideways and remain at least 44px tall.
+
+Check short and tall glasses in thumbnails, expanded recipes, the quiz
+result and the guide. Look for clearance around bases, stems and garnishes.
+Controls, focus outlines, image frames and the quiz panel share the 12px
+`--radius` setting in [style.css](docs/assets/style.css).
 
 ## Scope review
 
