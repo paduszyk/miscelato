@@ -29,7 +29,7 @@ const status = document.querySelector('[role="status"]');
 
 const catalogue = document.querySelector("#catalogue");
 const quizSection = document.querySelector("#quiz");
-const quizToggle = quizSection.querySelector("button");
+const quizToggle = navigation.querySelector("#quiz-toggle");
 const panel = document.querySelector("#quiz-panel");
 const answers = [];
 let questionOrder;
@@ -46,7 +46,8 @@ function element(tag, text) {
 function configureQuiz(recipes, language, signal) {
   const text = labels[language];
   let quiz;
-  quizToggle.textContent = text.quiz;
+  quizToggle.setAttribute("aria-label", text.quiz);
+  quizToggle.hidden = menu.hidden;
   quizSection.hidden = false;
 
   /** Render the current question or result and optionally move focus to it. */
@@ -153,13 +154,14 @@ function configureQuiz(recipes, language, signal) {
     panel.hidden = !panel.hidden;
     quizToggle.setAttribute("aria-expanded", String(!panel.hidden));
     if (!panel.hidden && !panel.childElementCount) load();
+    else if (!panel.hidden) panel.querySelector("h3, button")?.focus();
   };
   panel.replaceChildren();
   if (!panel.hidden) return load();
 }
 
 /** Handle Escape by closing an open result recipe or the quiz panel. */
-quizSection.onkeydown = event => {
+quizSection.onkeydown = quizToggle.onkeydown = event => {
   if (event.key === "Escape" && !panel.hidden) {
     const show = panel.querySelector(".show-recipe[aria-expanded=true]");
     if (show) {
@@ -318,6 +320,7 @@ function toggleGuide() {
   if (opening) menuScroll = window.scrollY;
   guide.hidden = !opening;
   menu.hidden = opening;
+  quizToggle.hidden = opening || quizSection.hidden;
   updateHeading(labels[language]);
   if (opening) loadGuide(requestedLanguage);
   else guideRequest?.abort();
@@ -476,6 +479,7 @@ function showCatalogueStatus(language, message) {
   catalogue.replaceChildren();
   search.hidden = true;
   quizSection.hidden = true;
+  quizToggle.hidden = true;
   setLanguage(language);
   status.textContent = message;
 }
