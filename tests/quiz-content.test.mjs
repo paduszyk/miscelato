@@ -53,7 +53,9 @@ for (const [language, quiz, recipes] of [
         32: 13,
       },
     );
-    for (const [number, description] of [...quiz.outcomes, ...Object.values(quiz.blends)]) {
+    const results = [...quiz.outcomes, ...Object.values(quiz.blends)];
+    assert.equal(new Set(results.map(([, text]) => text)).size, 16);
+    for (const [number, description] of results) {
       assert.ok(
         recipes.some(recipe => recipe.number === number),
         `Missing recipe #${number}`,

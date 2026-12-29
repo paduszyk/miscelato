@@ -171,7 +171,8 @@ and localized text as a pair. Rank choices by votes, breaking ties by first
 appearance. The leader wins outright with seven or more votes or when the
 runner-up has fewer than three. Otherwise, use the two highest-ranked
 choices in rank order as the key in `blends` across all three
-languages. Each blend combines the opening sentences of its two outcomes.
+languages. Each blend has its own personality description tied to a detail
+from the recommended recipe.
 
 | Choices | Cocktail        |
 | ------- | --------------- |
