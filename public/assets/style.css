@@ -468,11 +468,9 @@ footer a:focus-visible {
 
 .repository {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-start;
   margin-left: auto;
-  column-gap: 1rem;
   font-size: 0.9375rem;
 }
 
@@ -481,10 +479,30 @@ footer a:focus-visible {
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
+  text-decoration: none;
+}
+
+.repository a:hover {
+  color: white;
 }
 
 .repository code {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   color: #ffb6ab;
+}
+
+.repository a:hover code {
+  color: inherit;
+}
+
+.repository code::before {
+  content: "";
+  width: 24px;
+  height: 16px;
+  background: currentColor;
+  mask: url("./branch.svg") center / contain no-repeat;
 }
 
 a {
