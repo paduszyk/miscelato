@@ -7,7 +7,7 @@
     "gin": { "pl": "Gin", "en": "Gin", "it": "Gin" },
     "vodka": { "pl": "Wódka", "en": "Vodka", "it": "Vodka" },
     "rum": { "pl": "Rum", "en": "Rum", "it": "Rum" },
-    "whiskey": { "pl": "Whiskey", "en": "Whiskey", "it": "Whiskey" },
+    "whiskey": { "pl": "Whiskey", "en": "Whiskey", "it": "Whisky" },
     "cognac": { "pl": "Koniak", "en": "Cognac", "it": "Cognac" },
     "pisco": { "pl": "Pisco", "en": "Pisco", "it": "Pisco" },
     "prosecco": { "pl": "Prosecco", "en": "Prosecco", "it": "Prosecco" },

@@ -12,6 +12,8 @@ test("selectionLabel lists active options in the current language and clears on 
   const selected = new Set(["gin", "vodka"]);
   assert.equal(selectionLabel(filters.bases, selected, "pl"), "Gin, Wódka");
   assert.equal(selectionLabel(filters.bases, selected, "en"), "Gin, Vodka");
+  selected.add("whiskey");
+  assert.equal(selectionLabel(filters.bases, selected, "it"), "Gin, Vodka, Whisky");
   selected.clear();
   assert.equal(selectionLabel(filters.bases, selected, "en"), "");
 });
