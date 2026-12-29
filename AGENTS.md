@@ -1,6 +1,6 @@
 # Working on Miscelato
 
-Build the bilingual catalogue described in [README.md](README.md). Keep the
+Build the trilingual catalogue described in [README.md](README.md). Keep the
 site under `public/` with relative paths, native HTML, CSS, ES modules and JSON.
 Keep it free of build steps, frameworks, CDNs and runtime dependencies.
 
@@ -37,7 +37,7 @@ unchanged recipe JSON files in the data step. Match translations by integer
 `number`, never by position or name. Preserve supplied text and units.
 Never invent translations, quantities or structured ingredient data. Import
 only referenced original watercolors in the artwork step and verify every
-mapping in both languages.
+mapping in all three languages.
 
 ## Before each commit
 
@@ -46,5 +46,5 @@ mapping in both languages.
 - With Node.js 24, run `node --test` once tests exist and
   `node --check public/assets/app.js` once that file exists.
 - For visible changes, use the local HTTP preview in README.md. Check narrow
-  and wide screens in both languages as they become available. Verify
+  and wide screens in all three languages. Verify
   keyboard access and report any checks that could not run.
