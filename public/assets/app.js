@@ -101,8 +101,8 @@ function configureQuiz(recipes, language, signal) {
       heading.prepend(progress);
       const choices = document.createElement("div");
       choices.className = "choices";
-      step.choices.forEach((choice, index) => {
-        const button = element("button", choice);
+      step.choices.forEach(({ index, text }) => {
+        const button = element("button", text);
         /** Record the selected answer and advance to the next step. */
         button.onclick = () => {
           answers.push(index);

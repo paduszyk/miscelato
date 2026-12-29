@@ -144,8 +144,9 @@ but have no close match among the eleven flavor options.
 Open **Quiz** above search. Choose one answer to advance, or use
 **Previous question** to change your last choice. Tab moves between
 buttons and Enter or Space selects an answer.
-Each attempt draws 12 distinct questions from a pool of 20. Going back,
-closing the quiz or switching languages preserves the draw and your progress.
+Each attempt draws 12 distinct questions from a pool of 20. The quiz shuffles
+each question’s four answers independently. Going back, closing the quiz
+or switching languages preserves both orders and your progress.
 Reloading or choosing **Try again** starts a fresh draw.
 After question twelve, the result shows your cocktail and its watercolor.
 Choose **View recipe** to read the full recipe inside the quiz, even if
@@ -160,13 +161,13 @@ questions 1–3 and the four original outcomes come unchanged from the correspon
 additions for Miscelato.
 
 Each question starts with a prompt followed by four answers. Keep questions
-and answers aligned by position across languages. In order, the answers vote
+and answers aligned by position across languages. In JSON order, the answers vote
 for Aperol Spritz (46), Gin Basil Smash (51), New York Sour (36) and
 Gimlet (41). Each outcome contains the recipe number and localized result
 text. Run `node --test tests/quiz-content.test.mjs` to check the content.
 
 [`scoreQuiz(quiz, answers)`](../public/assets/quiz.js) takes one zero-based
-answer index per question in the order shown. It returns the recipe number
+JSON answer index per question in the order shown. It returns the recipe number
 and localized text as a pair. Rank choices by votes, breaking ties by first
 appearance. The leader wins outright with seven or more votes or when the
 runner-up has fewer than three. Otherwise, use the two highest-ranked

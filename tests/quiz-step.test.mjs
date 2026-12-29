@@ -15,13 +15,28 @@ const order = drawQuestions(english.questions, () => 0.99);
 test("a round draws twelve distinct questions without changing the pool", () => {
   const pool = Object.freeze([...english.questions]);
   assert.deepEqual(
-    order,
+    order.map(draw => draw.question),
     Array.from({ length: 12 }, (_, i) => 19 - i),
   );
   assert.deepEqual(
-    drawQuestions(pool, () => 0),
+    drawQuestions(pool, () => 0).map(draw => draw.question),
     Array.from({ length: 12 }, (_, i) => i),
   );
+});
+
+test("each question has its own shuffle and scores by the original choice index", () => {
+  const round = drawQuestions(english.questions, () => 0);
+  for (const draw of round.slice(0, 6)) draw.choices.reverse();
+  const answers = [];
+  for (let i = 0; i < round.length; i++) {
+    const { choices } = quizStep(english, answers, recipes, round);
+    assert.deepEqual(
+      choices.map(choice => choice.index),
+      i >= 6 ? [0, 1, 2, 3] : [3, 2, 1, 0],
+    );
+    answers.push(choices[i >= 6 ? 0 : 3].index);
+  }
+  assert.equal(quizStep(english, answers, recipes, round).recipe.number, 46);
 });
 
 test("quiz results resolve all sixteen full recipes independently of catalogue filters", () => {
@@ -63,7 +78,12 @@ test("quizStep keeps the current question and choice order across languages", ()
   for (const quiz of [polish, english, italian]) {
     const step = quizStep(quiz, answers, recipes, order);
     assert.equal(step.number, 4);
-    assert.deepEqual([step.prompt, ...step.choices], quiz.questions[16]);
+    const [prompt, ...labels] = quiz.questions[16];
+    assert.equal(step.prompt, prompt);
+    assert.deepEqual(
+      step.choices,
+      [3, 2, 1, 0].map(index => ({ index, text: labels[index] })),
+    );
   }
 });
 

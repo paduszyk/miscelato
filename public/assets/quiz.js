@@ -1,7 +1,7 @@
 /** @file Quiz question progression and recipe outcome scoring. */
 
 /**
- * Localized quiz content. Each answer position maps to the outcome at the same index.
+ * Localized quiz content. Each stored answer position maps to the outcome at the same index.
  *
  * @typedef {object} Quiz
  * @property {string[][]} questions - Each row begins with a prompt followed by its choices.
@@ -11,12 +11,20 @@
 
 export const roundLength = 12;
 
-/** Draw question indices without replacement so the same round works in every language. */
-export function drawQuestions(questions, random = Math.random) {
-  const remaining = [...questions.keys()];
-  return Array.from({ length: roundLength }, () => {
+/** Sample indices without replacement. */
+function drawIndices(size, count, random) {
+  const remaining = Array.from({ length: size }, (_, index) => index);
+  return Array.from({ length: count }, () => {
     const index = Math.floor(random() * remaining.length);
     return remaining.splice(index, 1)[0];
+  });
+}
+
+/** Draw questions and shuffle each set of choices once per attempt, across languages. */
+export function drawQuestions(questions, random = Math.random) {
+  return drawIndices(questions.length, roundLength, random).map(question => {
+    const count = questions[question].length - 1;
+    return { question, choices: drawIndices(count, count, random) };
   });
 }
 
@@ -26,16 +34,17 @@ export function drawQuestions(questions, random = Math.random) {
  * @param {Quiz} quiz - Content in the active language.
  * @param {number[]} answers - Zero-based choice indices in question order.
  * @param {import("./catalogue.js").Recipe[]} recipes - Full catalogue in the active language.
- * @param {number[]} order - Question indices drawn for this attempt.
- * @returns {{prompt: string, choices: string[], number: number} |
+ * @param {{question: number, choices: number[]}[]} order - Question and choice indices drawn for this attempt.
+ * @returns {{prompt: string, choices: {index: number, text: string}[], number: number} |
  * {recipe: import("./catalogue.js").Recipe | undefined, description: string}}
  * A question with its one-based number, or a result with its recipe if found.
  * @throws {RangeError} If scoring starts with an invalid answer count or choice index.
  */
 export function quizStep(quiz, answers, recipes, order) {
-  const question = quiz.questions[order[answers.length]];
-  if (question) {
-    const [prompt, ...choices] = question;
+  const draw = order[answers.length];
+  if (draw) {
+    const [prompt, ...labels] = quiz.questions[draw.question];
+    const choices = draw.choices.map(index => ({ index, text: labels[index] }));
     return { prompt, choices, number: answers.length + 1 };
   }
   const [number, description] = scoreQuiz(quiz, answers);
