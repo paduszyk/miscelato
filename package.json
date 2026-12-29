@@ -8,9 +8,13 @@
   "scripts": {
     "start": "node scripts/preview.mjs",
     "test": "node --test && node --check public/assets/app.js",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lint": "eslint ."
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
     "prettier": "3.10.3"
   }
 }

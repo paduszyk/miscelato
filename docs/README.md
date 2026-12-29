@@ -215,11 +215,13 @@ adding files. Press Ctrl+C to stop. If port 8000 is busy, run
 
 ### Checks
 
-Run `npm run format:check` to check formatting with Prettier. Recipe and guide
-data under `public/data/` stays unchanged by formatting. Run `npm test` locally.
-The [GitHub Actions workflow](../.github/workflows/checks.yml)
-runs the same command on Node.js 24 for pushes and pull requests. It has
-read-only access to repository contents and no deployment steps.
+Run `npm ci` to install the development tools. Use `npm run lint` to check
+JavaScript with ESLint and `npm run format:check` to check formatting with
+Prettier. Recipe and guide data under `public/data/` stays unchanged by
+formatting. Run `npm test` to run the tests and check the entry script syntax.
+The [GitHub Actions workflow](../.github/workflows/checks.yml) installs the
+development tools and runs lint and tests on Node.js 24 for pushes and pull
+requests. It has read-only access to repository contents and no deployment steps.
 The preview test briefly opens a local port to check the page, assets and
 both catalogues.
 

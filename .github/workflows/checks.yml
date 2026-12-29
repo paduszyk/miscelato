@@ -19,5 +19,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - name: Install development tools
+        run: npm ci
+      - name: Lint JavaScript
+        run: npm run lint
       - name: Test the catalogue and check JavaScript syntax
         run: npm test
