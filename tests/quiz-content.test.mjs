@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import polish from "../public/data/quiz.pl.json" with { type: "json" };
 import english from "../public/data/quiz.en.json" with { type: "json" };
+import italian from "../public/data/quiz.it.json" with { type: "json" };
 import recipesPL from "../public/data/recipes.pl.json" with { type: "json" };
 import recipesEN from "../public/data/recipes.en.json" with { type: "json" };
+import recipesIT from "../public/data/recipes.it.json" with { type: "json" };
 
 function checkText(value) {
   assert.equal(typeof value, "string");
@@ -13,6 +15,7 @@ function checkText(value) {
 for (const [language, quiz, recipes] of [
   ["pl", polish, recipesPL],
   ["en", english, recipesEN],
+  ["it", italian, recipesIT],
 ]) {
   test(`quiz has ten distinct questions with four answers each (${language})`, () => {
     [quiz.quizTitle, quiz.show, quiz.retry].forEach(checkText);

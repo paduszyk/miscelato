@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import polish from "../public/data/guides.pl.json" with { type: "json" };
 import english from "../public/data/guides.en.json" with { type: "json" };
+import italian from "../public/data/guides.it.json" with { type: "json" };
 
 const sections = [
   {
     pl: "Dekoracje",
     en: "Garnishes",
+    it: "Guarnizioni",
     images: [
       "green-grapes",
       "lemon-twist",
@@ -16,19 +18,26 @@ const sections = [
       "lemon-wheel",
     ],
   },
-  { pl: "Alkohole bazowe", en: "Base spirits", image: "spirits" },
-  { pl: "Likiery i wina", en: "Liqueurs and wines", image: "liqueurs" },
+  { pl: "Alkohole bazowe", en: "Base spirits", it: "Distillati di base", image: "spirits" },
+  { pl: "Likiery i wina", en: "Liqueurs and wines", it: "Liquori e vini", image: "liqueurs" },
   {
     pl: "Akcesoria barmańskie",
     en: "Bar tools",
+    it: "Strumenti da bar",
     images: ["jigger", "shaker", "hawthorne", "fine-strainer", "muddler", "bar-spoon"],
   },
-  { pl: "Szkło i lód", en: "Glassware and ice", images: ["rocks", "highball", "coupe", "wine"] },
+  {
+    pl: "Szkło i lód",
+    en: "Glassware and ice",
+    it: "Bicchieri e ghiaccio",
+    images: ["rocks", "highball", "coupe", "wine"],
+  },
 ];
 
 for (const [language, guides] of [
   ["pl", polish],
   ["en", english],
+  ["it", italian],
 ]) {
   test(`bar guides contain five sections and 24 named entries with text (${language})`, () => {
     assert.deepEqual(

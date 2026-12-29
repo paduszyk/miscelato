@@ -22,7 +22,7 @@ test("preferredLanguage defaults to Polish for missing or unknown choices", () =
   }
 });
 
-test("rememberLanguage saves either language for the next visit", () => {
+test("rememberLanguage saves each language for the next visit", () => {
   const values = new Map();
   const browser = {
     localStorage: {
@@ -30,7 +30,7 @@ test("rememberLanguage saves either language for the next visit", () => {
       setItem: (key, value) => values.set(key, value),
     },
   };
-  for (const language of ["en", "pl"]) {
+  for (const language of ["en", "it", "pl"]) {
     rememberLanguage(browser, language);
     assert.equal(preferredLanguage(browser), language);
   }
@@ -46,9 +46,9 @@ test("blocked storage allows switching and defaults to Polish on reload", () => 
   assert.equal(preferredLanguage(browser), "pl");
 });
 
-test("both languages supply the same interface labels", () => {
-  assert.deepEqual(Object.keys(labels.pl).sort(), Object.keys(labels.en).sort());
+test("all languages supply the same interface labels", () => {
   for (const text of Object.values(labels)) {
+    assert.deepEqual(Object.keys(text).sort(), Object.keys(labels.pl).sort());
     for (const value of Object.values(text)) assert.ok(value.trim());
   }
 });

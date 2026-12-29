@@ -16,6 +16,10 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.match(html, /<h1>Miscelato<\/h1>/);
   assert.match(html, /<filter id="garnish-paper"/);
   assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./assets/favicon.svg"'));
+  assert.deepEqual(
+    Array.from(html.matchAll(/<button lang="(\w+)"/g), match => match[1]),
+    ["pl", "en", "it"],
+  );
   const footer = html.match(/<footer>(.*?)<\/footer>/s)[1];
   assert.doesNotMatch(footer, /Kamil Paduszyński|author-label/);
   assert.match(html, /id="catalogue-notes">[\s\S]*?Wariant klasycznego koktajlu[\s\S]*?<\/main>/);
@@ -41,14 +45,17 @@ test("local preview serves the catalogue under its project path", async t => {
     ["assets/quiz.js", "text/javascript"],
     ["data/quiz.pl.json", "application/json"],
     ["data/quiz.en.json", "application/json"],
+    ["data/quiz.it.json", "application/json"],
     ["assets/style.css", "text/css"],
     ["data/recipes.pl.json", "application/json"],
     ["data/recipes.en.json", "application/json"],
+    ["data/recipes.it.json", "application/json"],
     ["artwork/coffee/coffee-old-fashioned.png", "image/png"],
     ["data/coffee.json", "application/json"],
     ["data/filters.json", "application/json"],
     ["data/guides.pl.json", "application/json"],
     ["data/guides.en.json", "application/json"],
+    ["data/guides.it.json", "application/json"],
     ["artwork/cocktails/enzoni.webp", "image/webp"],
     ["artwork/guides/spirits.webp", "image/webp"],
     ["artwork/guides/jigger.webp", "image/webp"],

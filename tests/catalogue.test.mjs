@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import polish from "../public/data/recipes.pl.json" with { type: "json" };
 import english from "../public/data/recipes.en.json" with { type: "json" };
+import italian from "../public/data/recipes.it.json" with { type: "json" };
+import coffee from "../public/data/coffee.json" with { type: "json" };
 
 const recipeCount = 55;
 const textFields = ["name", "category", "ingredients", "method", "taste", "garnish", "image"];
@@ -56,4 +58,21 @@ test("checkPairs rejects mismatched image keys", () => {
     name: "AssertionError",
     message: /^Image mismatch for recipe #1\b/,
   });
+});
+
+test("Italian recipes preserve artwork, quantities and units by recipe number", () => {
+  const translations = indexRecipes(italian, "IT");
+  for (const recipe of coffee.it) translations.set(recipe.number, recipe);
+  const measures = /[0-9½⅓⅔]+(?: ml| fl oz|%)?/g;
+  for (const source of english.concat(coffee.en)) {
+    const recipe = translations.get(source.number);
+    assert.equal(recipe.image, source.image, source.name);
+    assert.equal(recipe.artwork, source.artwork, source.name);
+    assert.deepEqual(
+      recipe.ingredients.match(measures),
+      source.ingredients.match(measures),
+      source.name,
+    );
+    if (source.portion) assert.match(recipe.portion, /fl oz/);
+  }
 });

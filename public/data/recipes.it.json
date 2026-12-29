@@ -1,0 +1,552 @@
+[
+  {
+    "number": 1,
+    "name": "Enzoni*",
+    "category": "Gin e uva",
+    "ingredients": "30 gin · 30 aperitivo · 20 succo di limone · 5 sciroppo d’agave · 5 acini d’uva",
+    "method": "Pesta gli acini d’uva nello shaker. Aggiungi gli altri ingredienti e il ghiaccio. Shakera per 12 secondi, poi filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+    "taste": "dolceamaro",
+    "garnish": "Uva bianca",
+    "image": "enzoni"
+  },
+  {
+    "number": 2,
+    "name": "Lychee Enzoni*",
+    "category": "Gin e uva",
+    "ingredients": "30 gin · 25 aperitivo · 15 liquore al litchi · 20 succo di limone · 5 acini d’uva",
+    "method": "Pesta gli acini d’uva nello shaker. Aggiungi gli altri ingredienti e il ghiaccio. Shakera per 12 secondi, poi filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+    "taste": "floreale",
+    "garnish": "Uva bianca",
+    "image": "peach-enzoni"
+  },
+  {
+    "number": 3,
+    "name": "Peach Enzoni*",
+    "category": "Gin e uva",
+    "ingredients": "30 gin · 25 aperitivo · 15 liquore alla pesca · 20 succo di limone · 5 acini d’uva",
+    "method": "Pesta gli acini d’uva nello shaker. Aggiungi gli altri ingredienti e il ghiaccio. Shakera per 12 secondi, poi filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+    "taste": "succoso",
+    "garnish": "Uva bianca",
+    "image": "peach-enzoni"
+  },
+  {
+    "number": 4,
+    "name": "Grape Gin Smash",
+    "category": "Gin e uva",
+    "ingredients": "45 gin · 20 succo di limone · 10 sciroppo d’agave · 8 acini d’uva",
+    "method": "Pesta gli acini d’uva nello shaker. Aggiungi gli altri ingredienti e il ghiaccio. Shakera per 12 secondi, poi filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+    "taste": "ginepro",
+    "garnish": "Uva bianca",
+    "image": "grape-smash"
+  },
+  {
+    "number": 5,
+    "name": "Grape Gimlet*",
+    "category": "Gin e uva",
+    "ingredients": "40 gin · 15 limoncello · 20 succo di limone · 6 acini d’uva",
+    "method": "Pesta gli acini d’uva nello shaker. Aggiungi gli altri ingredienti e il ghiaccio. Shakera per 12 secondi, poi filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+    "taste": "al limone",
+    "garnish": "Spirale di scorza di limone",
+    "image": "grape-gimlet"
+  },
+  {
+    "number": 6,
+    "name": "Lemon Gimlet*",
+    "category": "Gin e agrumi",
+    "ingredients": "50 gin · 20 succo di limone · 10 sciroppo d’agave",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra in una coppetta da cocktail fredda e servi senza ghiaccio.",
+    "taste": "aspro",
+    "garnish": "Spirale di scorza di limone",
+    "image": "gimlet"
+  },
+  {
+    "number": 7,
+    "name": "Italian Gin Sour",
+    "category": "Gin e agrumi",
+    "ingredients": "40 gin · 20 limoncello · 20 succo di limone · 10 aperitivo",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra in una coppetta da cocktail fredda e servi senza ghiaccio.",
+    "taste": "erbaceo",
+    "garnish": "Spirale di scorza di limone",
+    "image": "sidecar"
+  },
+  {
+    "number": 8,
+    "name": "Aperitivo Gin Sour",
+    "category": "Gin e agrumi",
+    "ingredients": "40 gin · 25 aperitivo · 20 succo di limone · 5 sciroppo d’agave",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra in una coppetta da cocktail fredda e servi senza ghiaccio.",
+    "taste": "leggermente amaro",
+    "garnish": "Scorza d’arancia",
+    "image": "sidecar"
+  },
+  {
+    "number": 9,
+    "name": "Tropical Gin Sour",
+    "category": "Gin e agrumi",
+    "ingredients": "40 gin · 20 Passoã · 20 succo di limone · 10 liquore al litchi",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra in una coppetta da cocktail fredda e servi senza ghiaccio.",
+    "taste": "tropicale",
+    "garnish": "Spirale di scorza di limone",
+    "image": "pink-lady"
+  },
+  {
+    "number": 10,
+    "name": "Pink Lady with Grenadine*",
+    "category": "Gin e agrumi",
+    "ingredients": "45 gin · 20 succo di limone · 10 granatina · 10 cognac",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra in una coppetta da cocktail fredda e servi senza ghiaccio.",
+    "taste": "fruttato",
+    "garnish": "Uva nera",
+    "image": "pink-lady"
+  },
+  {
+    "number": 11,
+    "name": "Bitter Sidecar*",
+    "category": "Cognac e whiskey",
+    "ingredients": "45 cognac · 20 aperitivo · 20 succo di limone · 10 succo d’arancia · 5 sciroppo d’agave",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whiskey in un bicchiere rocks con ghiaccio.",
+    "taste": "arancia amara",
+    "garnish": "Scorza d’arancia",
+    "image": "sidecar"
+  },
+  {
+    "number": 12,
+    "name": "Peach Sidecar*",
+    "category": "Cognac e whiskey",
+    "ingredients": "45 cognac · 20 liquore alla pesca · 20 succo di limone",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whiskey in un bicchiere rocks con ghiaccio.",
+    "taste": "vellutato",
+    "garnish": "Scorza d’arancia",
+    "image": "gimlet"
+  },
+  {
+    "number": 13,
+    "name": "Whiskey Sour*",
+    "category": "Cognac e whiskey",
+    "ingredients": "50 whiskey · 25 succo di limone · 10 sciroppo d’agave",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whiskey in un bicchiere rocks con ghiaccio.",
+    "taste": "acidulo",
+    "garnish": "Uva nera",
+    "image": "whiskey-sour"
+  },
+  {
+    "number": 14,
+    "name": "Peach Whiskey Sour",
+    "category": "Cognac e whiskey",
+    "ingredients": "45 whiskey · 20 liquore alla pesca · 20 succo di limone · 5 sciroppo d’agave",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whiskey in un bicchiere rocks con ghiaccio.",
+    "taste": "pesca",
+    "garnish": "Mezza fetta d’arancia",
+    "image": "orchard"
+  },
+  {
+    "number": 15,
+    "name": "Bitter Gold",
+    "category": "Cognac e whiskey",
+    "ingredients": "40 whiskey · 25 aperitivo · 20 succo di limone · 5 sciroppo d’agave",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whiskey in un bicchiere rocks con ghiaccio.",
+    "taste": "secco",
+    "garnish": "Scorza d’arancia",
+    "image": "bitter-gold"
+  },
+  {
+    "number": 16,
+    "name": "Lychee Martini",
+    "category": "Vodka e liquori",
+    "ingredients": "45 vodka · 25 liquore al litchi · 15 succo di limone",
+    "method": "Shakera con abbondante ghiaccio per 12–15 secondi. Filtra in una coppetta da cocktail fredda senza ghiaccio.",
+    "taste": "delicato e floreale",
+    "garnish": "Mezza fetta d’arancia",
+    "image": "lychee-martini"
+  },
+  {
+    "number": 17,
+    "name": "Lemon Drop*",
+    "category": "Vodka e liquori",
+    "ingredients": "40 vodka · 25 limoncello · 20 succo di limone · 5 sciroppo d’agave",
+    "method": "Shakera con abbondante ghiaccio per 12–15 secondi. Filtra in una coppetta da cocktail fredda senza ghiaccio.",
+    "taste": "limone intenso",
+    "garnish": "Spirale di scorza di limone",
+    "image": "gimlet"
+  },
+  {
+    "number": 18,
+    "name": "Passion Orange",
+    "category": "Vodka e liquori",
+    "ingredients": "40 vodka · 20 Passoã · 40 succo d’arancia · 10 succo di limone",
+    "method": "Shakera con abbondante ghiaccio per 12–15 secondi. Filtra in una coppetta da cocktail fredda senza ghiaccio.",
+    "taste": "agrodolce",
+    "garnish": "Fetta di limone",
+    "image": "sidecar"
+  },
+  {
+    "number": 19,
+    "name": "Peach & Lychee",
+    "category": "Vodka e liquori",
+    "ingredients": "35 vodka · 15 liquore alla pesca · 15 liquore al litchi · 20 succo di limone",
+    "method": "Shakera con abbondante ghiaccio per 12–15 secondi. Filtra in una coppetta da cocktail fredda senza ghiaccio.",
+    "taste": "profumato",
+    "garnish": "Mezza fetta d’arancia",
+    "image": "lychee-martini"
+  },
+  {
+    "number": 20,
+    "name": "Pink Lemon",
+    "category": "Vodka e liquori",
+    "ingredients": "35 vodka · 15 limoncello · 20 succo di limone · 5 granatina",
+    "method": "Shakera con abbondante ghiaccio per 12–15 secondi. Filtra in una coppetta da cocktail fredda senza ghiaccio.",
+    "taste": "acidulo e fruttato",
+    "garnish": "Uva nera",
+    "image": "pink-lady"
+  },
+  {
+    "number": 21,
+    "name": "Agave Daiquiri*",
+    "category": "Rum e cocco",
+    "ingredients": "50 rum · 20 succo di limone · 10 sciroppo d’agave",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra in una coppetta da cocktail senza ghiaccio.",
+    "taste": "rinfrescante",
+    "garnish": "Spirale di scorza di limone",
+    "image": "gimlet"
+  },
+  {
+    "number": 22,
+    "name": "Rum & Grenadine",
+    "category": "Rum e cocco",
+    "ingredients": "45 rum · 35 succo d’arancia · 15 succo di limone · 10 granatina",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra in una coppetta da cocktail senza ghiaccio.",
+    "taste": "agrodolce",
+    "garnish": "Uva nera",
+    "image": "sidecar"
+  },
+  {
+    "number": 23,
+    "name": "Caribbean Sour",
+    "category": "Rum e cocco",
+    "ingredients": "35 rum · 20 Malibu · 15 Passoã · 25 succo di limone",
+    "method": "Shakera con ghiaccio per 12 secondi. Servi in un bicchiere rocks con ghiaccio fresco.",
+    "taste": "cocco e frutto della passione",
+    "garnish": "Uva nera",
+    "image": "whiskey-sour"
+  },
+  {
+    "number": 24,
+    "name": "Coconut Blossom",
+    "category": "Rum e cocco",
+    "ingredients": "30 rum · 25 Malibu · 15 liquore al litchi · 20 succo di limone",
+    "method": "Shakera con ghiaccio per 12 secondi. Servi in un bicchiere rocks con ghiaccio fresco.",
+    "taste": "floreale e dolce",
+    "garnish": "Uva bianca",
+    "image": "grape-smash"
+  },
+  {
+    "number": 25,
+    "name": "Caribbean Sunset",
+    "category": "Rum e cocco",
+    "ingredients": "35 rum · 25 aperitivo · 60 succo d’arancia · 15 succo di limone",
+    "method": "Shakera con ghiaccio per 12 secondi. Servi in un bicchiere rocks con ghiaccio fresco.",
+    "taste": "fruttato con una nota amara",
+    "garnish": "Fetta di limone",
+    "image": "garibaldi"
+  },
+  {
+    "number": 26,
+    "name": "Screwdriver",
+    "category": "Highball",
+    "ingredients": "40 vodka · 100 succo d’arancia",
+    "method": "Riempi un bicchiere highball di cubetti di ghiaccio. Versa gli ingredienti e mescola. Se usi la granatina, versala lentamente alla fine senza mescolare gli strati.",
+    "taste": "arancia",
+    "garnish": "Fetta di limone",
+    "image": "screwdriver"
+  },
+  {
+    "number": 27,
+    "name": "Garibaldi*",
+    "category": "Highball",
+    "ingredients": "45 aperitivo · 120 succo d’arancia",
+    "method": "Riempi un bicchiere highball di cubetti di ghiaccio. Versa gli ingredienti e mescola. Se usi la granatina, versala lentamente alla fine senza mescolare gli strati.",
+    "taste": "dolceamaro",
+    "garnish": "Fetta di limone",
+    "image": "garibaldi"
+  },
+  {
+    "number": 28,
+    "name": "Gin Garibaldi*",
+    "category": "Highball",
+    "ingredients": "30 gin · 30 aperitivo · 90 succo d’arancia · 10 succo di limone",
+    "method": "Riempi un bicchiere highball di cubetti di ghiaccio. Versa gli ingredienti e mescola. Se usi la granatina, versala lentamente alla fine senza mescolare gli strati.",
+    "taste": "erbe e agrumi",
+    "garnish": "Fetta di limone",
+    "image": "screwdriver"
+  },
+  {
+    "number": 29,
+    "name": "Malibu Sunrise",
+    "category": "Highball",
+    "ingredients": "40 Malibu · 15 rum · 100 succo d’arancia · 10 granatina",
+    "method": "Riempi un bicchiere highball di cubetti di ghiaccio. Versa gli ingredienti e mescola. Se usi la granatina, versala lentamente alla fine senza mescolare gli strati.",
+    "taste": "cocco",
+    "garnish": "Fetta di limone",
+    "image": "sunrise"
+  },
+  {
+    "number": 30,
+    "name": "Sex on the Beach*",
+    "category": "Highball",
+    "ingredients": "35 vodka · 15 liquore alla pesca · 70 succo d’arancia · 15 Passoã · 5 granatina",
+    "method": "Riempi un bicchiere highball di cubetti di ghiaccio. Versa gli ingredienti e mescola. Se usi la granatina, versala lentamente alla fine senza mescolare gli strati.",
+    "taste": "dolce e tropicale",
+    "garnish": "Fetta di limone",
+    "image": "beach"
+  },
+  {
+    "number": 31,
+    "name": "French Orchard",
+    "category": "Cocktail all’uva",
+    "ingredients": "40 cognac · 20 liquore alla pesca · 20 succo di limone · 4 acini d’uva",
+    "method": "Pesta leggermente gli acini d’uva. Aggiungi gli altri ingredienti e il ghiaccio, poi shakera per 12 secondi. Filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+    "taste": "pesca",
+    "garnish": "Mezza fetta d’arancia",
+    "image": "orchard"
+  },
+  {
+    "number": 32,
+    "name": "Cognac & Grapes",
+    "category": "Cocktail all’uva",
+    "ingredients": "45 cognac · 15 succo di limone · 15 succo d’arancia · 5 sciroppo d’agave · 8 acini d’uva",
+    "method": "Pesta leggermente gli acini d’uva. Aggiungi gli altri ingredienti e il ghiaccio, poi shakera per 12 secondi. Filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+    "taste": "vinoso",
+    "garnish": "Mezza fetta d’arancia",
+    "image": "orchard"
+  },
+  {
+    "number": 33,
+    "name": "Grape Whiskey Smash",
+    "category": "Cocktail all’uva",
+    "ingredients": "40 whiskey · 15 aperitivo · 20 succo di limone · 5 sciroppo d’agave · 6 acini d’uva",
+    "method": "Pesta leggermente gli acini d’uva. Aggiungi gli altri ingredienti e il ghiaccio, poi shakera per 12 secondi. Filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+    "taste": "leggermente acidulo",
+    "garnish": "Mezza fetta d’arancia",
+    "image": "orchard"
+  },
+  {
+    "number": 34,
+    "name": "Grape Rum Daiquiri*",
+    "category": "Cocktail all’uva",
+    "ingredients": "45 rum · 20 succo di limone · 5 sciroppo d’agave · 8 acini d’uva",
+    "method": "Pesta leggermente gli acini d’uva. Aggiungi gli altri ingredienti e il ghiaccio, poi shakera per 12 secondi. Filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+    "taste": "succoso",
+    "garnish": "Uva nera",
+    "image": "whiskey-sour"
+  },
+  {
+    "number": 35,
+    "name": "Lychee & Vine",
+    "category": "Cocktail all’uva",
+    "ingredients": "35 vodka · 20 liquore al litchi · 15 succo di limone · 6 acini d’uva",
+    "method": "Pesta leggermente gli acini d’uva. Aggiungi gli altri ingredienti e il ghiaccio, poi shakera per 12 secondi. Filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+    "taste": "floreale",
+    "garnish": "Uva bianca",
+    "image": "grape-smash"
+  },
+  {
+    "number": 36,
+    "name": "New York Sour",
+    "category": "Sour con schiuma",
+    "ingredients": "50 whiskey · 25 succo di limone · 15 sciroppo di zucchero · 15 albume · 20 vino rosso secco",
+    "method": "Tieni da parte il vino. Shakera gli altri ingredienti per 10 secondi senza ghiaccio, poi per 12 secondi con ghiaccio. Filtra in un bicchiere rocks con ghiaccio. Versa lentamente il vino sul dorso di un cucchiaio. Non mescolare. L’albume è facoltativo.",
+    "taste": "finale vinoso",
+    "garnish": "Mezza fetta d’arancia",
+    "image": "new-york-sour"
+  },
+  {
+    "number": 37,
+    "name": "Aperol Sour",
+    "category": "Sour con schiuma",
+    "ingredients": "60 Aperol · 30 succo di limone · 10 sciroppo d’agave · 20 albume",
+    "method": "Shakera per 10 secondi senza ghiaccio, poi per 12 secondi con ghiaccio. Filtra in un bicchiere rocks con ghiaccio. L’albume è facoltativo.",
+    "taste": "dolceamaro",
+    "garnish": "Scorza d’arancia",
+    "image": "peach-enzoni"
+  },
+  {
+    "number": 38,
+    "name": "Aperol Gin Sour",
+    "category": "Sour con schiuma",
+    "ingredients": "40 Aperol · 30 gin · 25 succo di limone · 5 sciroppo d’agave · 15 albume",
+    "method": "Shakera per 10 secondi senza ghiaccio, poi per 12 secondi con ghiaccio. Filtra in un bicchiere rocks con ghiaccio. L’albume è facoltativo.",
+    "taste": "erbaceo",
+    "garnish": "Scorza d’arancia",
+    "image": "bitter-gold"
+  },
+  {
+    "number": 39,
+    "name": "Amaretto Sour",
+    "category": "Sour con schiuma",
+    "ingredients": "45 amaretto · 20 whiskey · 25 succo di limone · 15 albume",
+    "method": "Shakera per 10 secondi senza ghiaccio, poi per 12 secondi con ghiaccio. Filtra in un bicchiere rocks con ghiaccio. L’albume è facoltativo.",
+    "taste": "mandorla",
+    "garnish": "Uva nera",
+    "image": "pisco-sour"
+  },
+  {
+    "number": 40,
+    "name": "Pisco Sour",
+    "category": "Sour con schiuma",
+    "ingredients": "60 pisco · 25 succo di lime · 20 sciroppo di zucchero · 15 albume",
+    "method": "Shakera per 10 secondi senza ghiaccio, poi per 12 secondi con ghiaccio. Filtra in un bicchiere rocks con ghiaccio. L’albume è facoltativo.",
+    "taste": "rinfrescante",
+    "garnish": "Uva nera",
+    "image": "pisco-sour"
+  },
+  {
+    "number": 41,
+    "name": "Gimlet",
+    "category": "Classici in coppetta",
+    "ingredients": "60 gin · 20 succo di lime · 15 sciroppo di zucchero",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra con un colino a maglia fine in una coppetta da cocktail fredda.",
+    "taste": "lime",
+    "garnish": "Spirale di scorza di limone",
+    "image": "gimlet"
+  },
+  {
+    "number": 42,
+    "name": "Sidecar",
+    "category": "Classici in coppetta",
+    "ingredients": "50 cognac · 20 triple sec · 20 succo di limone",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra con un colino a maglia fine in una coppetta da cocktail fredda.",
+    "taste": "arancia",
+    "garnish": "Scorza d’arancia",
+    "image": "sidecar"
+  },
+  {
+    "number": 43,
+    "name": "Daiquiri",
+    "category": "Classici in coppetta",
+    "ingredients": "60 rum bianco · 25 succo di lime · 15 sciroppo di zucchero",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra con un colino a maglia fine in una coppetta da cocktail fredda.",
+    "taste": "leggermente aspro",
+    "garnish": "Spirale di scorza di limone",
+    "image": "gimlet"
+  },
+  {
+    "number": 44,
+    "name": "White Lady",
+    "category": "Classici in coppetta",
+    "ingredients": "40 gin · 30 triple sec · 20 succo di limone",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra con un colino a maglia fine in una coppetta da cocktail fredda.",
+    "taste": "agrumato",
+    "garnish": "Spirale di scorza di limone",
+    "image": "gimlet"
+  },
+  {
+    "number": 45,
+    "name": "Campari Enzoni",
+    "category": "Classici in coppetta",
+    "ingredients": "30 gin · 30 Campari · 20 succo di limone · 15 sciroppo di zucchero · 5 acini d’uva",
+    "method": "Pesta gli acini d’uva nello shaker. Shakera con ghiaccio per 12 secondi. Filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio fresco.",
+    "taste": "decisamente amaro",
+    "garnish": "Uva bianca",
+    "image": "enzoni"
+  },
+  {
+    "number": 46,
+    "name": "Aperol Spritz",
+    "category": "Cocktail al prosecco",
+    "ingredients": "90 prosecco · 60 Aperol · 30 soda",
+    "method": "Riempi di ghiaccio un calice da vino ampio. Versa il prosecco freddo, aggiungi l’aperitivo o il liquore e completa con la soda. Mescola delicatamente.",
+    "taste": "dolceamaro",
+    "garnish": "Fetta di limone",
+    "image": "aperol-spritz"
+  },
+  {
+    "number": 47,
+    "name": "Campari Spritz",
+    "category": "Cocktail al prosecco",
+    "ingredients": "90 prosecco · 60 Campari · 30 soda",
+    "method": "Riempi di ghiaccio un calice da vino ampio. Versa il prosecco freddo, aggiungi l’aperitivo o il liquore e completa con la soda. Mescola delicatamente.",
+    "taste": "decisamente amaro",
+    "garnish": "Scorza d’arancia",
+    "image": "aperol-spritz"
+  },
+  {
+    "number": 48,
+    "name": "Limoncello Spritz",
+    "category": "Cocktail al prosecco",
+    "ingredients": "90 prosecco · 45 limoncello · 30 soda",
+    "method": "Riempi di ghiaccio un calice da vino ampio. Versa il prosecco freddo, aggiungi l’aperitivo o il liquore e completa con la soda. Mescola delicatamente.",
+    "taste": "al limone",
+    "garnish": "Spirale di scorza di limone",
+    "image": "limoncello-spritz"
+  },
+  {
+    "number": 49,
+    "name": "Bellini",
+    "category": "Cocktail al prosecco",
+    "ingredients": "100 prosecco · 50 purea di pesca bianca",
+    "method": "Versa la purea o il succo in un bicchiere freddo. Aggiungi lentamente il prosecco e mescola delicatamente. Servi senza ghiaccio.",
+    "taste": "pesca",
+    "garnish": "Uva bianca",
+    "image": "bellini"
+  },
+  {
+    "number": 50,
+    "name": "Mimosa",
+    "category": "Cocktail al prosecco",
+    "ingredients": "75 prosecco · 75 succo d’arancia",
+    "method": "Versa la purea o il succo in un bicchiere freddo. Aggiungi lentamente il prosecco e mescola delicatamente. Servi senza ghiaccio.",
+    "taste": "arancia",
+    "garnish": "Fetta di limone",
+    "image": "bellini"
+  },
+  {
+    "number": 51,
+    "name": "Gin Basil Smash",
+    "category": "Basilico e menta",
+    "ingredients": "60 ml di gin, 25 ml di succo di limone, 15 ml di sciroppo di zucchero, 12 foglie di basilico",
+    "method": "Pesta il basilico con il succo. Aggiungi gin, sciroppo e ghiaccio. Shakera e filtra due volte in un bicchiere rocks con ghiaccio.",
+    "taste": "",
+    "garnish": "",
+    "image": "basil-smash"
+  },
+  {
+    "number": 52,
+    "name": "Mojito",
+    "category": "Basilico e menta",
+    "ingredients": "50 ml di rum bianco, 25 ml di succo di lime, 15 ml di sciroppo di zucchero, 8 foglie di menta, 50 ml di soda",
+    "method": "Premi delicatamente la menta nello sciroppo in un bicchiere highball. Aggiungi succo di lime, rum e ghiaccio. Completa con la soda e mescola delicatamente.",
+    "taste": "",
+    "garnish": "",
+    "image": "mojito"
+  },
+  {
+    "number": 53,
+    "name": "Mint Julep",
+    "category": "Basilico e menta",
+    "ingredients": "60 ml di bourbon, 10 ml di sciroppo di zucchero, 8 foglie di menta, ghiaccio tritato",
+    "method": "Premi delicatamente la menta nello sciroppo in una tazza da julep o in un bicchiere rocks. Aggiungi bourbon e ghiaccio. Mescola finché il recipiente non è freddo al tatto.",
+    "taste": "",
+    "garnish": "",
+    "image": "mint-julep"
+  },
+  {
+    "number": 54,
+    "name": "Whiskey Smash",
+    "category": "Basilico e menta",
+    "ingredients": "50 ml di whiskey, mezzo limone a pezzi, 15 ml di sciroppo di zucchero, 6 foglie di menta",
+    "method": "Pesta il limone nello shaker. Aggiungi menta, whiskey, sciroppo e ghiaccio. Shakera e filtra in un bicchiere rocks con ghiaccio fresco.",
+    "taste": "",
+    "garnish": "",
+    "image": "whiskey-smash"
+  },
+  {
+    "number": 55,
+    "name": "Southside",
+    "category": "Basilico e menta",
+    "ingredients": "60 ml di gin, 25 ml di succo di lime, 15 ml di sciroppo di zucchero, 6 foglie di menta",
+    "method": "Shakera tutti gli ingredienti con ghiaccio. Filtra due volte in una coppa fredda. Guarnisci con una foglia di menta.",
+    "taste": "",
+    "garnish": "",
+    "image": "southside"
+  }
+]

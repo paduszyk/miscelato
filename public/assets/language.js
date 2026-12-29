@@ -62,14 +62,44 @@ export const labels = {
     repository: "Miscelato on GitHub",
     top: "Back to top ↑",
   },
+  it: {
+    language: "Lingua",
+    menu: "Carta dei cocktail",
+    guide: "Guida al bar",
+    guideError: "Impossibile caricare la guida.",
+    quiz: "Quiz · 10 domande",
+    backToMenu: "Torna alla carta",
+    question: "Domanda",
+    previous: "Domanda precedente",
+    quizError: "Impossibile caricare il quiz.",
+    search: "Cerca",
+    skipFilters: "Vai alle ricette",
+    placeholder: "Cerca per nome, ingrediente o gusto…",
+    count: "Ricette · ",
+    reset: "Azzera filtri",
+    noResults: "Nessun risultato. Prova a cambiare i filtri.",
+    loading: "Caricamento…",
+    empty: "Nessuna ricetta nel catalogo.",
+    error: "Impossibile caricare la carta.",
+    retry: "Riprova",
+    ingredients: "Ingredienti e dosi",
+    method: "Preparazione",
+    garnish: "Guarnizione",
+    portion:
+      "Una porzione · I liquidi sono in ml e l’uva si conta in acini. Usa albume pastorizzato.",
+    close: "Chiudi",
+    variant: "* Variante di un cocktail classico",
+    repository: "Miscelato su GitHub",
+    top: "Torna su ↑",
+  },
 };
 
 /**
  * Join the labels for selected filter options in selection order.
  *
- * @param {Record<string, {pl: string, en: string}>} options - Labels keyed by filter option.
+ * @param {Record<string, {pl: string, en: string, it: string}>} options - Labels keyed by filter option.
  * @param {Set<string>} selected - Active keys from the option table.
- * @param {"pl" | "en"} language - Language of the resulting labels.
+ * @param {"pl" | "en" | "it"} language - Language of the resulting labels.
  * @returns {string} Comma-separated labels, or an empty string for an empty selection.
  */
 export function selectionLabel(options, selected, language) {
@@ -83,11 +113,12 @@ const key = "miscelato.language";
  * unsupported, or inaccessible.
  *
  * @param {{localStorage: Pick<Storage, "getItem">}} browser - Browser or storage adapter.
- * @returns {"pl" | "en"} Language to load.
+ * @returns {"pl" | "en" | "it"} Language to load.
  */
 export function preferredLanguage(browser) {
   try {
-    return browser.localStorage.getItem(key) === "en" ? "en" : "pl";
+    const language = browser.localStorage.getItem(key);
+    return Object.hasOwn(labels, language) ? language : "pl";
   } catch {
     return "pl";
   }
@@ -98,7 +129,7 @@ export function preferredLanguage(browser) {
  * Storage failures are ignored so the current language switch can proceed.
  *
  * @param {{localStorage: Pick<Storage, "setItem">}} browser - Browser or storage adapter.
- * @param {"pl" | "en"} language - Language to save.
+ * @param {"pl" | "en" | "it"} language - Language to save.
  */
 export function rememberLanguage(browser, language) {
   try {
