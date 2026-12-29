@@ -100,10 +100,13 @@ but have no close match among the ten flavor options.
 
 Open **Quiz** above search. Choose one answer to advance, or use
 **Previous question** to change your last choice. Tab moves between
-buttons and Enter or Space selects an answer. Escape closes the quiz.
+buttons and Enter or Space selects an answer.
 Closing it or switching languages keeps your progress until you reload.
 After question ten, the result shows your cocktail and its watercolor.
-Choose **Try again** to start over.
+Choose **View recipe** to read the full recipe inside the quiz, even if
+your filters exclude it. Escape closes the recipe first, then the quiz.
+**Back to menu** returns focus to search with your query and selections
+intact. Choose **Try again** to start over.
 
 The [Polish](docs/data/quiz.pl.json) and [English](docs/data/quiz.en.json)
 files contain ten questions each. The title, recipe and retry button labels,
@@ -183,8 +186,7 @@ steps are proposals for review, each with its own tests and documentation.
    outcomes described in [Quiz content](#quiz-content).
 2. Complete. Implement and test scoring and tie-breaking.
 3. Complete. Add a bilingual quiz with keyboard controls, results and restart.
-4. Link the result to its recipe by number, even when filters hide it.
-   Provide a way back to the original search and filter selections.
+4. Complete. Show the matching recipe by number and return to the filtered menu.
 
 ### Bar guides
 

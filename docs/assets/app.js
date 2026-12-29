@@ -18,6 +18,7 @@ const quizSection = document.querySelector("#quiz");
 const quizToggle = quizSection.querySelector("button");
 const panel = document.querySelector("#quiz-panel");
 const answers = [];
+let quizRecipeOpen = false;
 
 function element(tag, text) {
   const node = document.createElement(tag);
@@ -41,12 +42,40 @@ function configureQuiz(recipes, language, signal) {
       const image = document.createElement("img");
       image.alt = "";
       image.src = watercolorPath(step.recipe);
+      const description = element("p", step.description);
+      const show = document.createElement("button");
+      show.className = "show-recipe";
+      const body = recipeBody(step.recipe, text);
+      body.id = "quiz-recipe";
+      show.setAttribute("aria-controls", body.id);
+      function setOpen(open) {
+        quizRecipeOpen = open;
+        image.hidden = open;
+        description.hidden = open;
+        body.hidden = !open;
+        show.setAttribute("aria-expanded", String(open));
+        show.textContent = open ? text.close : quiz.show;
+      }
+      setOpen(quizRecipeOpen);
+      show.onclick = () => {
+        setOpen(!quizRecipeOpen);
+        heading.scrollIntoView({ block: "start" });
+      };
+      const back = element("button", text.backToMenu);
+      back.onclick = () => {
+        quizToggle.click();
+        query.focus();
+      };
       const restart = element("button", quiz.retry);
       restart.onclick = () => {
+        quizRecipeOpen = false;
         answers.length = 0;
         render();
       };
-      panel.append(heading, image, element("p", step.description), restart);
+      const actions = document.createElement("div");
+      actions.className = "quiz-actions";
+      actions.append(back, restart);
+      panel.append(heading, image, description, show, body, actions);
     } else {
       const progress = element("small", `${text.question} ${step.number} / ${quiz.questions.length}`);
       heading.prepend(progress);
@@ -98,6 +127,12 @@ function configureQuiz(recipes, language, signal) {
 
 quizSection.onkeydown = event => {
   if (event.key === "Escape" && !panel.hidden) {
+    const show = panel.querySelector(".show-recipe[aria-expanded=true]");
+    if (show) {
+      show.click();
+      show.focus();
+      return;
+    }
     quizToggle.click();
     quizToggle.focus();
   }
@@ -117,15 +152,7 @@ function renderRecipe(recipe, text) {
   heading.append(element("span", String(number).padStart(2, "0")), illustration, title);
   summary.append(heading);
 
-  const body = document.createElement("div");
-  const { fields, notes } = recipeDetails(recipe, text);
-  const list = document.createElement("dl");
-  for (const [label, value] of fields) {
-    list.append(element("dt", label), element("dd", value));
-  }
-  body.append(list);
-  for (const note of notes) body.append(element("p", note));
-
+  const body = recipeBody(recipe, text);
   const close = element("button", text.close);
   function collapse() {
     details.open = false;
@@ -138,6 +165,18 @@ function renderRecipe(recipe, text) {
   body.append(close);
   details.append(summary, body);
   return details;
+}
+
+function recipeBody(recipe, text) {
+  const body = document.createElement("div");
+  const { fields, notes } = recipeDetails(recipe, text);
+  const list = document.createElement("dl");
+  for (const [label, value] of fields) {
+    list.append(element("dt", label), element("dd", value));
+  }
+  body.append(list);
+  for (const note of notes) body.append(element("p", note));
+  return body;
 }
 
 function renderCategory(category, recipes, text) {

@@ -523,9 +523,39 @@ nav button[aria-pressed="true"], nav button:hover {
   mix-blend-mode: multiply;
 }
 
-#quiz p {
+#quiz-panel > p {
   margin: 0.75rem auto;
   max-width: 26rem;
   line-height: 1.5;
   font-size: 1.125rem;
+}
+
+.show-recipe {
+  margin: 0.5rem auto;
+  padding: 0 1.5rem;
+  border-radius: 2rem;
+  background: var(--wine);
+  color: white;
+  text-decoration: none;
+  scroll-margin-top: 4rem;
+}
+
+#quiz-recipe {
+  margin: 1rem auto;
+  border-block: 1px solid var(--rule);
+  padding: 0.5rem 0 1rem;
+  text-align: left;
+  line-height: 1.5;
+}
+
+#quiz-recipe p {
+  color: #705b50;
+  font-style: italic;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
 }

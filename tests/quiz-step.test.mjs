@@ -1,9 +1,28 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { quizStep } from "../docs/assets/quiz.js";
+import { filterRecipes } from "../docs/assets/catalogue.js";
+import filters from "../docs/data/filters.json" with { type: "json" };
+import recipesPL from "../docs/data/recipes.pl.json" with { type: "json" };
 import polish from "../docs/data/quiz.pl.json" with { type: "json" };
 import english from "../docs/data/quiz.en.json" with { type: "json" };
 import recipes from "../docs/data/recipes.en.json" with { type: "json" };
+
+test("quiz results resolve all four full recipes independently of catalogue filters", () => {
+  for (const [quiz, catalogue] of [[polish, recipesPL], [english, recipes]]) {
+    const filtered = filterRecipes(
+      catalogue, filters.recipes, "Enzoni", new Set(["gin"]), new Set(["bitter"]),
+    );
+    assert.ok(filtered.length);
+    for (const [index, [number]] of quiz.outcomes.entries()) {
+      assert.ok(!filtered.some(recipe => recipe.number === number));
+      const answers = Array(quiz.questions.length).fill(index);
+      const result = quizStep(quiz, answers, catalogue.toReversed());
+      assert.equal(result.recipe, catalogue.find(recipe => recipe.number === number));
+      assert.ok(result.recipe.ingredients && result.recipe.method);
+    }
+  }
+});
 
 test("quizStep keeps the current question and choice order across languages", () => {
   const answers = [2, 0, 3];
