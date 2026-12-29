@@ -5,7 +5,7 @@
  *
  * @typedef {object} Recipe
  * @property {number} number - Stable integer identifier shared across languages.
- * @property {string} name - Display name. A trailing asterisk marks a variation.
+ * @property {string} name - Supplied name. A trailing asterisk marks a variation.
  * @property {string} category - Localized category name.
  * @property {string} ingredients - Supplied ingredient and quantity text.
  * @property {string} method - Preparation instructions.
@@ -114,6 +114,16 @@ export function watercolorPath(recipe) {
     return `./artwork/coffee/${recipe.image}.png`;
   }
   return `./artwork/cocktails/${recipe.image}.webp`;
+}
+
+/**
+ * Format a recipe name for display, without the trailing variation marker.
+ *
+ * @param {Recipe} recipe - Recipe to display.
+ * @returns {string} Name without its trailing asterisk.
+ */
+export function recipeName(recipe) {
+  return recipe.name.replace(/\*$/, "");
 }
 
 /**

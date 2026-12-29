@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { recipeDetails } from "../public/assets/catalogue.js";
+import { recipeDetails, recipeName } from "../public/assets/catalogue.js";
 import { labels } from "../public/assets/language.js";
 import polish from "../public/data/recipes.pl.json" with { type: "json" };
 import english from "../public/data/recipes.en.json" with { type: "json" };
@@ -32,5 +32,13 @@ for (const [language, recipes] of [
       [text.method, recipe.method],
     ]);
     assert.deepEqual(notes, [text.portion]);
+  });
+
+  test(`recipeName hides only the variant marker (${language})`, () => {
+    const variant = recipes.find(({ number }) => number === 6);
+    const classic = recipes.find(({ number }) => number === 51);
+
+    assert.equal(recipeName(variant), variant.name.slice(0, -1));
+    assert.equal(recipeName(classic), classic.name);
   });
 }

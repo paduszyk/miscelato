@@ -587,13 +587,6 @@ footer a:focus-visible {
   gap: 0.75rem 1rem;
 }
 
-#catalogue-legend {
-  margin-bottom: 1.25rem;
-  text-align: center;
-  color: #705b50;
-  font-style: italic;
-}
-
 #catalogue-notes {
   justify-content: flex-end;
   padding-top: 1.25rem;
@@ -691,7 +684,7 @@ noscript,
   font-size: 1.25rem;
 }
 
-body:not(:has(#catalogue section:not([hidden]))) :is(#catalogue-legend, #catalogue-notes) {
+body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
   display: none;
 }
 
