@@ -94,5 +94,53 @@
       "artwork": "coffee",
       "image": "coffee-old-fashioned"
     }
+  ],
+  "it": [
+    {
+      "number": 56,
+      "name": "Irish Coffee",
+      "category": "Cocktail al caffè",
+      "ingredients": "50 ml di whiskey irlandese · 120 ml di caffè nero caldo · 50 ml di panna densa fredda · 1 cucchiaino di zucchero",
+      "method": "Scalda un bicchiere da Irish Coffee e riempilo di caffè. Aggiungi whiskey e zucchero e mescola finché lo zucchero non si scioglie. Tieni un cucchiaio appena sopra il caffè e versa lentamente la panna sul dorso per formare uno strato separato.",
+      "taste": "caffè dolce e cremoso",
+      "garnish": "",
+      "artwork": "coffee",
+      "image": "irish-coffee"
+    },
+    {
+      "number": 57,
+      "name": "Bourbon Espresso Martini*",
+      "category": "Cocktail al caffè",
+      "portion": "Una porzione · Le dosi sono in once liquide statunitensi (fl oz).",
+      "ingredients": "1½ fl oz di bourbon whiskey · ½ fl oz di liquore al caffè · 1 fl oz di espresso · ½ fl oz di sciroppo di zucchero",
+      "method": "Versa i liquidi nello shaker e aggiungi ghiaccio. Shakera per 15 secondi. Filtra con un colino da cocktail e uno a maglia fine in un bicchiere già raffreddato.",
+      "taste": "caffè dolceamaro",
+      "garnish": "Tre chicchi di caffè",
+      "artwork": "coffee",
+      "image": "bourbon-espresso-martini"
+    },
+    {
+      "number": 58,
+      "name": "Espresso Martini",
+      "category": "Cocktail al caffè",
+      "ingredients": "50 ml di vodka · 30 ml di liquore al caffè Kahlúa · 10 ml di sciroppo di zucchero · 1 espresso forte",
+      "method": "Raffredda una coppetta da cocktail. Shakera energicamente vodka, liquore, sciroppo ed espresso con ghiaccio, poi filtra nella coppetta.",
+      "taste": "caffè dolceamaro",
+      "garnish": "Tre chicchi di caffè",
+      "artwork": "coffee",
+      "image": "espresso-martini"
+    },
+    {
+      "number": 59,
+      "name": "Coffee Old Fashioned*",
+      "category": "Cocktail al caffè",
+      "portion": "Una porzione · Le dosi sono in once liquide statunitensi (fl oz).",
+      "ingredients": "1⅓ fl oz di straight rye whiskey (50% vol.) · ⅔ fl oz di liquore al caffè Galliano Espresso · 2 spruzzi di Angostura Orange Bitters",
+      "method": "Raffredda un bicchiere rocks e mettici un cubetto di ghiaccio grande. Versa rye whiskey, liquore e bitter in un mixing glass con ghiaccio. Mescola per raffreddare, poi filtra con un colino a maglia fine nel bicchiere rocks.",
+      "taste": "caffè dolceamaro con una nota d’arancia",
+      "garnish": "Torci una striscia di scorza d’arancia sopra il bicchiere per liberare gli oli essenziali, poi usala per guarnire il cocktail.",
+      "artwork": "coffee",
+      "image": "coffee-old-fashioned"
+    }
   ]
 }

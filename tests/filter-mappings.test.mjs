@@ -3,6 +3,7 @@ import test from "node:test";
 import filters from "../public/data/filters.json" with { type: "json" };
 import polish from "../public/data/recipes.pl.json" with { type: "json" };
 import english from "../public/data/recipes.en.json" with { type: "json" };
+import italian from "../public/data/recipes.it.json" with { type: "json" };
 
 import coffee from "../public/data/coffee.json" with { type: "json" };
 import { filterRecipes } from "../public/assets/catalogue.js";
@@ -24,19 +25,23 @@ const options = {
   ],
 };
 
-test("filter mappings cover exactly the recipe numbers in both catalogues", () => {
+test("filter mappings cover exactly the recipe numbers in all catalogues", () => {
   const mapped = new Set(Object.keys(filters.recipes));
-  for (const recipes of [polish.concat(coffee.pl), english.concat(coffee.en)]) {
+  for (const recipes of [
+    polish.concat(coffee.pl),
+    english.concat(coffee.en),
+    italian.concat(coffee.it),
+  ]) {
     assert.deepEqual(mapped, new Set(recipes.map(recipe => String(recipe.number))));
   }
 });
 
 for (const [group, keys] of Object.entries(options)) {
-  test(`${group} have bilingual labels for the control and every option`, () => {
+  test(`${group} have localized labels for the control and every option`, () => {
     assert.deepEqual(new Set(Object.keys(filters[group])), new Set(keys));
     const labels = { [group]: filters.labels[group], ...filters[group] };
     for (const [key, label] of Object.entries(labels)) {
-      for (const language of ["pl", "en"]) {
+      for (const language of ["pl", "en", "it"]) {
         const message = `Missing ${language} label for ${key}`;
         assert.equal(typeof label?.[language], "string", message);
         assert.ok(label[language].trim(), message);
@@ -75,10 +80,11 @@ test("Enzoni retains both bases and both parts of its bittersweet flavor", () =>
   assert.deepEqual(new Set(enzoni.flavors), new Set(["sweet", "bitter"]));
 });
 
-test("coffee and whiskey select the same three drinks in both languages", () => {
+test("coffee and whiskey select the same three drinks in all languages", () => {
   for (const [language, originals] of [
     ["pl", polish],
     ["en", english],
+    ["it", italian],
   ]) {
     const recipes = originals.concat(coffee[language]);
     assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 59);

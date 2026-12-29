@@ -13,13 +13,13 @@ separate modules under [assets](../public/assets/).
 
 ## Catalogue behavior
 
-Miscelato lists 59 cocktails in Polish and English, grouped by category.
+Miscelato lists 59 cocktails in Polish, English and Italian, grouped by category.
 The tab icon uses a simplified version of the cocktail glass in the header.
 The variant note and back-to-top link sit below the recipes. The dark footer
 uses the GitHub logo to link to the
 [GitHub repository](https://github.com/paduszyk/miscelato).
-Each entry shows its number, name and taste when supplied. Use **PL** or
-**EN** to change languages. The current catalogue stays visible while the
+Each entry shows its number, name and taste when supplied. Use **PL**, **EN** or
+**IT** to change languages. The current catalogue stays visible while the
 translation loads. Miscelato keeps expanded recipes open by number and
 restores the viewport position of a visible open recipe. It saves your
 language choice in local storage under
@@ -74,7 +74,13 @@ archive’s `data/` directory. Each is a JSON array of 55 recipes. Pair them by
 | `garnish`     | Finishing touch for the drink.                                                                    |
 | `image`       | Shared filename stem for `artwork/cocktails/<image>.webp` in the export.                          |
 
-In both languages, recipes 51–55 use commas between ingredients and supply
+The [Italian catalogue](../public/data/recipes.it.json),
+[quiz](../public/data/quiz.it.json) and [guide](../public/data/guides.it.json)
+are translations of the English content. Italian uses the English cocktail
+names, quantities, units and serving guidance. The original export contains
+only Polish and English.
+
+In all three languages, recipes 51–55 use commas between ingredients and supply
 empty strings for `taste` and `garnish`. Keep both fields present.
 
 Preserve the ingredient text, counts and explicit units. Use the supplied
@@ -96,7 +102,7 @@ the catalogue itself, and the error message offers a retry button.
 ### Coffee cocktails
 
 [Coffee recipes](../public/data/coffee.json) extend the original catalogue with
-four illustrated entries in Polish and English. Choose **Coffee** and
+four illustrated entries in Polish, English and Italian. Choose **Coffee** and
 **Whiskey** together for recipes 56, 57 and 59. The serving notes for 57 and 59 keep
 the published US fluid ounces. Descriptions and taste tags are editorial.
 
@@ -113,8 +119,8 @@ for Miscelato and saved as square transparent PNGs.
 [`filters.json`](../public/data/filters.json) contains editorial metadata for
 the alcohol base and flavor filters. The
 `labels` object names the controls. The `bases` and `flavors` dictionaries
-give each option a language-independent key and Polish and English labels.
-Look up `recipes` by the decimal string of the recipe number in either
+give each option a language-independent key and Polish, English and Italian labels.
+Look up `recipes` by the decimal string of the recipe number in any
 catalogue. Each entry lists the applicable keys for both controls.
 
 Base tags describe the main alcohols in the drink. A mixed base can have
@@ -173,7 +179,7 @@ The [Polish](../public/data/guides.pl.json) and [English](../public/data/guides.
 files are unchanged copies of `reference/guides.pl.json` and
 `reference/guides.en.json` from the export. Each file uses localized section
 titles as keys. Within each section, `entries` maps localized names to objects
-with a `text` description. The five sections have the same order in both
+with a `text` description. The five sections have the same order in all three
 languages and contain 24 entries in total per language.
 
 Base spirits and Liqueurs and wines each share one section illustration.
@@ -233,23 +239,23 @@ deploys the tested commit after the checks workflow succeeds on a same-repositor
 pull request. It needs a `VERCEL_TOKEN` Actions secret; Vercel preview URLs are
 protected by team sign-in.
 The preview test briefly opens a local port to check the page, assets and
-both catalogues.
+all three catalogues.
 
 Run `node --test` from the repository root with Node.js 24. The built-in
 test runner needs no dependency installation. The tests check that each
 language contains every number from 1 to 55 exactly once, that all fields
 follow the rules above and that paired image keys match regardless of order.
-They also check both catalogues against the exact set of artwork filenames
+They also check the two source catalogues against the exact set of artwork filenames
 and verify the WebP headers and declared sizes.
 
 Run `node --test tests/filter-mappings.test.mjs` to check the filter data
-alone. The tests compare recipe numbers across both languages, check the
-bilingual labels and tag lists, and enforce the documented flavor exceptions.
+alone. The tests compare recipe numbers across all three languages, check the
+localized labels and tag lists, and enforce the documented flavor exceptions.
 
 Follow [AGENTS.md](../AGENTS.md) for the one-commit workflow. Run
 `node --check public/assets/app.js` to check the entry script. Check visible
-changes at narrow and wide widths in Polish and English. Open recipe 33
-mid-list and switch PL → EN → PL. Check that the recipe stays expanded
+changes at narrow and wide widths in Polish, English and Italian. Open recipe 33
+mid-list and switch PL → EN → IT → PL. Check that the recipe stays expanded
 at the same viewport position, including while a delayed translation loads.
 Repeat with the keyboard and reload to verify the saved language. Simulate
 a delayed initial response, an empty array and an HTTP error to check
@@ -268,7 +274,7 @@ Controls, focus outlines, image frames and the quiz panel share the 12px
 
 ## Scope review
 
-The current scope is complete in Polish and English.
+The current scope is complete in Polish, English and Italian.
 
 | Area                            | Coverage                                                                             |
 | ------------------------------- | ------------------------------------------------------------------------------------ |

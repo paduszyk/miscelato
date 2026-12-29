@@ -1,31 +1,31 @@
 {
   "labels": {
-    "bases": { "pl": "Baza alkoholowa", "en": "Alcohol base" },
-    "flavors": { "pl": "Smak", "en": "Flavor" }
+    "bases": { "pl": "Baza alkoholowa", "en": "Alcohol base", "it": "Base alcolica" },
+    "flavors": { "pl": "Smak", "en": "Flavor", "it": "Gusto" }
   },
   "bases": {
-    "gin": { "pl": "Gin", "en": "Gin" },
-    "vodka": { "pl": "Wódka", "en": "Vodka" },
-    "rum": { "pl": "Rum", "en": "Rum" },
-    "whiskey": { "pl": "Whiskey", "en": "Whiskey" },
-    "cognac": { "pl": "Koniak", "en": "Cognac" },
-    "pisco": { "pl": "Pisco", "en": "Pisco" },
-    "prosecco": { "pl": "Prosecco", "en": "Prosecco" },
-    "aperitivo": { "pl": "Aperitivo", "en": "Aperitivo" },
-    "liqueur": { "pl": "Likier", "en": "Liqueur" }
+    "gin": { "pl": "Gin", "en": "Gin", "it": "Gin" },
+    "vodka": { "pl": "Wódka", "en": "Vodka", "it": "Vodka" },
+    "rum": { "pl": "Rum", "en": "Rum", "it": "Rum" },
+    "whiskey": { "pl": "Whiskey", "en": "Whiskey", "it": "Whiskey" },
+    "cognac": { "pl": "Koniak", "en": "Cognac", "it": "Cognac" },
+    "pisco": { "pl": "Pisco", "en": "Pisco", "it": "Pisco" },
+    "prosecco": { "pl": "Prosecco", "en": "Prosecco", "it": "Prosecco" },
+    "aperitivo": { "pl": "Aperitivo", "en": "Aperitivo", "it": "Aperitivo" },
+    "liqueur": { "pl": "Likier", "en": "Liqueur", "it": "Liquore" }
   },
   "flavors": {
-    "sweet": { "pl": "Słodki", "en": "Sweet" },
-    "sour": { "pl": "Kwaśny", "en": "Sour" },
-    "bitter": { "pl": "Gorzki", "en": "Bitter" },
-    "fruity": { "pl": "Owocowy", "en": "Fruity" },
-    "citrus": { "pl": "Cytrusowy", "en": "Citrus" },
-    "herbal": { "pl": "Ziołowy", "en": "Herbal" },
-    "floral": { "pl": "Kwiatowy", "en": "Floral" },
-    "tropical": { "pl": "Tropikalny", "en": "Tropical" },
-    "refreshing": { "pl": "Rześki", "en": "Refreshing" },
-    "coffee": { "pl": "Kawa", "en": "Coffee" },
-    "dry": { "pl": "Wytrawny", "en": "Dry" }
+    "sweet": { "pl": "Słodki", "en": "Sweet", "it": "Dolce" },
+    "sour": { "pl": "Kwaśny", "en": "Sour", "it": "Aspro" },
+    "bitter": { "pl": "Gorzki", "en": "Bitter", "it": "Amaro" },
+    "fruity": { "pl": "Owocowy", "en": "Fruity", "it": "Fruttato" },
+    "citrus": { "pl": "Cytrusowy", "en": "Citrus", "it": "Agrumato" },
+    "herbal": { "pl": "Ziołowy", "en": "Herbal", "it": "Erbaceo" },
+    "floral": { "pl": "Kwiatowy", "en": "Floral", "it": "Floreale" },
+    "tropical": { "pl": "Tropikalny", "en": "Tropical", "it": "Tropicale" },
+    "refreshing": { "pl": "Rześki", "en": "Refreshing", "it": "Rinfrescante" },
+    "coffee": { "pl": "Kawa", "en": "Coffee", "it": "Caffè" },
+    "dry": { "pl": "Wytrawny", "en": "Dry", "it": "Secco" }
   },
   "recipes": {
     "1": { "bases": ["gin", "aperitivo"], "flavors": ["sweet", "bitter"] },

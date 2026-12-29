@@ -1,0 +1,112 @@
+{
+  "Guarnizioni": {
+    "entries": {
+      "Uva bianca": {
+        "image": "green-grapes",
+        "text": "Infila tre acini d’uva su uno stecchino lungo da cocktail. Appoggialo sul bordo del bicchiere appena sopra il ghiaccio."
+      },
+      "Spirale di scorza di limone": {
+        "image": "lemon-twist",
+        "text": "Taglia una striscia sottile di scorza. Avvolgila attorno al manico di un cucchiaio, sfilala e adagiala sul bordo del bicchiere."
+      },
+      "Scorza d’arancia": {
+        "image": "orange-peel",
+        "text": "Taglia una striscia larga di scorza evitando la parte bianca. Torcila sopra il cocktail per liberare gli oli essenziali, poi adagiala sul ghiaccio."
+      },
+      "Uva nera": {
+        "image": "dark-grapes",
+        "text": "Infila due acini d’uva nera su uno stecchino e appoggialo di traverso sul bicchiere. Va bene anche l’uva bianca."
+      },
+      "Mezza fetta d’arancia": {
+        "image": "orange-wedge",
+        "text": "Dividi a metà una fetta sottile d’arancia. Pratica un piccolo taglio al centro del lato diritto e incastra la fetta sul bordo del bicchiere."
+      },
+      "Fetta di limone": {
+        "image": "lemon-wheel",
+        "text": "Taglia il limone a fette sottili ed elimina i semi. Adagia una fetta sui cubetti di ghiaccio."
+      }
+    }
+  },
+  "Distillati di base": {
+    "image": "spirits",
+    "entries": {
+      "Gin e vodka": {
+        "text": "Nel gin domina il ginepro, che il lime esalta nel Gimlet. La vodka ha un aroma più leggero, che lascia emergere le note floreali del litchi nel Lychee Martini."
+      },
+      "Rum": {
+        "text": "Per il Daiquiri scegli un rum bianco leggero. Per note di vaniglia e caramello prova un rum invecchiato in botte. Il suo aroma si abbina bene al cocco."
+      },
+      "Whiskey": {
+        "text": "Il bourbon profuma spesso di vaniglia e caramello. Il rye whiskey aggiunge una nota pepata. Nel New York Sour un vino rosso fruttato si abbina bene a entrambi."
+      },
+      "Cognac e pisco": {
+        "text": "Entrambi i distillati derivano dall’uva. L’invecchiamento in rovere conferisce al cognac le sue note speziate. Per il Pisco Sour scegli un pisco con un aroma deciso di frutta fresca."
+      }
+    }
+  },
+  "Liquori e vini": {
+    "image": "liqueurs",
+    "entries": {
+      "Aperol e Campari": {
+        "text": "L’Aperol è leggermente amaro e sa di arancia dolce. Il Campari è più intenso. Per un Aperol Enzoni ometti inizialmente lo sciroppo e poi dolcifica a piacere."
+      },
+      "Triple sec, limoncello e amaretto": {
+        "text": "Il triple sec profuma di scorza d’arancia, il limoncello di limoni e l’amaretto di mandorle. Un triple sec più secco esalta il cognac nel Sidecar."
+      },
+      "Liquori alla frutta": {
+        "text": "Il Passoã dona note di frutto della passione e il Malibu di cocco. Il liquore al litchi ha un aroma floreale, mentre quello alla pesca di solito è più succoso. Quando unisci due liquori, assaggia prima di aggiungere lo sciroppo."
+      },
+      "Prosecco e vino rosso": {
+        "text": "Per lo spritz usa prosecco brut freddo. Per il New York Sour va bene un rosso secco fruttato. Versalo lentamente su un cucchiaio per tenere separati gli strati."
+      }
+    }
+  },
+  "Strumenti da bar": {
+    "entries": {
+      "Misurino da cocktail": {
+        "image": "jigger",
+        "text": "Controlla la capacità delle due estremità e le tacche interne. Tienilo verticale sopra lo shaker. Per piccole quantità di sciroppo va bene un cucchiaino dosatore da 5 ml."
+      },
+      "Shaker": {
+        "image": "shaker",
+        "text": "Lo shaker a tre pezzi ha un filtro nel coperchio. Il Boston è composto da due bicchieri e richiede un filtro separato. Tieni ben salde le due parti quando agiti con ghiaccio."
+      },
+      "Filtro Hawthorne": {
+        "image": "hawthorne",
+        "text": "Appoggialo sullo shaker aperto con la molla verso l’interno. Tienilo fermo con un dito mentre versi. La molla trattiene i cubetti di ghiaccio e i pezzi di frutta più grandi."
+      },
+      "Colino a maglia fine": {
+        "image": "fine-strainer",
+        "text": "Tienilo appena sopra il bicchiere e versa attraverso il filtro dello shaker e la maglia fine. Nel Gin Basil Smash questo secondo passaggio trattiene le schegge di ghiaccio e i pezzetti di basilico."
+      },
+      "Pestello": {
+        "image": "muddler",
+        "text": "Usa l’estremità piatta per schiacciare gli acini d’uva o i pezzi di limone nello shaker. Per liberare l’aroma della menta bastano poche pressioni delicate."
+      },
+      "Cucchiaio da bar": {
+        "image": "bar-spoon",
+        "text": "Il manico lungo raggiunge il fondo di un bicchiere highball. Mescola lungo la parete interna per evitare schizzi. Per il New York Sour versa lentamente il vino sul dorso del cucchiaio."
+      }
+    }
+  },
+  "Bicchieri e ghiaccio": {
+    "entries": {
+      "Bicchiere rocks": {
+        "image": "rocks",
+        "text": "Questo bicchiere largo può contenere un cubetto di ghiaccio grande. Usalo per un Whiskey Sour o un Enzoni. Dopo aver shakerato, filtra sul ghiaccio fresco per controllare la diluizione."
+      },
+      "Bicchiere highball": {
+        "image": "highball",
+        "text": "Un bicchiere alto lascia spazio al succo e a molto ghiaccio. Per il Malibu Sunrise aggiungi la granatina alla fine. Scenderà sul fondo formando una fascia rossa sotto lo strato arancione."
+      },
+      "Coppa": {
+        "image": "coupe",
+        "text": "La forma ampia e poco profonda mette in risalto la superficie del cocktail. Prima di servire un Gimlet o un Sidecar, riempi la coppa di ghiaccio e svuotala appena prima di versare."
+      },
+      "Calice da vino e flûte": {
+        "image": "wine",
+        "text": "Per lo spritz serve un calice ampio che accolga il ghiaccio e una fetta d’arancia. Servi il Bellini in una flûte stretta senza ghiaccio. Versa lentamente il vino freddo. Non shakerare mai ingredienti gassati."
+      }
+    }
+  }
+}

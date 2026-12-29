@@ -1,0 +1,95 @@
+{
+  "quizTitle": "Che cocktail sei?",
+  "show": "Vedi la ricetta",
+  "retry": "Riprova",
+  "questions": [
+    [
+      "Dove passi la serata?",
+      "Su una terrazza sul mare",
+      "In giardino",
+      "In un jazz club",
+      "In un piccolo bar del porto"
+    ],
+    [
+      "Cosa fai di solito quando sei in gruppo?",
+      "Faccio nuove conoscenze",
+      "Improvviso",
+      "Racconto storie",
+      "Organizzo la serata"
+    ],
+    [
+      "Quale profumo preferisci?",
+      "Arancia",
+      "Basilico fresco",
+      "Botte di rovere",
+      "Lime"
+    ],
+    [
+      "Al mercato hai tempo per una sola tappa. Dove vai?",
+      "A salutare il mio venditore di olive preferito",
+      "Ad assaggiare un frutto di cui non so il nome",
+      "A comprare il pane cotto nel forno a legna",
+      "A prendere quello che ho sulla lista"
+    ],
+    [
+      "Ti passano una macchina fotografica. Cosa fotografi?",
+      "Tutta la tavolata",
+      "La città riflessa in una pozzanghera",
+      "L’insegna al neon di un vecchio cinema",
+      "Una fila di bicchieri perfettamente allineati"
+    ],
+    [
+      "Cosa ascolti in auto durante una gita nel fine settimana?",
+      "Canzoni che conosciamo tutti",
+      "Le novità di un’etichetta indipendente",
+      "Un giallo alla radio",
+      "Una breve playlist che dura quanto il viaggio"
+    ],
+    [
+      "Inizia a piovere poco prima del picnic. Cosa fai?",
+      "Invito tutti a casa mia",
+      "Costruisco una tenda con le coperte sul balcone",
+      "Metto su un vecchio film",
+      "Controllo quando smetterà di piovere"
+    ],
+    [
+      "In libreria scegli…",
+      "Un mazzo di carte con spunti di conversazione per le feste",
+      "Un quaderno a puntini per le nuove idee",
+      "Racconti con finali a sorpresa",
+      "Un atlante tascabile della città"
+    ],
+    [
+      "Cosa porti a cena da amici?",
+      "Un grande vassoio di stuzzichini da condividere",
+      "Una salsa fatta in casa di mia invenzione",
+      "Un dolce preparato con una ricetta di famiglia",
+      "Esattamente quello che mi hanno chiesto di portare"
+    ],
+    [
+      "Cosa conservi come ricordo di un viaggio?",
+      "Una foto con i nuovi amici",
+      "Un sacchetto di spezie locali",
+      "Il biglietto dell’ultimo concerto",
+      "Una mappa con il percorso che ho fatto"
+    ]
+  ],
+  "outcomes": [
+    [
+      46,
+      "Fai amicizia facilmente. Al tuo tavolo c’è sempre qualcuno che aggiunge una sedia."
+    ],
+    [
+      51,
+      "Ti piace sperimentare. Ti basta qualche erba aromatica sul davanzale per inventare una nuova ricetta."
+    ],
+    [
+      36,
+      "Ami i classici e i finali a sorpresa. In questo cocktail l’ultima parola spetta al vino."
+    ],
+    [
+      41,
+      "Apprezzi la semplicità e la precisione. Sai quando poche gocce di lime fanno la differenza."
+    ]
+  ]
+}
