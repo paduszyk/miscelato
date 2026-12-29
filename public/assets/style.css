@@ -116,6 +116,7 @@ search:not([hidden]) {
   position: relative;
   flex: 1 1 23rem;
   max-width: 29rem;
+  margin-right: auto;
   min-width: 0;
   color: var(--wine);
 }
@@ -646,6 +647,10 @@ nav [role="group"] {
 }
 
 @media (max-width: 64rem) {
+  nav [role="group"] {
+    margin-left: auto;
+  }
+
   #search-bar {
     flex-basis: 100%;
     max-width: none;
@@ -655,10 +660,6 @@ nav [role="group"] {
 @media (max-width: 38rem) {
   #brand {
     flex-basis: 100%;
-  }
-
-  nav [role="group"] {
-    margin-left: auto;
   }
 
   nav:not([hidden]) {
