@@ -281,7 +281,7 @@ function toggleGuide() {
   guide.hidden = !opening;
   menu.hidden = opening;
   updateHeading(labels[language]);
-  if (opening) loadGuide(language);
+  if (opening) loadGuide(requestedLanguage);
   else guideRequest?.abort();
   guideToggle.focus({ preventScroll: true });
   window.scrollTo(0, opening ? 0 : menuScroll);
@@ -398,7 +398,35 @@ function visibleRecipe() {
 
 const expanded = new Set();
 let request;
+let requestedLanguage;
 let position;
+
+function rememberCataloguePosition() {
+  if (!catalogue.childElementCount) return;
+  expanded.clear();
+  for (const details of catalogue.querySelectorAll("details[open]")) {
+    expanded.add(details.parentElement.id);
+  }
+  const quizVisible =
+    !panel.hidden &&
+    panel.getBoundingClientRect().bottom > navigation.getBoundingClientRect().bottom;
+  position = quizVisible ? undefined : visibleRecipe();
+}
+
+function restoreCataloguePosition() {
+  if (!position || menu.hidden) return;
+  const item = document.getElementById(position.id);
+  if (item && !item.hidden) window.scrollBy(0, item.getBoundingClientRect().top - position.top);
+}
+
+function showCatalogueStatus(language, message) {
+  rememberCataloguePosition();
+  catalogue.replaceChildren();
+  search.hidden = true;
+  quizSection.hidden = true;
+  setLanguage(language);
+  status.textContent = message;
+}
 
 async function loadData(path, signal) {
   const response = await fetch(path, { signal });
@@ -409,23 +437,11 @@ async function loadData(path, signal) {
 async function loadCatalogue(language) {
   request?.abort();
   request = new AbortController();
+  requestedLanguage = language;
   const { signal } = request;
   const text = labels[language];
-  if (catalogue.childElementCount) {
-    expanded.clear();
-    for (const details of catalogue.querySelectorAll("details[open]")) {
-      expanded.add(details.parentElement.id);
-    }
-    const quizVisible =
-      !panel.hidden &&
-      panel.getBoundingClientRect().bottom > navigation.getBoundingClientRect().bottom;
-    position = quizVisible ? undefined : visibleRecipe();
-  }
-  catalogue.replaceChildren();
-  search.hidden = true;
-  quizSection.hidden = true;
-  setLanguage(language);
-  status.textContent = text.loading;
+  catalogue.setAttribute("aria-busy", "true");
+  if (!catalogue.childElementCount) showCatalogueStatus(language, text.loading);
   try {
     const [originals, filters, coffee] = await Promise.all([
       loadData(`./data/recipes.${language}.json`, signal),
@@ -436,30 +452,35 @@ async function loadCatalogue(language) {
     const groups = groupRecipes(recipes);
     if (signal.aborted) return;
     if (!groups.size) {
-      status.textContent = text.empty;
+      showCatalogueStatus(language, text.empty);
       return;
     }
 
+    rememberCataloguePosition();
     const sections = document.createDocumentFragment();
     for (const [category, entries] of groups) {
       sections.append(renderCategory(category, entries, text));
     }
+    setLanguage(language);
     catalogue.replaceChildren(sections);
     configureFilters(recipes, filters, language);
     search.hidden = false;
-    await configureQuiz(recipes, language, signal);
-    if (signal.aborted) return;
-    if (position) {
-      const item = document.getElementById(position.id);
-      if (item && !item.hidden) window.scrollBy(0, item.getBoundingClientRect().top - position.top);
-      position = undefined;
+    const quizLoad = configureQuiz(recipes, language, signal);
+    restoreCataloguePosition();
+    if (quizLoad) {
+      await quizLoad;
+      if (signal.aborted) return;
+      restoreCataloguePosition();
     }
+    position = undefined;
   } catch {
     if (signal.aborted) return;
-    status.textContent = text.error + " ";
+    showCatalogueStatus(language, text.error + " ");
     const retry = element("button", text.retry);
     retry.addEventListener("click", () => loadCatalogue(language));
     status.append(retry);
+  } finally {
+    if (!signal.aborted) catalogue.removeAttribute("aria-busy");
   }
 }
 
@@ -475,7 +496,7 @@ for (const panel of search.querySelectorAll("details")) {
 
 for (const button of languages.querySelectorAll("button")) {
   button.addEventListener("click", () => {
-    if (button.lang === document.documentElement.lang) return;
+    if (button.lang === requestedLanguage) return;
     rememberLanguage(window, button.lang);
     loadCatalogue(button.lang);
     if (!guide.hidden) loadGuide(button.lang);

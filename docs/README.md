@@ -19,8 +19,9 @@ The variant note and back-to-top link sit below the recipes. The dark footer
 credits Kamil Paduszyński and uses the GitHub logo to link to the
 [GitHub repository](https://github.com/paduszyk/miscelato).
 Each entry shows its number, name and taste when supplied. Use **PL** or
-**EN** to change languages. Miscelato keeps expanded recipes open by number,
-prioritizes a visible open recipe when restoring your place and saves your
+**EN** to change languages. The current catalogue stays visible while the
+translation loads. Miscelato keeps expanded recipes open by number and
+restores the viewport position of a visible open recipe. It saves your
 language choice in local storage under
 `miscelato.language`. A missing, unsupported or inaccessible preference
 defaults to Polish. You can still switch languages if storage is blocked.
@@ -240,10 +241,12 @@ bilingual labels and tag lists, and enforce the documented flavor exceptions.
 
 Follow [AGENTS.md](../AGENTS.md) for the one-commit workflow. Run
 `node --check public/assets/app.js` to check the entry script. Check visible
-changes at narrow and wide widths in Polish and English. Switch languages
-mid-list with the keyboard, check the visible recipe number and reload to
-verify the saved language. Simulate a delayed response, an empty array and an HTTP
-error for the recipe request to check loading, empty and retry states.
+changes at narrow and wide widths in Polish and English. Open recipe 33
+mid-list and switch PL → EN → PL. Check that the recipe stays expanded
+at the same viewport position, including while a delayed translation loads.
+Repeat with the keyboard and reload to verify the saved language. Simulate
+a delayed initial response, an empty array and an HTTP error to check
+loading, empty and retry states.
 
 Check the compact filters with both groups open. Tab to **Gin**, press
 Space and verify that the whole button shows focus and selection without
