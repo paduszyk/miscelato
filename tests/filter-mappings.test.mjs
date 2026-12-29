@@ -67,13 +67,13 @@ test("Enzoni retains both bases and both parts of its bittersweet flavor", () =>
   assert.deepEqual(new Set(enzoni.flavors), new Set(["sweet", "bitter"]));
 });
 
-test("coffee and whiskey select the same two drinks in both languages", () => {
+test("coffee and whiskey select the same three drinks in both languages", () => {
   for (const [language, originals] of [["pl", polish], ["en", english]]) {
     const recipes = originals.concat(coffee[language]);
-    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 58);
+    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 59);
     const matches = bases => filterRecipes(recipes, filters.recipes, "", new Set(bases), new Set(["coffee"]));
-    assert.deepEqual(matches([]).map(recipe => recipe.number), [56, 57, 58]);
-    assert.deepEqual(matches(["whiskey"]).map(recipe => recipe.number), [56, 57]);
+    assert.deepEqual(matches([]).map(recipe => recipe.number), [56, 57, 58, 59]);
+    assert.deepEqual(matches(["whiskey"]).map(recipe => recipe.number), [56, 57, 59]);
     for (const recipe of matches([])) {
       assert.ok(recipe.name && recipe.ingredients && recipe.method && recipe.taste);
     }

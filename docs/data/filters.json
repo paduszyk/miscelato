@@ -85,6 +85,7 @@
     "55": { "bases": ["gin"], "flavors": [] },
     "56": { "bases": ["whiskey"], "flavors": ["coffee", "sweet"] },
     "57": { "bases": ["whiskey"], "flavors": ["coffee", "sweet", "bitter"] },
-    "58": { "bases": ["vodka"], "flavors": ["coffee", "sweet", "bitter"] }
+    "58": { "bases": ["vodka"], "flavors": ["coffee", "sweet", "bitter"] },
+    "59": { "bases": ["whiskey"], "flavors": ["coffee", "sweet", "bitter", "citrus"] }
   }
 }

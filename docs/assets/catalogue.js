@@ -43,6 +43,9 @@ export function groupRecipes(recipes) {
 }
 
 export function watercolorPath(recipe) {
+  if (recipe.artwork === "coffee") {
+    return `./artwork/coffee/${recipe.image}.png`;
+  }
   return `./artwork/cocktails/${recipe.image}.webp`;
 }
 

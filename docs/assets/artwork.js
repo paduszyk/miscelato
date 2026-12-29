@@ -1,5 +1,9 @@
 // Original pixel dimensions followed by the painted bounds (left, top, right, bottom).
 export const artworkBounds = {
+  "irish-coffee": [627, 627, 167, 13, 537, 572],
+  "bourbon-espresso-martini": [627, 627, 111, 38, 505, 576],
+  "espresso-martini": [627, 627, 119, 19, 512, 597],
+  "coffee-old-fashioned": [627, 627, 101, 43, 568, 552],
   "aperol-spritz": [290, 330, 77, 10, 243, 312],
   "basil-smash": [512, 494, 116, 22, 417, 470],
   "beach": [297, 291, 57, 5, 210, 283],

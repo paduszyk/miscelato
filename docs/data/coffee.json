@@ -7,7 +7,9 @@
       "ingredients": "50 ml irlandzkiej whiskey · 120 ml gorącej czarnej kawy · 50 ml schłodzonej gęstej śmietanki · 1 łyżeczka cukru",
       "method": "Wlej kawę do ogrzanej szklanki do Irish Coffee. Dodaj whiskey i cukier. Mieszaj, aż cukier się rozpuści. Tuż nad kawą przytrzymaj łyżeczkę wypukłą stroną do góry. Powoli wlej po niej śmietankę, aby utworzyła osobną warstwę.",
       "taste": "kawowy, słodki i kremowy",
-      "garnish": ""
+      "garnish": "",
+      "artwork": "coffee",
+      "image": "irish-coffee"
     },
     {
       "number": 57,
@@ -17,7 +19,9 @@
       "ingredients": "1½ fl oz bourbonu (amerykańskiej whiskey) · ½ fl oz likieru kawowego · 1 fl oz espresso · ½ fl oz syropu cukrowego",
       "method": "Wlej składniki do shakera i dodaj lód. Wstrząsaj przez 15 sekund. Przelej do schłodzonego kieliszka przez sitko barmańskie i drobne sitko.",
       "taste": "kawowy, słodko-gorzki",
-      "garnish": "Trzy ziarna kawy"
+      "garnish": "Trzy ziarna kawy",
+      "artwork": "coffee",
+      "image": "bourbon-espresso-martini"
     },
     {
       "number": 58,
@@ -26,7 +30,21 @@
       "ingredients": "50 ml wódki · 30 ml likieru kawowego Kahlúa · 10 ml syropu cukrowego · 1 mocne espresso",
       "method": "Schłodź kieliszek koktajlowy. Wstrząśnij energicznie wódkę, likier, syrop i espresso z lodem. Przecedź do kieliszka.",
       "taste": "kawowy, słodko-gorzki",
-      "garnish": "Trzy ziarna kawy"
+      "garnish": "Trzy ziarna kawy",
+      "artwork": "coffee",
+      "image": "espresso-martini"
+    },
+    {
+      "number": 59,
+      "name": "Coffee Old Fashioned*",
+      "category": "Koktajle kawowe",
+      "portion": "1 porcja · fl oz to amerykańskie uncje płynu.",
+      "ingredients": "1⅓ fl oz żytniej whiskey (50% alk.) · ⅔ fl oz likieru kawowego Galliano Espresso · 2 dashe Angostura Orange Bitters",
+      "method": "Schłodź niską szklankę i włóż do niej dużą kostkę lodu. Wymieszaj whiskey, likier i bittersy z lodem w szklanicy barmańskiej. Przecedź przez drobne sitko do szklanki.",
+      "taste": "kawowy, słodko-gorzki z nutą pomarańczy",
+      "garnish": "Skręć skórkę pomarańczy nad drinkiem, aby uwolnić olejki. Udekoruj nią szklankę.",
+      "artwork": "coffee",
+      "image": "coffee-old-fashioned"
     }
   ],
   "en": [
@@ -37,7 +55,9 @@
       "ingredients": "50 ml Irish whiskey · 120 ml hot black coffee · 50 ml chilled thick cream · 1 teaspoon sugar",
       "method": "Warm an Irish coffee glass and fill it with the coffee. Stir in the whiskey and sugar until the sugar dissolves. Hold a spoon just above the coffee and slowly pour the cream over its curved back to form a separate layer.",
       "taste": "sweet, creamy coffee",
-      "garnish": ""
+      "garnish": "",
+      "artwork": "coffee",
+      "image": "irish-coffee"
     },
     {
       "number": 57,
@@ -47,7 +67,9 @@
       "ingredients": "1½ fl oz bourbon whiskey · ½ fl oz coffee liqueur · 1 fl oz espresso · ½ fl oz simple syrup",
       "method": "Combine the liquids in a shaker and add ice. Shake for 15 seconds. Pour through a cocktail strainer and a fine sieve into a glass you have chilled beforehand.",
       "taste": "bittersweet coffee",
-      "garnish": "Three coffee beans"
+      "garnish": "Three coffee beans",
+      "artwork": "coffee",
+      "image": "bourbon-espresso-martini"
     },
     {
       "number": 58,
@@ -56,7 +78,21 @@
       "ingredients": "50 ml vodka · 30 ml Kahlúa coffee liqueur · 10 ml sugar syrup · 1 strong espresso",
       "method": "Chill a cocktail glass. Shake the vodka, liqueur, syrup and espresso vigorously with ice, then strain the drink into the glass.",
       "taste": "bittersweet coffee",
-      "garnish": "Three coffee beans"
+      "garnish": "Three coffee beans",
+      "artwork": "coffee",
+      "image": "espresso-martini"
+    },
+    {
+      "number": 59,
+      "name": "Coffee Old Fashioned*",
+      "category": "Coffee cocktails",
+      "portion": "One serving · Measures are in US fluid ounces.",
+      "ingredients": "1⅓ fl oz straight rye whiskey (50% ABV) · ⅔ fl oz Galliano Espresso coffee liqueur · 2 dashes Angostura Orange Bitters",
+      "method": "Chill a rocks glass and place a large ice cube in it. Combine the rye, liqueur and bitters in a mixing glass with ice. Stir to chill, then pour through a fine strainer into the rocks glass.",
+      "taste": "bittersweet coffee with a hint of orange",
+      "garnish": "Twist a strip of orange peel above the glass to release its oils, then use it to garnish the drink.",
+      "artwork": "coffee",
+      "image": "coffee-old-fashioned"
     }
   ]
 }

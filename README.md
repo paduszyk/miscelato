@@ -1,6 +1,6 @@
 # Miscelato
 
-Miscelato lists 58 cocktails in Polish and English, grouped by category.
+Miscelato lists 59 cocktails in Polish and English, grouped by category.
 Each entry shows its number, name and taste when supplied. Use **PL** or
 **EN** to change languages. Miscelato keeps expanded recipes open by number,
 prioritizes a visible open recipe when restoring your place and saves your
@@ -80,13 +80,17 @@ the catalogue itself, and the error message offers a retry button.
 ### Coffee cocktails
 
 [Coffee recipes](docs/data/coffee.json) extend the original catalogue with
-three text-only entries in Polish and English. Choose **Coffee** and
-**Whiskey** together for recipes 56 and 57. The serving note for 57 keeps
+four illustrated entries in Polish and English. Choose **Coffee** and
+**Whiskey** together for recipes 56, 57 and 59. The serving notes for 57 and 59 keep
 the published US fluid ounces. Descriptions and taste tags are editorial.
 
 - 56 follows the IBA [Irish Coffee](https://iba-world.com/iba-cocktail/irish-coffee/).
 - 57 follows the Four Roses [Bourbon Espresso Martini](https://www.fourrosesbourbon.com/cocktails/bourbon-espresso) with bourbon listed generically.
 - 58 follows the IBA [Espresso Martini](https://iba-world.com/iba-cocktail/espresso-martini/).
+- 59 follows [Coffee Old Fashioned from Difford’s Guide](https://www.diffordsguide.com/cocktails/recipe/11939/coffee-old-fashioned).
+
+The four [coffee illustrations](docs/artwork/coffee/) are original AI-generated
+transparent PNGs made for Miscelato, separate from the archive artwork.
 
 ### Alcohol base and flavor
 
@@ -221,7 +225,7 @@ error for the recipe request to check loading, empty and retry states.
 Check the compact filters with both groups open. Tab to **Gin**, press
 Space and verify that the whole button shows focus and selection without
 a visible checkbox. Select **Citrus**, switch languages and check both
-choices. Reset and confirm all 58 recipes return. At phone widths, check
+choices. Reset and confirm all 59 recipes return. At phone widths, check
 that options wrap without scrolling sideways and remain at least 44px tall.
 
 Check short and tall glasses in thumbnails, expanded recipes, the quiz
@@ -235,7 +239,7 @@ The current scope is complete in Polish and English.
 
 | Area | Coverage |
 | --- | --- |
-| [Catalogue](#content) | 58 recipes, 25 watercolors, text search and combined alcohol base and flavor filters |
+| [Catalogue](#content) | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters |
 | [Quiz](#quiz-content) | 10 questions, four outcomes and access to the winning recipe regardless of filters |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors |
 
