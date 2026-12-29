@@ -92,7 +92,23 @@ body {
 }
 
 .age-gate-actions {
-  margin-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+.age-gate-remember {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+
+.age-gate-remember input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--wine);
 }
 
 #age-gate #age-gate-feedback:empty {
@@ -105,7 +121,7 @@ body {
   text-decoration: none;
 }
 
-#age-gate :is(button, [tabindex]):focus-visible {
+#age-gate :is(button, input, [tabindex]):focus-visible {
   outline: 2px solid var(--wine);
   outline-offset: 2px;
 }
