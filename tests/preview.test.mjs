@@ -15,6 +15,7 @@ test("local preview serves the catalogue under its project path", async t => {
   const html = await page.text();
   assert.match(html, /<h1>Miscelato<\/h1>/);
   assert.match(html, /<filter id="garnish-paper"/);
+  assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./assets/favicon.svg"'));
   const footer = html.match(/<footer>(.*?)<\/footer>/s)[1];
   assert.ok(footer.includes("Kamil Paduszyński"));
   assert.match(footer, /<a href="https:\/\/github\.com\/paduszyk\/miscelato">\s*<svg[^>]*aria-hidden="true"/);
@@ -25,6 +26,7 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.deepEqual(keys.sort(), Object.values(guides.Garnishes.entries).map(item => item.image).sort());
 
   for (const [file, type] of [
+    ["assets/favicon.svg", "image/svg+xml"],
     ["assets/app.js", "text/javascript"],
     ["assets/artwork.js", "text/javascript"],
     ["assets/quiz.js", "text/javascript"],

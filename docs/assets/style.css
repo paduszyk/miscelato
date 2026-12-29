@@ -14,7 +14,7 @@ button, input, a, summary, search label, #quiz-panel, #quiz h3, #topic, .waterco
 body {
   max-width: 70rem;
   margin: auto;
-  padding: clamp(1.5rem, 4vw, 3rem) 5vw;
+  padding: clamp(1.5rem, 4vw, 3rem) 5vw 0;
 }
 
 header {
@@ -386,8 +386,22 @@ details button {
 }
 
 footer {
-  border-top: 1px solid var(--rule);
+  --footer-background: #301b20;
+  background: var(--footer-background);
+  color: #fcf7ed;
+  /* Extend the dark band to both edges without widening the page. */
+  box-shadow: 0 0 0 100vmax var(--footer-background);
+  clip-path: inset(0 -100vmax);
   margin-top: 3rem;
+  padding: 0.5rem 0 1.75rem;
+}
+
+footer a {
+  color: inherit;
+}
+
+footer a:focus-visible {
+  outline-color: currentColor;
 }
 
 footer > div:not([hidden]) {
