@@ -6,13 +6,13 @@ export const labels = {
     ageTitle: "Potwierdzenie wieku",
     ageMessage:
       "Ta karta zawiera przepisy na napoje alkoholowe. Potwierdź, że masz co najmniej 18 lat, aby przejść dalej.",
-    ageRemember: "Zapamiętaj mnie na 6 miesięcy",
+    ageRemember: "Zapamiętaj mnie",
     ageConfirm: "Mam co najmniej 18 lat",
     ageDecline: "Mam mniej niż 18 lat",
     ageDeclined: "Nie możesz przeglądać tej karty. Zamknij tę stronę.",
     cookieTitle: "O plikach cookie",
     cookieInfo:
-      "Jeśli przy potwierdzaniu wieku zaznaczysz „Zapamiętaj mnie na 6 miesięcy”, zapiszemy w tej przeglądarce plik cookie na 6 miesięcy. Zapisuje on tylko informację o potwierdzeniu, dzięki czemu możesz wrócić do karty bez ponownego pytania o wiek. Bez zaznaczenia tej opcji nie zapisujemy pliku cookie. Możesz usunąć plik cookie w ustawieniach przeglądarki. Przy następnej wizycie ponownie poprosimy o potwierdzenie wieku.",
+      "Jeśli przy potwierdzaniu wieku zaznaczysz „Zapamiętaj mnie”, zapiszemy w tej przeglądarce plik cookie na 6 miesięcy. Zapisuje on tylko informację o potwierdzeniu, dzięki czemu możesz wrócić do karty bez ponownego pytania o wiek. Bez zaznaczenia tej opcji nie zapisujemy pliku cookie. Możesz usunąć plik cookie w ustawieniach przeglądarki. Przy następnej wizycie ponownie poprosimy o potwierdzenie wieku.",
     language: "Język",
     menu: "Karta drinków",
     guide: "Przewodnik",
@@ -48,13 +48,13 @@ export const labels = {
     ageTitle: "Age confirmation",
     ageMessage:
       "This menu contains alcoholic drink recipes. Confirm that you are at least 18 to continue.",
-    ageRemember: "Remember me for 6 months",
+    ageRemember: "Remember me",
     ageConfirm: "I am at least 18",
     ageDecline: "I am under 18",
     ageDeclined: "You cannot view this menu. Close this page.",
     cookieTitle: "About cookies",
     cookieInfo:
-      "If you select “Remember me for 6 months” when you confirm you’re 18 or older, we save a cookie in this browser for 6 months. It stores only your confirmation so you can return to the menu without being asked again. Without this option, we save no cookie and ask again on your next visit. You can delete a saved cookie in your browser settings; we’ll then ask you to confirm your age again.",
+      "If you select “Remember me” when you confirm you’re 18 or older, we save a cookie in this browser for 6 months. It stores only your confirmation so you can return to the menu without being asked again. Without this option, we save no cookie and ask again on your next visit. You can delete a saved cookie in your browser settings; we’ll then ask you to confirm your age again.",
     language: "Language",
     menu: "Cocktail menu",
     guide: "Bar guide",
@@ -89,13 +89,13 @@ export const labels = {
     ageTitle: "Conferma dell’età",
     ageMessage:
       "Questa carta contiene ricette di bevande alcoliche. Conferma di avere almeno 18 anni per continuare.",
-    ageRemember: "Ricordami per 6 mesi",
+    ageRemember: "Ricordami",
     ageConfirm: "Ho almeno 18 anni",
     ageDecline: "Ho meno di 18 anni",
     ageDeclined: "Non puoi consultare questa carta. Chiudi questa pagina.",
     cookieTitle: "Informazioni sui cookie",
     cookieInfo:
-      "Se selezioni “Ricordami per 6 mesi” quando confermi di avere almeno 18 anni, salviamo un cookie in questo browser per 6 mesi. Il cookie conserva solo la conferma, così puoi tornare alla carta senza dover ripetere il passaggio. Senza questa opzione non salviamo alcun cookie e te lo chiederemo di nuovo alla prossima visita. Puoi eliminare il cookie salvato dalle impostazioni del browser; in seguito ti chiederemo di confermare di nuovo la tua età.",
+      "Se selezioni “Ricordami” quando confermi di avere almeno 18 anni, salviamo un cookie in questo browser per 6 mesi. Il cookie conserva solo la conferma, così puoi tornare alla carta senza dover ripetere il passaggio. Senza questa opzione non salviamo alcun cookie e te lo chiederemo di nuovo alla prossima visita. Puoi eliminare il cookie salvato dalle impostazioni del browser; in seguito ti chiederemo di confermare di nuovo la tua età.",
     language: "Lingua",
     menu: "Carta dei cocktail",
     guide: "Guida al bar",

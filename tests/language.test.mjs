@@ -54,3 +54,16 @@ test("all languages supply the same interface labels", () => {
     for (const value of Object.values(text)) assert.ok(value.trim());
   }
 });
+
+test("cookie explanations quote the remember me option title", () => {
+  for (const [language, title] of [
+    ["pl", "Zapamiętaj mnie"],
+    ["en", "Remember me"],
+    ["it", "Ricordami"],
+  ]) {
+    assert.equal(labels[language].ageRemember, title);
+    assert.ok(
+      labels[language].cookieInfo.includes(language === "pl" ? `„${title}”` : `“${title}”`),
+    );
+  }
+});
