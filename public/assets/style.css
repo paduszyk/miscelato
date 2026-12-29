@@ -450,6 +450,22 @@ footer a:focus-visible {
   padding-top: 1.25rem;
 }
 
+.alcohol-warning {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.alcohol-warning svg {
+  width: 40px;
+  height: 40px;
+}
+
+.warning-ring {
+  fill: none;
+  stroke: #ff8176;
+  stroke-width: 3;
+}
+
 .credits a {
   display: grid;
   place-items: center;

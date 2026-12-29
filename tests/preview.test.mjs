@@ -21,6 +21,10 @@ test("local preview serves the catalogue under its project path", async t => {
     ["pl", "en", "it"],
   );
   const footer = html.match(/<footer>(.*?)<\/footer>/s)[1];
+  const warning = footer.match(
+    /<div\s+class="alcohol-warning"\s+role="img"\s+aria-label="Nie pij alkoholu[^"]+"\s*>(.*?)<\/div>/s,
+  )[1];
+  assert.equal(warning.match(/<svg [^>]*aria-hidden="true"/g).length, 3);
   assert.doesNotMatch(footer, /Kamil Paduszyński|author-label/);
   assert.match(html, /id="catalogue-notes">[\s\S]*?Wariant klasycznego koktajlu[\s\S]*?<\/main>/);
   assert.doesNotMatch(footer, /Wariant klasycznego koktajlu/);
