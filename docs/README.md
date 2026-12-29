@@ -144,7 +144,9 @@ but have no close match among the eleven flavor options.
 Open **Quiz** above search. Choose one answer to advance, or use
 **Previous question** to change your last choice. Tab moves between
 buttons and Enter or Space selects an answer.
-Closing it or switching languages keeps your progress until you reload.
+Each attempt draws 12 distinct questions from a pool of 20. Going back,
+closing the quiz or switching languages preserves the draw and your progress.
+Reloading or choosing **Try again** starts a fresh draw.
 After question twelve, the result shows your cocktail and its watercolor.
 Choose **View recipe** to read the full recipe inside the quiz, even if
 your filters exclude it. Escape closes the recipe first, then the quiz.
@@ -152,9 +154,9 @@ your filters exclude it. Escape closes the recipe first, then the quiz.
 intact. Choose **Try again** to start over.
 
 The [Polish](../public/data/quiz.pl.json) and [English](../public/data/quiz.en.json)
-files contain twelve questions each. The title, recipe and retry button labels,
+files contain twenty questions each. The title, recipe and retry button labels,
 questions 1–3 and the four original outcomes come unchanged from the corresponding
-`reference/ui.*.json` in the export. Questions 4–12 are original
+`reference/ui.*.json` in the export. Questions 4–20 are original
 additions for Miscelato.
 
 Each question starts with a prompt followed by four answers. Keep questions
@@ -164,7 +166,7 @@ Gimlet (41). Each outcome contains the recipe number and localized result
 text. Run `node --test tests/quiz-content.test.mjs` to check the content.
 
 [`scoreQuiz(quiz, answers)`](../public/assets/quiz.js) takes one zero-based
-answer index per question in question order. It returns the recipe number
+answer index per question in the order shown. It returns the recipe number
 and localized text as a pair. Rank choices by votes, breaking ties by first
 appearance. The leader wins outright with seven or more votes or when the
 runner-up has fewer than three. Otherwise, use the two highest-ranked
@@ -296,11 +298,11 @@ Controls, focus outlines, image frames and the quiz panel share the 12px
 
 The current scope is complete in Polish, English and Italian.
 
-| Area                            | Coverage                                                                             |
-| ------------------------------- | ------------------------------------------------------------------------------------ |
-| [Catalogue](#content)           | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters |
-| [Quiz](#quiz-content)           | 12 questions, 16 outcomes and access to the winning recipe regardless of filters     |
-| [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                            |
+| Area                            | Coverage                                                                               |
+| ------------------------------- | -------------------------------------------------------------------------------------- |
+| [Catalogue](#content)           | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters   |
+| [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters |
+| [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                              |
 
 Personal recipes remain deferred.
 

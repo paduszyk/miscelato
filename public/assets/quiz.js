@@ -9,19 +9,31 @@
  * @property {Record<string, [number, string]>} blends - Outcomes keyed by primary then secondary choice.
  */
 
+export const roundLength = 12;
+
+/** Draw question indices without replacement so the same round works in every language. */
+export function drawQuestions(questions, random = Math.random) {
+  const remaining = [...questions.keys()];
+  return Array.from({ length: roundLength }, () => {
+    const index = Math.floor(random() * remaining.length);
+    return remaining.splice(index, 1)[0];
+  });
+}
+
 /**
  * Return the next quiz question or resolve the winning recipe after the final answer.
  *
  * @param {Quiz} quiz - Content in the active language.
  * @param {number[]} answers - Zero-based choice indices in question order.
  * @param {import("./catalogue.js").Recipe[]} recipes - Full catalogue in the active language.
+ * @param {number[]} order - Question indices drawn for this attempt.
  * @returns {{prompt: string, choices: string[], number: number} |
  * {recipe: import("./catalogue.js").Recipe | undefined, description: string}}
  * A question with its one-based number, or a result with its recipe if found.
  * @throws {RangeError} If scoring starts with an invalid answer count or choice index.
  */
-export function quizStep(quiz, answers, recipes) {
-  const question = quiz.questions[answers.length];
+export function quizStep(quiz, answers, recipes, order) {
+  const question = quiz.questions[order[answers.length]];
   if (question) {
     const [prompt, ...choices] = question;
     return { prompt, choices, number: answers.length + 1 };
@@ -39,8 +51,8 @@ export function quizStep(quiz, answers, recipes) {
  * @returns {[number, string]} Winning recipe number and localized result text.
  * @throws {RangeError} If the answer count is wrong or a choice index is invalid.
  */
-export function scoreQuiz({ questions, outcomes, blends }, answers) {
-  if (!Array.isArray(answers) || answers.length !== questions.length) {
+export function scoreQuiz({ outcomes, blends }, answers) {
+  if (!Array.isArray(answers) || answers.length !== roundLength) {
     throw new RangeError("Expected one answer per question");
   }
 

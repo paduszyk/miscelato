@@ -17,9 +17,9 @@ for (const [language, quiz, recipes] of [
   ["en", english, recipesEN],
   ["it", italian, recipesIT],
 ]) {
-  test(`quiz has twelve distinct questions with four answers each (${language})`, () => {
+  test(`quiz has twenty distinct questions with four answers each (${language})`, () => {
     [quiz.quizTitle, quiz.show, quiz.retry].forEach(checkText);
-    assert.equal(quiz.questions.length, 12);
+    assert.equal(quiz.questions.length, 20);
     const prompts = new Set();
     for (const question of quiz.questions) {
       assert.equal(question.length, 5);
@@ -28,7 +28,7 @@ for (const [language, quiz, recipes] of [
       assert.equal(new Set(answers).size, 4, prompt);
       prompts.add(prompt);
     }
-    assert.equal(prompts.size, 12);
+    assert.equal(prompts.size, 20);
   });
 
   test(`quiz answer positions map to the original recipe numbers (${language})`, () => {

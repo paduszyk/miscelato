@@ -86,6 +86,62 @@
       "Turn jars into lanterns",
       "Tell a ghost story",
       "Check the fuse box"
+    ],
+    [
+      "You find a box of old postcards. What catches your eye?",
+      "A crowded beach",
+      "A collage of stamps",
+      "A faded declaration of love",
+      "A neat postmark"
+    ],
+    [
+      "Which workshop would you join?",
+      "Salsa dancing",
+      "Freehand pottery",
+      "Film photography",
+      "Watch repair"
+    ],
+    [
+      "What goes on your kitchen wall?",
+      "Photos of friends",
+      "A chalkboard for ideas",
+      "An old family recipe",
+      "A magnetic knife rack"
+    ],
+    [
+      "At a street festival, where do you stop first?",
+      "The dance floor",
+      "A mural in progress",
+      "A puppet theatre",
+      "A chess table"
+    ],
+    [
+      "How do you wrap a birthday gift?",
+      "With a card signed by everyone",
+      "In paper I painted myself",
+      "In a vintage tin",
+      "With crisp folds and a single ribbon"
+    ],
+    [
+      "Which seat do you take on a train?",
+      "Across from a chatty traveller",
+      "By the window with my sketchbook",
+      "In the old dining car",
+      "Near the exit for my connection"
+    ],
+    [
+      "Your team enters a pub quiz. What’s your role?",
+      "Rally the team",
+      "Dream up a team name",
+      "Remember obscure film quotes",
+      "Keep score"
+    ],
+    [
+      "What would you put in a time capsule?",
+      "A group photo",
+      "A sketch of a future invention",
+      "A handwritten diary",
+      "A list of today’s prices"
     ]
   ],
   "outcomes": [
