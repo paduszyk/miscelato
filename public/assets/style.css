@@ -169,6 +169,11 @@ input[type="search"] {
   clip-path: inset(50%);
 }
 
+search h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+
 search details {
   grid-column: 1 / -1;
   min-width: 0;

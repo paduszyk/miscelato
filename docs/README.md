@@ -53,6 +53,7 @@ Switching languages retains selections and reruns the query against the
 translated text. **Reset filters** clears all controls and returns focus
 to search. Expanded rows stay open.
 
+The **Filters** heading labels the controls in the selected language.
 Filter groups start collapsed above the recipes on narrow screens. Above
 56rem, they start open in a sidebar to the left of the recipes. Headings,
 option rows and the recipe count share a left edge. The arrows and reset
