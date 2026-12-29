@@ -46,7 +46,8 @@ Switching languages retains selections and reruns the query against the
 translated text. **Reset filters** clears all controls and returns focus
 to search. Expanded rows stay open.
 
-Filter groups start collapsed on narrow screens and open on wide screens.
+Filter groups start collapsed above the recipes on narrow screens. Above
+56rem, they start open in a sidebar to the left of the recipes.
 Use any heading to toggle its options. Click an option or focus it and
 press Space to toggle it. Selected options have bold text on a burgundy
 background. Press Escape within an open group
