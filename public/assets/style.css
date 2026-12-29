@@ -145,7 +145,7 @@ search button:disabled {
 input[type="search"] {
   box-sizing: border-box;
   width: 100%;
-  padding: 0.6875rem 0.75rem 0.6875rem 3rem;
+  padding: 0.5rem 0.75rem 0.5rem 3rem;
   border: 1px solid var(--rule);
   background: #fffcf6;
   color: inherit;
