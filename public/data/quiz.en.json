@@ -72,6 +72,20 @@
       "A packet of local spices",
       "A ticket from the last concert",
       "A map with my route marked on it"
+    ],
+    [
+      "A café opens next door. What draws you in?",
+      "A long communal table",
+      "A menu that changes daily",
+      "A vintage jukebox",
+      "An espresso made just right"
+    ],
+    [
+      "The power goes out at dinner. What do you do first?",
+      "Start a singalong",
+      "Turn jars into lanterns",
+      "Tell a ghost story",
+      "Check the fuse box"
     ]
   ],
   "outcomes": [
@@ -116,6 +130,30 @@
     "23": [
       42,
       "You love the classics and a surprise ending. You value simplicity and precision."
+    ],
+    "10": [
+      4,
+      "You like to experiment. You make friends easily."
+    ],
+    "20": [
+      47,
+      "You love the classics and a surprise ending. You make friends easily."
+    ],
+    "30": [
+      50,
+      "You value simplicity and precision. You make friends easily."
+    ],
+    "21": [
+      53,
+      "You love the classics and a surprise ending. You like to experiment."
+    ],
+    "31": [
+      43,
+      "You value simplicity and precision. You like to experiment."
+    ],
+    "32": [
+      13,
+      "You value simplicity and precision. You love the classics and a surprise ending."
     ]
   }
 }

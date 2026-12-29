@@ -145,16 +145,16 @@ Open **Quiz** above search. Choose one answer to advance, or use
 **Previous question** to change your last choice. Tab moves between
 buttons and Enter or Space selects an answer.
 Closing it or switching languages keeps your progress until you reload.
-After question ten, the result shows your cocktail and its watercolor.
+After question twelve, the result shows your cocktail and its watercolor.
 Choose **View recipe** to read the full recipe inside the quiz, even if
 your filters exclude it. Escape closes the recipe first, then the quiz.
 **Back to menu** returns focus to search with your query and selections
 intact. Choose **Try again** to start over.
 
 The [Polish](../public/data/quiz.pl.json) and [English](../public/data/quiz.en.json)
-files contain ten questions each. The title, recipe and retry button labels,
+files contain twelve questions each. The title, recipe and retry button labels,
 questions 1–3 and the four original outcomes come unchanged from the corresponding
-`reference/ui.*.json` in the export. Questions 4–10 are original bilingual
+`reference/ui.*.json` in the export. Questions 4–12 are original
 additions for Miscelato.
 
 Each question starts with a prompt followed by four answers. Keep questions
@@ -166,19 +166,25 @@ text. Run `node --test tests/quiz-content.test.mjs` to check the content.
 [`scoreQuiz(quiz, answers)`](../public/assets/quiz.js) takes one zero-based
 answer index per question in question order. It returns the recipe number
 and localized text as a pair. Rank choices by votes, breaking ties by first
-appearance. The leader wins outright with six or more votes or when the
+appearance. The leader wins outright with seven or more votes or when the
 runner-up has fewer than three. Otherwise, use the two highest-ranked
-choices in ascending index order as the key in `blends` across all three
+choices in rank order as the key in `blends` across all three
 languages. Each blend combines the opening sentences of its two outcomes.
 
-| Choices | Cocktail      |
-| ------- | ------------- |
-| 01      | Mojito        |
-| 02      | Bellini       |
-| 03      | Garibaldi     |
-| 12      | Whiskey Smash |
-| 13      | Southside     |
-| 23      | Sidecar       |
+| Choices | Cocktail        |
+| ------- | --------------- |
+| 01      | Mojito          |
+| 02      | Bellini         |
+| 03      | Garibaldi       |
+| 12      | Whiskey Smash   |
+| 13      | Southside       |
+| 23      | Sidecar         |
+| 10      | Grape Gin Smash |
+| 20      | Campari Spritz  |
+| 30      | Mimosa          |
+| 21      | Mint Julep      |
+| 31      | Daiquiri        |
+| 32      | Whiskey Sour    |
 
 Run `node --test tests/quiz-scoring.test.mjs` to check scoring.
 
@@ -293,7 +299,7 @@ The current scope is complete in Polish, English and Italian.
 | Area                            | Coverage                                                                             |
 | ------------------------------- | ------------------------------------------------------------------------------------ |
 | [Catalogue](#content)           | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters |
-| [Quiz](#quiz-content)           | 10 questions, ten outcomes and access to the winning recipe regardless of filters    |
+| [Quiz](#quiz-content)           | 12 questions, 16 outcomes and access to the winning recipe regardless of filters     |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                            |
 
 Personal recipes remain deferred.

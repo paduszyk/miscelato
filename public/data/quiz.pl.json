@@ -72,6 +72,20 @@
       "Saszetkę lokalnych przypraw",
       "Bilet z ostatniego koncertu",
       "Mapę z zaznaczoną trasą"
+    ],
+    [
+      "Obok otwiera się kawiarnia. Co cię przyciąga?",
+      "Długi wspólny stół",
+      "Codziennie inne menu",
+      "Stara szafa grająca",
+      "Idealnie zaparzone espresso"
+    ],
+    [
+      "Podczas kolacji gaśnie światło. Co robisz najpierw?",
+      "Zaczynam wspólne śpiewanie",
+      "Robię lampiony ze słoików",
+      "Opowiadam historię o duchach",
+      "Sprawdzam bezpieczniki"
     ]
   ],
   "outcomes": [
@@ -116,6 +130,30 @@
     "23": [
       42,
       "Masz słabość do klasyki i lubisz zaskakujące zakończenia. Cenisz prostotę i precyzję."
+    ],
+    "10": [
+      4,
+      "Lubisz eksperymentować. Łatwo nawiązujesz znajomości."
+    ],
+    "20": [
+      47,
+      "Masz słabość do klasyki i lubisz zaskakujące zakończenia. Łatwo nawiązujesz znajomości."
+    ],
+    "30": [
+      50,
+      "Cenisz prostotę i precyzję. Łatwo nawiązujesz znajomości."
+    ],
+    "21": [
+      53,
+      "Masz słabość do klasyki i lubisz zaskakujące zakończenia. Lubisz eksperymentować."
+    ],
+    "31": [
+      43,
+      "Cenisz prostotę i precyzję. Lubisz eksperymentować."
+    ],
+    "32": [
+      13,
+      "Cenisz prostotę i precyzję. Masz słabość do klasyki i lubisz zaskakujące zakończenia."
     ]
   }
 }

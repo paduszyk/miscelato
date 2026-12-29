@@ -10,7 +10,7 @@ import polish from "../public/data/quiz.pl.json" with { type: "json" };
 import english from "../public/data/quiz.en.json" with { type: "json" };
 import recipes from "../public/data/recipes.en.json" with { type: "json" };
 
-test("quiz results resolve all ten full recipes independently of catalogue filters", () => {
+test("quiz results resolve all sixteen full recipes independently of catalogue filters", () => {
   for (const [quiz, catalogue] of [
     [polish, recipesPL],
     [english, recipes],
@@ -25,9 +25,9 @@ test("quiz results resolve all ten full recipes independently of catalogue filte
     );
     assert.ok(filtered.length);
     const cases = [
-      ...quiz.outcomes.map((outcome, index) => [Array(10).fill(index), outcome]),
+      ...quiz.outcomes.map((outcome, index) => [Array(12).fill(index), outcome]),
       ...Object.entries(quiz.blends).map(([pair, outcome]) => [
-        Array.from(pair.repeat(5), Number),
+        Array.from(pair.repeat(6), Number),
         outcome,
       ]),
     ];
@@ -53,9 +53,9 @@ test("quizStep keeps the current question and choice order across languages", ()
   }
 });
 
-test("quizStep shows the tenth question, resolves the result by number and restarts", () => {
-  const answers = Array(9).fill(3);
-  assert.equal(quizStep(english, answers, recipes).number, 10);
+test("quizStep shows the twelfth question, resolves the result by number and restarts", () => {
+  const answers = Array(11).fill(3);
+  assert.equal(quizStep(english, answers, recipes).number, 12);
   answers.push(3);
   const result = quizStep(english, answers, recipes.toReversed());
   assert.equal(result.recipe.number, 41);

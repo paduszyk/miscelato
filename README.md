@@ -12,7 +12,7 @@ without losing your place.
 - **Have an ingredient in mind?** Search for it or combine filters. For
   example, select **Gin** and **Vodka** under alcohol base and **Citrus**
   under flavor to find citrus cocktails made with either spirit.
-- **Looking for a recommendation?** The ten-question **Quiz** suggests a
+- **Looking for a recommendation?** The twelve-question **Quiz** suggests a
   cocktail and lets you open its recipe directly.
 - **Curious about a bar tool or glass?** The **Bar guide** covers spirits,
   liqueurs, garnishes, bar tools, glassware and ice.

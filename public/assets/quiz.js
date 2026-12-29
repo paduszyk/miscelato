@@ -6,7 +6,7 @@
  * @typedef {object} Quiz
  * @property {string[][]} questions - Each row begins with a prompt followed by its choices.
  * @property {[number, string][]} outcomes - Recipe number and result text for each answer position.
- * @property {Record<string, [number, string]>} blends - Outcomes keyed by two ascending choice indices.
+ * @property {Record<string, [number, string]>} blends - Outcomes keyed by primary then secondary choice.
  */
 
 /**
@@ -54,8 +54,7 @@ export function scoreQuiz({ questions, outcomes, blends }, answers) {
 
   const [first, second] = [...new Set(answers)].sort((a, b) => votes[b] - votes[a]);
   if (votes[first] <= answers.length / 2 && votes[second] >= 3) {
-    const key = first < second ? `${first}${second}` : `${second}${first}`;
-    return blends[key];
+    return blends[`${first}${second}`];
   }
   return outcomes[first];
 }

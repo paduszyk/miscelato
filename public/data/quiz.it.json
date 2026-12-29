@@ -72,6 +72,20 @@
       "Un sacchetto di spezie locali",
       "Il biglietto dell’ultimo concerto",
       "Una mappa con il percorso che ho fatto"
+    ],
+    [
+      "Apre un bar qui accanto. Cosa ti attira?",
+      "Un lungo tavolo da condividere",
+      "Un menù che cambia ogni giorno",
+      "Un vecchio jukebox",
+      "Un espresso fatto a regola d’arte"
+    ],
+    [
+      "Salta la corrente durante la cena. Cosa fai per prima cosa?",
+      "Invito tutti a cantare insieme",
+      "Trasformo dei barattoli in lanterne",
+      "Racconto una storia di fantasmi",
+      "Controllo il quadro elettrico"
     ]
   ],
   "outcomes": [
@@ -116,6 +130,30 @@
     "23": [
       42,
       "Ami i classici e i finali a sorpresa. Apprezzi la semplicità e la precisione."
+    ],
+    "10": [
+      4,
+      "Ti piace sperimentare. Fai amicizia facilmente."
+    ],
+    "20": [
+      47,
+      "Ami i classici e i finali a sorpresa. Fai amicizia facilmente."
+    ],
+    "30": [
+      50,
+      "Apprezzi la semplicità e la precisione. Fai amicizia facilmente."
+    ],
+    "21": [
+      53,
+      "Ami i classici e i finali a sorpresa. Ti piace sperimentare."
+    ],
+    "31": [
+      43,
+      "Apprezzi la semplicità e la precisione. Ti piace sperimentare."
+    ],
+    "32": [
+      13,
+      "Apprezzi la semplicità e la precisione. Ami i classici e i finali a sorpresa."
     ]
   }
 }
