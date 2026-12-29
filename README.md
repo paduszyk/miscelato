@@ -96,6 +96,20 @@ Recipes 51–55 lack taste descriptions. The descriptions for 12 (velvety),
 19 (fragrant), 32 (wine), 36 (wine finish) and 39 (almond) remain searchable
 but have no close match among the ten flavor options.
 
+### Quiz content
+
+The [Polish](docs/data/quiz.pl.json) and [English](docs/data/quiz.en.json)
+files contain ten questions each. The title, recipe and retry button labels,
+questions 1–3 and all outcomes come unchanged from the corresponding
+`reference/ui.*.json` in the export. Questions 4–10 are original bilingual
+additions for Miscelato. The quiz interface is still planned.
+
+Each question starts with a prompt followed by four answers. Keep questions
+and answers aligned by position across languages. In order, the answers vote
+for Aperol Spritz (46), Gin Basil Smash (51), New York Sour (36) and
+Gimlet (41). Each outcome contains the recipe number and localized result
+text. Run `node --test tests/quiz-content.test.mjs` to check the content.
+
 ## Development
 
 The site uses native HTML, CSS, ES modules and JSON under `docs/`, with
@@ -152,9 +166,8 @@ steps are proposals for review, each with its own tests and documentation.
 
 ### Cocktail quiz
 
-1. Extract only the quiz content from both `reference/ui.*.json` files.
-   Check that each of the three questions has four answers and that the
-   four outcomes point to the same recipe numbers in both languages.
+1. Complete. Prepare and validate the ten bilingual questions and four
+   outcomes described in [Quiz content](#quiz-content).
 2. Test and implement scoring. Each answer votes for the outcome at the
    same position. The most votes win. In a tie, use the earliest answer
    among the tied outcomes.

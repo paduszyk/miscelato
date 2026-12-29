@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import polish from "../docs/data/quiz.pl.json" with { type: "json" };
+import english from "../docs/data/quiz.en.json" with { type: "json" };
+import recipesPL from "../docs/data/recipes.pl.json" with { type: "json" };
+import recipesEN from "../docs/data/recipes.en.json" with { type: "json" };
+
+function checkText(value) {
+  assert.equal(typeof value, "string");
+  assert.ok(value.trim());
+}
+
+for (const [language, quiz, recipes] of [["pl", polish, recipesPL], ["en", english, recipesEN]]) {
+  test(`quiz has ten distinct questions with four answers each (${language})`, () => {
+    [quiz.quizTitle, quiz.show, quiz.retry].forEach(checkText);
+    assert.equal(quiz.questions.length, 10);
+    const prompts = new Set();
+    for (const question of quiz.questions) {
+      assert.equal(question.length, 5);
+      question.forEach(checkText);
+      const [prompt, ...answers] = question;
+      assert.equal(new Set(answers).size, 4, prompt);
+      prompts.add(prompt);
+    }
+    assert.equal(prompts.size, 10);
+  });
+
+  test(`quiz answer positions map to the original recipe numbers (${language})`, () => {
+    assert.deepEqual(quiz.outcomes.map(([number]) => number), [46, 51, 36, 41]);
+    for (const [number, description] of quiz.outcomes) {
+      assert.ok(recipes.some(recipe => recipe.number === number), `Missing recipe #${number}`);
+      checkText(description);
+    }
+  });
+}

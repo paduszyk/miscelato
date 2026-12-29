@@ -1,0 +1,95 @@
+{
+  "quizTitle": "Którym drinkiem jesteś?",
+  "show": "Zobacz przepis",
+  "retry": "Spróbuj ponownie",
+  "questions": [
+    [
+      "Gdzie spędzasz wieczór?",
+      "Na tarasie nad morzem",
+      "W ogrodzie",
+      "W klubie jazzowym",
+      "W małym barze przy porcie"
+    ],
+    [
+      "Co najczęściej robisz w grupie?",
+      "Poznaję nowych ludzi",
+      "Improwizuję",
+      "Opowiadam historie",
+      "Układam plan"
+    ],
+    [
+      "Który aromat wybierasz?",
+      "Pomarańcza",
+      "Świeża bazylia",
+      "Dębowa beczka",
+      "Limonka"
+    ],
+    [
+      "Na targu masz czas na jeden przystanek. Dokąd idziesz?",
+      "Do znajomego sprzedawcy oliwek",
+      "Po owoc, którego nazwy nie znam",
+      "Po chleb z pieca opalanego drewnem",
+      "Po jedyną rzecz z listy zakupów"
+    ],
+    [
+      "Ktoś podaje ci aparat. Co fotografujesz?",
+      "Wszystkich przy stole",
+      "Odbicie miasta w kałuży",
+      "Neon starego kina",
+      "Rząd równiutko ustawionych szklanek"
+    ],
+    [
+      "Co puszczasz w drodze na weekend?",
+      "Piosenki, które wszyscy znamy",
+      "Nowości z niezależnej wytwórni",
+      "Kryminał radiowy",
+      "Krótką playlistę na czas podróży"
+    ],
+    [
+      "Zaczyna padać. Jak zmieniasz plany na piknik?",
+      "Zapraszam wszystkich do siebie",
+      "Buduję namiot z koca na balkonie",
+      "Urządzam seans starego filmu",
+      "Sprawdzam, kiedy przestanie padać"
+    ],
+    [
+      "W księgarni sięgasz po…",
+      "Grę z pytaniami na imprezę",
+      "Notes w kropki na nowe pomysły",
+      "Zbiór opowiadań z zaskakującą puentą",
+      "Kieszonkowy atlas miasta"
+    ],
+    [
+      "Co zabierasz na kolację u przyjaciół?",
+      "Duży talerz przekąsek dla wszystkich",
+      "Domowy sos według własnego pomysłu",
+      "Deser z rodzinnego przepisu",
+      "Dokładnie to, o co mnie poproszono"
+    ],
+    [
+      "Co zachowujesz na pamiątkę z podróży?",
+      "Zdjęcie z nowymi znajomymi",
+      "Saszetkę lokalnych przypraw",
+      "Bilet z ostatniego koncertu",
+      "Mapę z zaznaczoną trasą"
+    ]
+  ],
+  "outcomes": [
+    [
+      46,
+      "Łatwo nawiązujesz znajomości. Przy twoim stoliku zawsze ktoś dostawia krzesło."
+    ],
+    [
+      51,
+      "Lubisz eksperymentować. Garść ziół na parapecie wystarczy ci do wymyślenia nowego przepisu."
+    ],
+    [
+      36,
+      "Masz słabość do klasyki i lubisz zaskakujące zakończenia. Tutaj ostatnie słowo należy do wina."
+    ],
+    [
+      41,
+      "Cenisz prostotę i precyzję. Wiesz, kiedy kilka kropli limonki robi różnicę."
+    ]
+  ]
+}
