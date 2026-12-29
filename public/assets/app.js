@@ -383,11 +383,10 @@ function updateResults(matches, text) {
 }
 
 function visibleRecipe() {
-  const edge = navigation.getBoundingClientRect().bottom;
   let first;
   for (const item of catalogue.querySelectorAll("li")) {
     const { top, bottom } = item.getBoundingClientRect();
-    if (bottom <= edge || top >= window.innerHeight) continue;
+    if (bottom <= 0 || top >= window.innerHeight) continue;
     const row = { id: item.id, top };
     if (expanded.has(item.id)) return row;
     first ??= row;
@@ -408,7 +407,7 @@ function rememberCataloguePosition() {
   }
   const quizVisible =
     !panel.hidden &&
-    panel.getBoundingClientRect().bottom > navigation.getBoundingClientRect().bottom;
+    panel.getBoundingClientRect().bottom > 0;
   position = quizVisible ? undefined : visibleRecipe();
 }
 

@@ -497,9 +497,6 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
 
 nav:not([hidden]) {
   --nav-background: #301b20;
-  position: sticky;
-  top: 0;
-  z-index: 1;
   display: flex;
   justify-content: space-between;
   background: var(--nav-background);
@@ -525,9 +522,7 @@ button {
 nav button {
   color: inherit;
   min-width: 2.75rem;
-  font:
-    600 0.85rem system-ui,
-    sans-serif;
+  font: inherit;
   letter-spacing: 0.08em;
   text-decoration: none;
 }
