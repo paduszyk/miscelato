@@ -25,10 +25,26 @@ body {
   padding: clamp(1.5rem, 4vw, 3rem) 5vw 0;
 }
 
-header {
+#brand {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  color: var(--wine);
-  margin-bottom: 2rem;
+  margin-right: auto;
+}
+
+#brand svg {
+  grid-row: span 2;
+  width: 4.5rem;
+  height: auto;
+}
+
+#brand p {
+  margin-top: 0.25rem;
+  font: 600 0.625rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 h1,
@@ -41,13 +57,12 @@ ul {
 }
 
 h1 {
-  font-size: clamp(3.8rem, 10vw, 6.8rem);
+  font-size: 2.5rem;
   line-height: 1;
   letter-spacing: -0.06em;
   padding-right: 0.06em;
 }
 
-header p,
 h2,
 h3 span:first-child,
 dt {
@@ -59,13 +74,6 @@ dt {
   color: var(--wine);
 }
 
-header p {
-  margin-top: 1rem;
-  letter-spacing: 0.28em;
-  white-space: nowrap;
-}
-
-header p,
 h2 {
   display: flex;
   align-items: center;
@@ -74,8 +82,6 @@ h2 {
   text-align: center;
 }
 
-header p::before,
-header p::after,
 h2::after {
   content: "";
   height: 1px;
@@ -106,11 +112,12 @@ search:not([hidden]) {
   color: var(--wine);
 }
 
-search div {
+#search-bar {
   position: relative;
-  grid-column: 1 / -1;
-  width: min(100%, 32rem);
-  justify-self: center;
+  flex: 1 1 23rem;
+  max-width: 29rem;
+  min-width: 0;
+  color: var(--wine);
 }
 
 search output {
@@ -132,7 +139,7 @@ search button:disabled {
   cursor: default;
 }
 
-search svg {
+#search-bar svg {
   position: absolute;
   left: 1rem;
   top: 50%;
@@ -143,7 +150,7 @@ search svg {
 input[type="search"] {
   box-sizing: border-box;
   width: 100%;
-  padding: 0.875rem 0.75rem 0.875rem 3rem;
+  padding: 0.6875rem 0.75rem 0.6875rem 3rem;
   border: 1px solid var(--rule);
   background: #fffcf6;
   color: inherit;
@@ -157,7 +164,7 @@ input[type="search"] {
 #skip-filters {
   position: absolute;
   left: 0;
-  top: 100%;
+  top: 0;
   z-index: 2;
   background: var(--wine);
   color: white;
@@ -588,6 +595,9 @@ nav:not([hidden]) {
   --nav-background: #301b20;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.875rem;
   background: var(--nav-background);
   color: #fcf7ed;
   /* Match the footer's full-width band without widening the page. */
@@ -633,7 +643,27 @@ nav button[lang]:hover::after {
 
 nav [role="group"] {
   display: flex;
-  margin-left: auto;
+}
+
+@media (max-width: 64rem) {
+  #search-bar {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 38rem) {
+  #brand {
+    flex-basis: 100%;
+  }
+
+  nav [role="group"] {
+    margin-left: auto;
+  }
+
+  nav:not([hidden]) {
+    column-gap: 0;
+  }
 }
 
 nav button:focus-visible {

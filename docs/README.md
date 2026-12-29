@@ -14,7 +14,8 @@ separate modules under [assets](../public/assets/).
 ## Catalogue behavior
 
 Miscelato lists 63 cocktails in Polish, English and Italian, grouped by category.
-The tab icon uses a simplified version of the cocktail glass in the header.
+The tab icon uses a simplified version of the cocktail glass beside the title in the navigation bar.
+The catalogue search field shares this bar and moves to its own row on smaller screens.
 The variant note and back-to-top link sit below the recipes. The dark footer
 shows three pictograms on the left with a shared, localized warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and

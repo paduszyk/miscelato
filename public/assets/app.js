@@ -18,8 +18,9 @@ let guideRequest;
 let menuScroll = 0;
 
 const search = document.querySelector("search");
-const query = search.querySelector("input");
-const skipFilters = search.querySelector("#skip-filters");
+const searchBar = navigation.querySelector("#search-bar");
+const query = searchBar.querySelector("input");
+const skipFilters = searchBar.querySelector("#skip-filters");
 const bases = search.querySelector("#bases");
 const categories = search.querySelector("#categories");
 const flavors = search.querySelector("#flavors");
@@ -47,7 +48,7 @@ function configureQuiz(recipes, language, signal) {
   const text = labels[language];
   let quiz;
   quizToggle.setAttribute("aria-label", text.quiz);
-  quizToggle.hidden = menu.hidden;
+  searchBar.hidden = quizToggle.hidden = menu.hidden;
   quizSection.hidden = false;
 
   /** Render the current question or result and optionally move focus to it. */
@@ -238,7 +239,7 @@ function renderCategory(category, recipes, text) {
 function updateHeading(text) {
   const title = guide.hidden ? text.menu : text.guide;
   document.title = `Miscelato — ${title}`;
-  document.querySelector("header p").textContent = title;
+  document.querySelector("#brand p").textContent = title;
   guideToggle.textContent = guide.hidden ? text.guide : text.backToMenu;
   guideToggle.setAttribute("aria-expanded", String(!guide.hidden));
 }
@@ -320,7 +321,7 @@ function toggleGuide() {
   if (opening) menuScroll = window.scrollY;
   guide.hidden = !opening;
   menu.hidden = opening;
-  quizToggle.hidden = opening || quizSection.hidden;
+  searchBar.hidden = quizToggle.hidden = opening || quizSection.hidden;
   updateHeading(labels[language]);
   if (opening) loadGuide(requestedLanguage);
   else guideRequest?.abort();
@@ -479,7 +480,7 @@ function showCatalogueStatus(language, message) {
   catalogue.replaceChildren();
   search.hidden = true;
   quizSection.hidden = true;
-  quizToggle.hidden = true;
+  searchBar.hidden = quizToggle.hidden = true;
   setLanguage(language);
   status.textContent = message;
 }
