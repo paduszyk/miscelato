@@ -17,9 +17,9 @@ for (const [language, quiz, recipes] of [
   ["en", english, recipesEN],
   ["it", italian, recipesIT],
 ]) {
-  test(`quiz has ten distinct questions with four answers each (${language})`, () => {
+  test(`quiz has twenty distinct questions with four answers each (${language})`, () => {
     [quiz.quizTitle, quiz.show, quiz.retry].forEach(checkText);
-    assert.equal(quiz.questions.length, 10);
+    assert.equal(quiz.questions.length, 20);
     const prompts = new Set();
     for (const question of quiz.questions) {
       assert.equal(question.length, 5);
@@ -28,7 +28,7 @@ for (const [language, quiz, recipes] of [
       assert.equal(new Set(answers).size, 4, prompt);
       prompts.add(prompt);
     }
-    assert.equal(prompts.size, 10);
+    assert.equal(prompts.size, 20);
   });
 
   test(`quiz answer positions map to the original recipe numbers (${language})`, () => {
@@ -36,7 +36,26 @@ for (const [language, quiz, recipes] of [
       quiz.outcomes.map(([number]) => number),
       [46, 51, 36, 41],
     );
-    for (const [number, description] of quiz.outcomes) {
+    assert.deepEqual(
+      Object.fromEntries(Object.entries(quiz.blends).map(([key, [number]]) => [key, number])),
+      {
+        "01": 52,
+        "02": 49,
+        "03": 27,
+        12: 54,
+        13: 55,
+        23: 42,
+        10: 4,
+        20: 47,
+        30: 50,
+        21: 53,
+        31: 43,
+        32: 13,
+      },
+    );
+    const results = [...quiz.outcomes, ...Object.values(quiz.blends)];
+    assert.equal(new Set(results.map(([, text]) => text)).size, 16);
+    for (const [number, description] of results) {
       assert.ok(
         recipes.some(recipe => recipe.number === number),
         `Missing recipe #${number}`,

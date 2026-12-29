@@ -72,6 +72,76 @@
       "A packet of local spices",
       "A ticket from the last concert",
       "A map with my route marked on it"
+    ],
+    [
+      "A café opens next door. What draws you in?",
+      "A long communal table",
+      "A menu that changes daily",
+      "A vintage jukebox",
+      "An espresso made just right"
+    ],
+    [
+      "The power goes out at dinner. What do you do first?",
+      "Start a singalong",
+      "Turn jars into lanterns",
+      "Tell a ghost story",
+      "Check the fuse box"
+    ],
+    [
+      "You find a box of old postcards. What catches your eye?",
+      "A crowded beach",
+      "A collage of stamps",
+      "A faded declaration of love",
+      "A neat postmark"
+    ],
+    [
+      "Which workshop would you join?",
+      "Salsa dancing",
+      "Freehand pottery",
+      "Film photography",
+      "Watch repair"
+    ],
+    [
+      "What goes on your kitchen wall?",
+      "Photos of friends",
+      "A chalkboard for ideas",
+      "An old family recipe",
+      "A magnetic knife rack"
+    ],
+    [
+      "At a street festival, where do you stop first?",
+      "The dance floor",
+      "A mural in progress",
+      "A puppet theatre",
+      "A chess table"
+    ],
+    [
+      "How do you wrap a birthday gift?",
+      "With a card signed by everyone",
+      "In paper I painted myself",
+      "In a vintage tin",
+      "With crisp folds and a single ribbon"
+    ],
+    [
+      "Which seat do you take on a train?",
+      "Across from a chatty traveller",
+      "By the window with my sketchbook",
+      "In the old dining car",
+      "Near the exit for my connection"
+    ],
+    [
+      "Your team enters a pub quiz. What’s your role?",
+      "Rally the team",
+      "Dream up a team name",
+      "Remember obscure film quotes",
+      "Keep score"
+    ],
+    [
+      "What would you put in a time capsule?",
+      "A group photo",
+      "A sketch of a future invention",
+      "A handwritten diary",
+      "A list of today’s prices"
     ]
   ],
   "outcomes": [
@@ -91,5 +161,55 @@
       41,
       "You value simplicity and precision. You know when a few drops of lime will make all the difference."
     ]
-  ]
+  ],
+  "blends": {
+    "01": [
+      52,
+      "You can turn a quick hello into a whole afternoon together. By the time the mint hits the lime, everyone has a story to tell."
+    ],
+    "02": [
+      49,
+      "You remember the little things worth celebrating. With you, even the first white peach of summer deserves a toast."
+    ],
+    "03": [
+      27,
+      "You introduce two strangers with a single well-chosen detail. You’d know straight away that orange and a bitter aperitivo would get along."
+    ],
+    "12": [
+      54,
+      "You like to get your hands on a classic and see what happens. Crushing the lemon and adding mint gives familiar whiskey a new scent."
+    ],
+    "13": [
+      55,
+      "Your experiments start with one small change. You add mint to gin and lime, take a sip and put the rest of the herbs away."
+    ],
+    "23": [
+      42,
+      "You know exactly where to pause in an old story. In a Sidecar, it’s the sharp note of lemon that makes you notice the cognac again."
+    ],
+    "10": [
+      4,
+      "You see a bunch of grapes on the table and start wondering how they’d taste with gin. Your friends know exactly who gets the first sip."
+    ],
+    "20": [
+      47,
+      "You tell the best stories over an aperitivo. You save a little bitterness for the ending, just enough to get the whole table talking."
+    ],
+    "30": [
+      50,
+      "You have a knack for easy Sunday gatherings. Equal parts orange juice and prosecco leave you plenty of time to catch up with everyone."
+    ],
+    "21": [
+      53,
+      "You enjoy a slow ritual. As the crushed ice melts, you like to notice how the bourbon changes from one mint-scented sip to the next."
+    ],
+    "31": [
+      43,
+      "You like a puzzle with just three pieces. With white rum, lime and sugar syrup, you’ll happily spend the evening finding the perfect balance."
+    ],
+    "32": [
+      13,
+      "You always spot the twist in a classic. One sip and you’re already asking if that hint of sweetness comes from agave."
+    ]
+  }
 }

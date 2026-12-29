@@ -72,6 +72,76 @@
       "Saszetkę lokalnych przypraw",
       "Bilet z ostatniego koncertu",
       "Mapę z zaznaczoną trasą"
+    ],
+    [
+      "Obok otwiera się kawiarnia. Co cię przyciąga?",
+      "Długi wspólny stół",
+      "Codziennie inne menu",
+      "Stara szafa grająca",
+      "Idealnie zaparzone espresso"
+    ],
+    [
+      "Podczas kolacji gaśnie światło. Co robisz najpierw?",
+      "Zaczynam wspólne śpiewanie",
+      "Robię lampiony ze słoików",
+      "Opowiadam historię o duchach",
+      "Sprawdzam bezpieczniki"
+    ],
+    [
+      "Znajdujesz pudełko starych pocztówek. Co przyciąga twój wzrok?",
+      "Zatłoczona plaża",
+      "Kolaż ze znaczków",
+      "Wyblakłe wyznanie miłości",
+      "Wyraźny stempel pocztowy"
+    ],
+    [
+      "Jakie warsztaty wybierasz?",
+      "Salsę",
+      "Ręczne lepienie z gliny",
+      "Fotografię analogową",
+      "Naprawę zegarków"
+    ],
+    [
+      "Co wieszasz na ścianie w kuchni?",
+      "Zdjęcia przyjaciół",
+      "Tablicę na pomysły",
+      "Stary rodzinny przepis",
+      "Listwę magnetyczną na noże"
+    ],
+    [
+      "Gdzie zatrzymujesz się najpierw na festynie?",
+      "Na parkiecie",
+      "Przy powstającym muralu",
+      "Przy teatrze lalek",
+      "Przy stoliku szachowym"
+    ],
+    [
+      "Jak pakujesz prezent urodzinowy?",
+      "Dodaję kartkę z podpisami wszystkich",
+      "W papier malowany własnoręcznie",
+      "W starą ozdobną puszkę",
+      "Równo składam papier i wiążę jedną wstążką"
+    ],
+    [
+      "Gdzie siadasz w pociągu?",
+      "Naprzeciwko rozmownego pasażera",
+      "Przy oknie ze szkicownikiem",
+      "W starym wagonie restauracyjnym",
+      "Blisko wyjścia, żeby zdążyć na przesiadkę"
+    ],
+    [
+      "Jaką rolę bierzesz na siebie w drużynowym quizie w pubie?",
+      "Zagrzewam drużynę do walki",
+      "Wymyślam nazwę drużyny",
+      "Przypominam sobie cytaty z mało znanych filmów",
+      "Liczę punkty"
+    ],
+    [
+      "Co wkładasz do kapsuły czasu?",
+      "Wspólne zdjęcie",
+      "Szkic przyszłego wynalazku",
+      "Odręcznie pisany pamiętnik",
+      "Listę dzisiejszych cen"
     ]
   ],
   "outcomes": [
@@ -91,5 +161,55 @@
       41,
       "Cenisz prostotę i precyzję. Wiesz, kiedy kilka kropli limonki robi różnicę."
     ]
-  ]
+  ],
+  "blends": {
+    "01": [
+      52,
+      "Z krótkiego „cześć” potrafisz zrobić całe wspólne popołudnie. Zanim mięta spotka się z limonką, każdy ma już coś do opowiedzenia."
+    ],
+    "02": [
+      49,
+      "Pamiętasz o drobnych okazjach do świętowania. U ciebie nawet pierwsza biała brzoskwinia tego lata zasługuje na toast."
+    ],
+    "03": [
+      27,
+      "Wystarczy ci jeden trafny szczegół, żeby poznać ze sobą dwie osoby. Od razu wiesz, że pomarańcza i gorzkie aperitivo się dogadają."
+    ],
+    "12": [
+      54,
+      "Lubisz brać klasykę na warsztat. Wystarczy lekko ugnieść cytrynę i dodać miętę, a dobrze znana whiskey pachnie zupełnie inaczej."
+    ],
+    "13": [
+      55,
+      "Twoje eksperymenty zaczynają się od jednej drobnej zmiany. Do ginu i limonki dodajesz miętę, próbujesz i odkładasz resztę ziół."
+    ],
+    "23": [
+      42,
+      "Wiesz, kiedy zrobić pauzę w dobrze znanej opowieści. W Sidecarze to wyrazista nuta cytryny pozwala na nowo odkryć koniak."
+    ],
+    "10": [
+      4,
+      "Na widok kiści winogron od razu myślisz, jak smakowałyby z ginem. Znajomi dobrze wiedzą, kto pierwszy spróbuje."
+    ],
+    "20": [
+      47,
+      "Najlepsze historie opowiadasz przy aperitivo. Na koniec zostawiasz odrobinę goryczy, akurat tyle, żeby przy stole rozgorzała dyskusja."
+    ],
+    "30": [
+      50,
+      "Masz talent do organizowania leniwych niedzielnych spotkań. Sok pomarańczowy i prosecco pół na pół, a reszta czasu na rozmowy."
+    ],
+    "21": [
+      53,
+      "Lubisz niespieszne rytuały. Gdy kruszony lód topnieje, śledzisz, jak z każdym łykiem pachnącym miętą zmienia się smak bourbonu."
+    ],
+    "31": [
+      43,
+      "Lubisz układanki z zaledwie trzech elementów. Wystarczą biały rum, limonka i syrop cukrowy, a cały wieczór upłynie ci na szukaniu idealnych proporcji."
+    ],
+    "32": [
+      13,
+      "W klasyku od razu wyłapujesz nietypowy szczegół. Po pierwszym łyku już pytasz, czy ta delikatna słodycz pochodzi z agawy."
+    ]
+  }
 }

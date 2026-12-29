@@ -72,6 +72,76 @@
       "Un sacchetto di spezie locali",
       "Il biglietto dell’ultimo concerto",
       "Una mappa con il percorso che ho fatto"
+    ],
+    [
+      "Apre un bar qui accanto. Cosa ti attira?",
+      "Un lungo tavolo da condividere",
+      "Un menù che cambia ogni giorno",
+      "Un vecchio jukebox",
+      "Un espresso fatto a regola d’arte"
+    ],
+    [
+      "Salta la corrente durante la cena. Cosa fai per prima cosa?",
+      "Invito tutti a cantare insieme",
+      "Trasformo dei barattoli in lanterne",
+      "Racconto una storia di fantasmi",
+      "Controllo il quadro elettrico"
+    ],
+    [
+      "Trovi una scatola di vecchie cartoline. Cosa ti colpisce?",
+      "Una spiaggia affollata",
+      "Un collage di francobolli",
+      "Una dichiarazione d’amore sbiadita",
+      "Un timbro postale nitido"
+    ],
+    [
+      "Quale corso scegli?",
+      "Salsa",
+      "Ceramica a mano libera",
+      "Fotografia analogica",
+      "Riparazione di orologi"
+    ],
+    [
+      "Cosa appendi in cucina?",
+      "Foto di amici",
+      "Una lavagna per le idee",
+      "Una vecchia ricetta di famiglia",
+      "Una barra magnetica per i coltelli"
+    ],
+    [
+      "A una festa di quartiere dove ti fermi prima?",
+      "In pista a ballare",
+      "Davanti a un murale in lavorazione",
+      "Al teatro dei burattini",
+      "A un tavolo da scacchi"
+    ],
+    [
+      "Come incarti un regalo di compleanno?",
+      "Aggiungo un biglietto firmato da tutti",
+      "Uso carta dipinta da me",
+      "Scelgo una scatola di latta d’epoca",
+      "Faccio pieghe precise e uso un solo nastro"
+    ],
+    [
+      "Dove ti siedi in treno?",
+      "Di fronte a un viaggiatore loquace",
+      "Al finestrino con il mio album da disegno",
+      "Nella vecchia carrozza ristorante",
+      "Vicino all’uscita per prendere la coincidenza"
+    ],
+    [
+      "Che ruolo hai nella tua squadra al quiz del pub?",
+      "Incoraggio tutti",
+      "Invento il nome della squadra",
+      "Ricordo battute di film poco conosciuti",
+      "Tengo il punteggio"
+    ],
+    [
+      "Cosa metti in una capsula del tempo?",
+      "Una foto di gruppo",
+      "Lo schizzo di una futura invenzione",
+      "Un diario scritto a mano",
+      "Un elenco dei prezzi di oggi"
     ]
   ],
   "outcomes": [
@@ -91,5 +161,55 @@
       41,
       "Apprezzi la semplicità e la precisione. Sai quando poche gocce di lime fanno la differenza."
     ]
-  ]
+  ],
+  "blends": {
+    "01": [
+      52,
+      "Ti basta un saluto per ritrovarti a passare il pomeriggio in compagnia. Quando la menta incontra il lime, tutti hanno una storia da raccontare."
+    ],
+    "02": [
+      49,
+      "Sai cogliere le piccole occasioni per festeggiare. Con te anche la prima pesca bianca dell’estate merita un brindisi."
+    ],
+    "03": [
+      27,
+      "Ti basta un dettaglio azzeccato per far parlare due sconosciuti. Lo capisci subito che l’arancia e un aperitivo amaro andranno d’accordo."
+    ],
+    "12": [
+      54,
+      "Ti piace mettere mano ai classici. Basta pestare appena il limone e aggiungere la menta per dare al solito whisky un profumo nuovo."
+    ],
+    "13": [
+      55,
+      "I tuoi esperimenti iniziano con una piccola modifica. Aggiungi la menta al gin e al lime, assaggi e metti via il resto delle erbe."
+    ],
+    "23": [
+      42,
+      "Sai quando fare una pausa in una storia che tutti conoscono. Nel Sidecar è la nota decisa del limone a farti riscoprire il cognac."
+    ],
+    "10": [
+      4,
+      "Vedi un grappolo d’uva e ti chiedi che sapore avrebbe con il gin. I tuoi amici sanno bene a chi tocca il primo assaggio."
+    ],
+    "20": [
+      47,
+      "Le tue storie migliori le racconti all’ora dell’aperitivo. Tieni per il finale una punta di amaro, quanto basta per far discutere tutta la tavolata."
+    ],
+    "30": [
+      50,
+      "Sai come riunire gli amici la domenica senza fretta. Metà succo d’arancia e metà prosecco, e resta tutto il tempo per fare due chiacchiere."
+    ],
+    "21": [
+      53,
+      "Ami i rituali lenti. Mentre il ghiaccio tritato si scioglie, ti piace scoprire come cambia il bourbon a ogni sorso profumato di menta."
+    ],
+    "31": [
+      43,
+      "Ti piacciono i rompicapi con appena tre pezzi. Con rum bianco, lime e sciroppo di zucchero passeresti volentieri la serata a cercare l’equilibrio perfetto."
+    ],
+    "32": [
+      13,
+      "In un classico cogli subito il dettaglio insolito. Al primo sorso chiedi già se quella lieve dolcezza viene dall’agave."
+    ]
+  }
 }

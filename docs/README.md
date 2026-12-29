@@ -150,31 +150,54 @@ but have no close match among the eleven flavor options.
 Open **Quiz** above search. Choose one answer to advance, or use
 **Previous question** to change your last choice. Tab moves between
 buttons and Enter or Space selects an answer.
-Closing it or switching languages keeps your progress until you reload.
-After question ten, the result shows your cocktail and its watercolor.
+Each attempt draws 12 distinct questions from a pool of 20. The quiz shuffles
+each question’s four answers independently. Going back, closing the quiz
+or switching languages preserves both orders and your progress.
+Reloading or choosing **Try again** starts a fresh draw.
+After question twelve, the result shows your cocktail and its watercolor.
 Choose **View recipe** to read the full recipe inside the quiz, even if
 your filters exclude it. Escape closes the recipe first, then the quiz.
 **Back to menu** returns focus to search with your query and selections
 intact. Choose **Try again** to start over.
 
 The [Polish](../public/data/quiz.pl.json) and [English](../public/data/quiz.en.json)
-files contain ten questions each. The title, recipe and retry button labels,
-questions 1–3 and all outcomes come unchanged from the corresponding
-`reference/ui.*.json` in the export. Questions 4–10 are original additions
+files contain twenty questions each. The title, recipe and retry button labels,
+questions 1–3 and the four original outcomes come unchanged from the corresponding
+`reference/ui.*.json` in the export. Questions 4–20 are original additions
 for Miscelato, written in Polish and English. The
 [Italian quiz](../public/data/quiz.it.json) is translated from English.
 
 Each question starts with a prompt followed by four answers. Keep questions
-and answers aligned by position across languages. In order, the answers vote
+and answers aligned by position across languages. In JSON order, the answers vote
 for Aperol Spritz (46), Gin Basil Smash (51), New York Sour (36) and
 Gimlet (41). Each outcome contains the recipe number and localized result
 text. Run `node --test tests/quiz-content.test.mjs` to check the content.
 
 [`scoreQuiz(quiz, answers)`](../public/assets/quiz.js) takes one zero-based
-answer index per question in question order. It returns the recipe number
-and localized text as a pair. The most votes win. If outcomes tie for the
-lead, the first answer that voted for any of those leaders decides the
-result. Run `node --test tests/quiz-scoring.test.mjs` to check scoring.
+JSON answer index per question in the order shown. It returns the recipe number
+and localized text as a pair. Rank choices by votes, breaking ties by first
+appearance. The leader wins outright with seven or more votes or when the
+runner-up has fewer than three. Otherwise, use the two highest-ranked
+choices in rank order as the key in `blends` across all three
+languages. Each blend has its own personality description tied to a detail
+from the recommended recipe.
+
+| Choices | Cocktail        |
+| ------- | --------------- |
+| 01      | Mojito          |
+| 02      | Bellini         |
+| 03      | Garibaldi       |
+| 12      | Whiskey Smash   |
+| 13      | Southside       |
+| 23      | Sidecar         |
+| 10      | Grape Gin Smash |
+| 20      | Campari Spritz  |
+| 30      | Mimosa          |
+| 21      | Mint Julep      |
+| 31      | Daiquiri        |
+| 32      | Whiskey Sour    |
+
+Run `node --test tests/quiz-scoring.test.mjs` to check scoring.
 
 ### Bar guide content
 
@@ -286,11 +309,11 @@ Controls, focus outlines, image frames and the quiz panel share the 12px
 
 The current scope is complete in Polish, English and Italian.
 
-| Area                            | Coverage                                                                             |
-| ------------------------------- | ------------------------------------------------------------------------------------ |
-| [Catalogue](#content)           | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters |
-| [Quiz](#quiz-content)           | 10 questions, four outcomes and access to the winning recipe regardless of filters   |
-| [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                            |
+| Area                            | Coverage                                                                               |
+| ------------------------------- | -------------------------------------------------------------------------------------- |
+| [Catalogue](#content)           | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters   |
+| [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters |
+| [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                              |
 
 Personal recipes remain deferred.
 
@@ -300,10 +323,14 @@ Use the [local preview](#local-preview) at narrow and wide widths. Start
 with a fresh page in Polish and no filters.
 
 1. Search for `Enzoni`. Confirm that four recipes match. Open the quiz and
-   choose the first answer to reach question 2.
+   choose the first answer to reach question 2. Check that the progress bar
+   advances from 1/12 to 2/12 alongside the question count.
 2. Open **Przewodnik**, select **Akcesoria barmańskie** and switch to
    **EN**. Confirm that **Bar tools** remains selected.
 3. Press Escape. Check that the quiz is on question 2 and the search still
    shows `Enzoni` with four matches.
 4. Reopen **Bar guide**, check that **Bar tools** is selected and switch
    to **PL**. Return to the menu and check the same question and search.
+5. Check that the bar still shows 2/12. Go back one question and confirm
+   it returns to 1/12. Finish the quiz and check that the bar fills on
+   question 12, disappears on the result and resets to 1/12 on retry.

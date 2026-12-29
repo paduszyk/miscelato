@@ -2,7 +2,7 @@
 
 import { filterRecipes, groupRecipes, recipeDetails, watercolorPath } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
-import { quizStep } from "./quiz.js";
+import { drawQuestions, quizStep, roundLength } from "./quiz.js";
 
 const navigation = document.querySelector("nav");
 const languages = navigation.querySelector('[role="group"]');
@@ -31,6 +31,7 @@ const quizSection = document.querySelector("#quiz");
 const quizToggle = quizSection.querySelector("button");
 const panel = document.querySelector("#quiz-panel");
 const answers = [];
+let questionOrder;
 let quizRecipeOpen = false;
 
 /** Create an HTML element containing plain text. */
@@ -49,7 +50,7 @@ function configureQuiz(recipes, language, signal) {
 
   /** Render the current question or result and optionally move focus to it. */
   function render(focus = true) {
-    const step = quizStep(quiz, answers, recipes);
+    const step = quizStep(quiz, answers, recipes, questionOrder);
     const title = element("h2", quiz.quizTitle);
     const heading = element("h3", step.recipe ? step.recipe.name : step.prompt);
     heading.tabIndex = -1;
@@ -84,10 +85,11 @@ function configureQuiz(recipes, language, signal) {
         query.focus();
       };
       const restart = element("button", quiz.retry);
-      /** Clear all answers and render the first quiz question again. */
+      /** Draw a new round and clear previous answers. */
       restart.onclick = () => {
         quizRecipeOpen = false;
         answers.length = 0;
+        questionOrder = drawQuestions(quiz.questions);
         render();
       };
       const actions = document.createElement("div");
@@ -95,15 +97,18 @@ function configureQuiz(recipes, language, signal) {
       actions.append(back, restart);
       panel.append(heading, image, description, show, body, actions);
     } else {
-      const progress = element(
-        "small",
-        `${text.question} ${step.number} / ${quiz.questions.length}`,
-      );
+      const progress = element("small", `${text.question} ${step.number} / ${roundLength}`);
+      const bar = document.createElement("progress");
+      bar.max = roundLength;
+      bar.value = step.number;
+      // The focused heading already announces the same count.
+      bar.setAttribute("aria-hidden", "true");
+      progress.append(bar);
       heading.prepend(progress);
       const choices = document.createElement("div");
       choices.className = "choices";
-      step.choices.forEach((choice, index) => {
-        const button = element("button", choice);
+      step.choices.forEach(({ index, text }) => {
+        const button = element("button", text);
         /** Record the selected answer and advance to the next step. */
         button.onclick = () => {
           answers.push(index);
@@ -137,7 +142,9 @@ function configureQuiz(recipes, language, signal) {
       panel.replaceChildren(element("p", text.quizError), retry);
       return;
     }
-    if (!signal.aborted) render(document.activeElement === quizToggle && !panel.hidden);
+    if (signal.aborted) return;
+    questionOrder ??= drawQuestions(quiz.questions);
+    render(document.activeElement === quizToggle && !panel.hidden);
   }
 
   /** Toggle the quiz panel and load its content when first opened. */
