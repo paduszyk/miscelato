@@ -50,10 +50,19 @@ function matchesAny(tags, selected) {
  * @param {string} query - Search text.
  * @param {Set<string>} bases - Selected alcohol base keys.
  * @param {Set<string>} [flavors] - Selected flavor keys, empty by default.
+ * @param {Set<string>} [categories] - Selected category names in the active language.
  * @returns {Recipe[]} Matches in catalogue order.
  */
-export function filterRecipes(recipes, mappings, query, bases, flavors = new Set()) {
+export function filterRecipes(
+  recipes,
+  mappings,
+  query,
+  bases,
+  flavors = new Set(),
+  categories = new Set(),
+) {
   return searchRecipes(recipes, query).filter(recipe => {
+    if (categories.size && !categories.has(recipe.category)) return false;
     const tags = mappings[recipe.number];
     return matchesAny(tags.bases, bases) && matchesAny(tags.flavors, flavors);
   });

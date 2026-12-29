@@ -35,17 +35,19 @@ Search as you type to match part of a name, ingredient list, category or
 taste in the active language. Search ignores case, surrounding spaces and
 Polish diacritics. For example, `jalowcowy` matches `jałowcowy`.
 
-Choose alcohol bases and flavors independently. A recipe must match the
+Choose alcohol bases, flavors and categories independently. A recipe must match the
 search text and at least one selection in each active group. For example,
 choose **Gin** and **Vodka** under alcohol base and **Citrus** under flavor
 to find citrus drinks based on either gin or vodka. Leave a group empty
 to include every option. Each recipe appears once.
+Category options come from the catalogue headings. Each group uses its lowest
+recipe number as a stable key across translations.
 Switching languages retains selections and reruns the query against the
 translated text. **Reset filters** clears all controls and returns focus
 to search. Expanded rows stay open.
 
 Filter groups start collapsed on narrow screens and open on wide screens.
-Use either heading to toggle its options. Click an option or focus it and
+Use any heading to toggle its options. Click an option or focus it and
 press Space to toggle it. Selected options have bold text on a burgundy
 background. Press Escape within an open group
 to close it and return focus to its heading. Closed groups list your active
@@ -294,9 +296,9 @@ Repeat with the keyboard and reload to verify the saved language. Simulate
 a delayed initial response, an empty array and an HTTP error to check
 loading, empty and retry states.
 
-Check the compact filters with both groups open. Tab to **Gin**, press
+Check the compact filters with all three groups open. Tab to **Gin**, press
 Space and verify that the whole button shows focus and selection without
-a visible checkbox. Select **Citrus**, switch languages and check both
+a visible checkbox. Select **Citrus** and **Gin and citrus**, switch languages and check all three
 choices. Reset and confirm all 59 recipes return. At phone widths, check
 that options wrap without scrolling sideways and remain at least 44px tall.
 
@@ -311,7 +313,7 @@ The current scope is complete in Polish, English and Italian.
 
 | Area                            | Coverage                                                                               |
 | ------------------------------- | -------------------------------------------------------------------------------------- |
-| [Catalogue](#content)           | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters   |
+| [Catalogue](#content)           | 59 recipes, 29 watercolors, text search and combined base, flavor and category filters |
 | [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                              |
 

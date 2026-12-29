@@ -1,6 +1,7 @@
 {
   "labels": {
     "bases": { "pl": "Baza alkoholowa", "en": "Alcohol base", "it": "Base alcolica" },
+    "categories": { "pl": "Kategoria", "en": "Category", "it": "Categoria" },
     "flavors": { "pl": "Smak", "en": "Flavor", "it": "Gusto" }
   },
   "bases": {
