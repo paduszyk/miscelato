@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import filters from "../docs/data/filters.json" with { type: "json" };
-import polish from "../docs/data/recipes.pl.json" with { type: "json" };
-import english from "../docs/data/recipes.en.json" with { type: "json" };
+import filters from "../public/data/filters.json" with { type: "json" };
+import polish from "../public/data/recipes.pl.json" with { type: "json" };
+import english from "../public/data/recipes.en.json" with { type: "json" };
 
-import coffee from "../docs/data/coffee.json" with { type: "json" };
-import { filterRecipes } from "../docs/assets/catalogue.js";
+import coffee from "../public/data/coffee.json" with { type: "json" };
+import { filterRecipes } from "../public/assets/catalogue.js";
 
 const options = {
   bases: [

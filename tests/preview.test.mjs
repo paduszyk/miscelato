@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { once } from "node:events";
 import test from "node:test";
 import { createPreview } from "../scripts/preview.mjs";
-import guides from "../docs/data/guides.en.json" with { type: "json" };
+import guides from "../public/data/guides.en.json" with { type: "json" };
 
 test("local preview serves the catalogue under its project path", async t => {
   const server = createPreview();

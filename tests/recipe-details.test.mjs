@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { recipeDetails } from "../docs/assets/catalogue.js";
-import { labels } from "../docs/assets/language.js";
-import polish from "../docs/data/recipes.pl.json" with { type: "json" };
-import english from "../docs/data/recipes.en.json" with { type: "json" };
+import { recipeDetails } from "../public/assets/catalogue.js";
+import { labels } from "../public/assets/language.js";
+import polish from "../public/data/recipes.pl.json" with { type: "json" };
+import english from "../public/data/recipes.en.json" with { type: "json" };
 
 for (const [language, recipes] of [["pl", polish], ["en", english]]) {
   const text = labels[language];

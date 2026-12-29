@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { filterRecipes } from "../docs/assets/catalogue.js";
-import filters from "../docs/data/filters.json" with { type: "json" };
-import polish from "../docs/data/recipes.pl.json" with { type: "json" };
-import english from "../docs/data/recipes.en.json" with { type: "json" };
+import { filterRecipes } from "../public/assets/catalogue.js";
+import filters from "../public/data/filters.json" with { type: "json" };
+import polish from "../public/data/recipes.pl.json" with { type: "json" };
+import english from "../public/data/recipes.en.json" with { type: "json" };
 
 for (const [language, recipes] of [["pl", polish], ["en", english]]) {
   function numbers(bases, flavors, query = "") {

@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { artworkBounds, artworkLayout } from "../docs/assets/artwork.js";
-import { watercolorPath } from "../docs/assets/catalogue.js";
-import coffee from "../docs/data/coffee.json" with { type: "json" };
-import polish from "../docs/data/recipes.pl.json" with { type: "json" };
-import english from "../docs/data/recipes.en.json" with { type: "json" };
-import guidesPL from "../docs/data/guides.pl.json" with { type: "json" };
-import guidesEN from "../docs/data/guides.en.json" with { type: "json" };
+import { artworkBounds, artworkLayout } from "../public/assets/artwork.js";
+import { watercolorPath } from "../public/assets/catalogue.js";
+import coffee from "../public/data/coffee.json" with { type: "json" };
+import polish from "../public/data/recipes.pl.json" with { type: "json" };
+import english from "../public/data/recipes.en.json" with { type: "json" };
+import guidesPL from "../public/data/guides.pl.json" with { type: "json" };
+import guidesEN from "../public/data/guides.en.json" with { type: "json" };
 
-const site = new URL("../docs/", import.meta.url);
+const site = new URL("../public/", import.meta.url);
 const coffeeDirectory = new URL("artwork/coffee/", site);
 const directory = new URL("artwork/cocktails/", site);
 const guidesDirectory = new URL("artwork/guides/", site);

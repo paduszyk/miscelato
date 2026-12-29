@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import polish from "../docs/data/recipes.pl.json" with { type: "json" };
-import english from "../docs/data/recipes.en.json" with { type: "json" };
+import polish from "../public/data/recipes.pl.json" with { type: "json" };
+import english from "../public/data/recipes.en.json" with { type: "json" };
 
 const recipeCount = 55;
 const textFields = [

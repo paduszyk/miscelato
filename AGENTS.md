@@ -1,7 +1,7 @@
 # Working on Miscelato
 
 Build the bilingual catalogue described in [README.md](README.md). Keep the
-site under `docs/` with relative paths, native HTML, CSS, ES modules and JSON.
+site under `public/` with relative paths, native HTML, CSS, ES modules and JSON.
 Keep it free of build steps, frameworks, CDNs and runtime dependencies.
 
 ## Work one step at a time
@@ -30,7 +30,7 @@ Read the README inside `Miscelato-recipes.zip` before importing. Treat the
 export as read-only content. Keep the archive and extracted source outside
 the worktree. Never copy the old application, Git internals or archive here.
 
-Follow the content rules in [README.md](README.md). Import only the two
+Follow the content rules in [the technical guide](docs/README.md#content). Import only the two
 unchanged recipe JSON files in the data step. Match translations by integer
 `number`, never by position or name. Preserve supplied text and units.
 Never invent translations, quantities or structured ingredient data. Import
@@ -42,7 +42,7 @@ mapping in both languages.
 - Run `git diff --cached --check` and verify the documentation agrees with
   the staged changes and with the other project instructions.
 - With Node.js 24, run `node --test` once tests exist and
-  `node --check docs/assets/app.js` once that file exists.
+  `node --check public/assets/app.js` once that file exists.
 - For visible changes, use the local HTTP preview in README.md. Check narrow
   and wide screens in both languages as they become available. Verify
   keyboard access and report any checks that could not run.

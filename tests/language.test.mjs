@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   labels, preferredLanguage, rememberLanguage, selectionLabel,
-} from "../docs/assets/language.js";
-import filters from "../docs/data/filters.json" with { type: "json" };
+} from "../public/assets/language.js";
+import filters from "../public/data/filters.json" with { type: "json" };
 
 test("selectionLabel lists active options in the current language and clears on reset", () => {
   const selected = new Set(["gin", "vodka"]);

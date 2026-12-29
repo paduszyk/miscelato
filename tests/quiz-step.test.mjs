@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { quizStep } from "../docs/assets/quiz.js";
-import { filterRecipes } from "../docs/assets/catalogue.js";
-import filters from "../docs/data/filters.json" with { type: "json" };
-import recipesPL from "../docs/data/recipes.pl.json" with { type: "json" };
-import polish from "../docs/data/quiz.pl.json" with { type: "json" };
-import english from "../docs/data/quiz.en.json" with { type: "json" };
-import recipes from "../docs/data/recipes.en.json" with { type: "json" };
+import { quizStep } from "../public/assets/quiz.js";
+import { filterRecipes } from "../public/assets/catalogue.js";
+import filters from "../public/data/filters.json" with { type: "json" };
+import recipesPL from "../public/data/recipes.pl.json" with { type: "json" };
+import polish from "../public/data/quiz.pl.json" with { type: "json" };
+import english from "../public/data/quiz.en.json" with { type: "json" };
+import recipes from "../public/data/recipes.en.json" with { type: "json" };
 
 test("quiz results resolve all four full recipes independently of catalogue filters", () => {
   for (const [quiz, catalogue] of [[polish, recipesPL], [english, recipes]]) {

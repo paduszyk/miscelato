@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { searchRecipes } from "../docs/assets/catalogue.js";
-import polish from "../docs/data/recipes.pl.json" with { type: "json" };
-import english from "../docs/data/recipes.en.json" with { type: "json" };
+import { searchRecipes } from "../public/assets/catalogue.js";
+import polish from "../public/data/recipes.pl.json" with { type: "json" };
+import english from "../public/data/recipes.en.json" with { type: "json" };
 
 for (const [language, recipes, terms] of [
   ["pl", polish, ["enzon", "agawa", "gin i winogrona", "slodko-gorzki"]],

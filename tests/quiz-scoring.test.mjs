@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { scoreQuiz } from "../docs/assets/quiz.js";
-import polish from "../docs/data/quiz.pl.json" with { type: "json" };
-import english from "../docs/data/quiz.en.json" with { type: "json" };
+import { scoreQuiz } from "../public/assets/quiz.js";
+import polish from "../public/data/quiz.pl.json" with { type: "json" };
+import english from "../public/data/quiz.en.json" with { type: "json" };
 
 test("scoreQuiz returns the localized outcome with the most votes", () => {
   const answers = Object.freeze([0, 3, 2, 1, 1, 3, 2, 1, 0, 1]);

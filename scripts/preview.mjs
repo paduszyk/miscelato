@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { extname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../docs/", import.meta.url));
+const root = fileURLToPath(new URL("../public/", import.meta.url));
 const base = "/miscelato/";
 const types = new Map([
   [".html", "text/html; charset=utf-8"],

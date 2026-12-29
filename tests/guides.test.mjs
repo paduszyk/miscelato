@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import polish from "../docs/data/guides.pl.json" with { type: "json" };
-import english from "../docs/data/guides.en.json" with { type: "json" };
+import polish from "../public/data/guides.pl.json" with { type: "json" };
+import english from "../public/data/guides.en.json" with { type: "json" };
 
 const sections = [
   {
