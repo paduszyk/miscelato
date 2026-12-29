@@ -215,6 +215,10 @@ adding files. Press Ctrl+C to stop. If port 8000 is busy, run
 
 ### Checks
 
+[EditorConfig](../.editorconfig) sets UTF-8, LF line endings, two-space
+indentation and a final newline in supporting editors. It preserves trailing
+spaces in Markdown so intentional hard line breaks survive editor saves.
+
 Run `npm ci` to install the development tools. Use `npm run lint` to check
 JavaScript with ESLint and `npm run format:check` to check formatting with
 Prettier. Recipe and guide data under `public/data/` stays unchanged by
