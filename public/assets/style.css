@@ -546,6 +546,33 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
   display: none;
 }
 
+@media (width > 56rem) {
+  main:not([hidden]):has(> search:not([hidden])) {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    column-gap: 4%;
+    align-items: start;
+  }
+
+  #quiz {
+    grid-column: 1 / -1;
+  }
+
+  search:not([hidden]) {
+    grid-column: 1;
+    grid-row: span 3;
+    margin-inline: 0;
+  }
+
+  search + [role="status"]:empty {
+    margin: 0;
+  }
+
+  #catalogue {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+}
+
 @media (max-width: 56rem) {
   search details {
     border-bottom: 1px solid var(--rule);
