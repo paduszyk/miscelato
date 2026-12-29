@@ -228,7 +228,10 @@ pull requests. It has read-only access to repository contents. The
 [GitHub Pages workflow](../.github/workflows/deploy.yml) publishes the contents
 of `public/` on pushes to `main`; its manual trigger also deploys only from
 `main`. Set Pages' build and deployment source to **GitHub Actions** in the
-repository settings.
+repository settings. The [Vercel preview workflow](../.github/workflows/preview.yml)
+deploys the tested commit after the checks workflow succeeds on a same-repository
+pull request. It needs a `VERCEL_TOKEN` Actions secret; Vercel preview URLs are
+protected by team sign-in.
 The preview test briefly opens a local port to check the page, assets and
 both catalogues.
 
