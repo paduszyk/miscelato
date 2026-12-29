@@ -110,6 +110,12 @@ for Aperol Spritz (46), Gin Basil Smash (51), New York Sour (36) and
 Gimlet (41). Each outcome contains the recipe number and localized result
 text. Run `node --test tests/quiz-content.test.mjs` to check the content.
 
+[`scoreQuiz(quiz, answers)`](docs/assets/quiz.js) takes one zero-based
+answer index per question in question order. It returns the recipe number
+and localized text as a pair. The most votes win. If outcomes tie for the
+lead, the first answer that voted for any of those leaders decides the
+result. Run `node --test tests/quiz-scoring.test.mjs` to check scoring.
+
 ## Development
 
 The site uses native HTML, CSS, ES modules and JSON under `docs/`, with
@@ -168,9 +174,7 @@ steps are proposals for review, each with its own tests and documentation.
 
 1. Complete. Prepare and validate the ten bilingual questions and four
    outcomes described in [Quiz content](#quiz-content).
-2. Test and implement scoring. Each answer votes for the outcome at the
-   same position. The most votes win. In a tie, use the earliest answer
-   among the tied outcomes.
+2. Complete. Implement and test scoring and tie-breaking.
 3. Add a keyboard-accessible quiz with a result and restart control.
    Keep answers when switching languages.
 4. Link the result to its recipe by number, even when filters hide it.
