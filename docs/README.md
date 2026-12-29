@@ -14,16 +14,16 @@ separate modules under [assets](../public/assets/).
 ## Catalogue behavior
 
 Miscelato lists 63 cocktails in Polish, English and Italian, grouped by category.
-The tab icon uses a simplified version of the cocktail glass beside the title in the navigation bar.
-On wide screens, search sits between the brand and the menu and language buttons.
-The search field uses 0.5rem of vertical padding on all screens.
-At 64rem and below, the buttons come first, followed by the centered logo and
-brand, then the full-width search field. The rows have 1.25rem gaps.
-A divider separates the guide and quiz. On wide screens, the menu is centered
-between search and the language selector.
-The stacked navbar uses smaller flags with the same tap targets. The wide navbar uses larger menu text.
-The glass logo matches the font size of the Miscelato title. The browser tab shows the
-localized name of the current view.
+
+On wide screens, the navigation bar shows the brand, search field, menu and
+language selector in that order. The menu sits halfway between search and
+the language selector. At 64rem and below, the menu and language buttons
+share the first row, followed by the centered brand and full-width search
+field. Keyboard focus follows the visible order.
+
+The browser tab shows the localized view name and a simplified version of
+the cocktail glass logo.
+
 The variant note and back-to-top link sit below the recipes. The dark footer
 shows three pictograms on the left with a shared, localized warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and
@@ -55,14 +55,11 @@ Switching languages retains selections and reruns the query against the
 translated text. **Reset filters** clears all controls and returns focus
 to search. Expanded rows stay open.
 
-The **Filters** heading labels the controls in the selected language.
-On narrow screens, the heading sits between two thin lines, centered above
-the collapsed filter groups. Above
-56rem, they start open in a sidebar to the left of the recipes. Headings,
-option rows and the recipe count share a left edge. The arrows and reset
-button sit on the right.
-Use any heading to toggle its options. Click an option or focus it and
-press Space to toggle it. Selected options have bold text on a burgundy
+On narrow screens, the **Filters** heading is centered above the collapsed
+filter groups. Above 56rem, the groups start open in a left sidebar.
+
+Use a group heading to toggle its options. Click an option or focus it
+and press Space to toggle it. Selected options have bold text on a burgundy
 background. Press Escape within an open group
 to close it and return focus to its heading. Closed groups list your active
 choices. When there are results, press Tab from search and then Enter to
