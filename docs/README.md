@@ -1,6 +1,6 @@
 # Miscelato technical guide
 
-[Local preview](#local-preview) · [Checks](#checks) · [Content](#content) · [Portfolio overview](../README.md)
+[Local preview](#local-preview) · [Checks](#checks) · [Content](#content) · [Project overview](../README.md)
 
 ## Application structure
 
@@ -283,7 +283,7 @@ The current scope is complete in Polish, English and Italian.
 | [Quiz](#quiz-content)           | 10 questions, four outcomes and access to the winning recipe regardless of filters   |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                            |
 
-Personal recipes remain deferred. Deployment stays disabled.
+Personal recipes remain deferred.
 
 ### Check progress across views
 

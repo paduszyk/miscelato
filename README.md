@@ -1,24 +1,34 @@
 # Miscelato
 
-Miscelato is a cocktail catalogue with 59 illustrated recipes in
-Polish, English and Italian. Search by ingredient, combine spirit and flavor filters,
-or take a ten-question quiz to pick a drink. The bar guide covers spirits,
-liqueurs, garnishes, tools and glassware.
+[Browse the cocktail catalogue](https://paduszyk.github.io/miscelato/)
 
-I built Miscelato as a portfolio project in **HTML, CSS and vanilla JavaScript**.
-It explores responsive layouts, keyboard navigation and how to keep your
-place when switching languages. The app runs in the browser without a
-framework, build step or runtime dependencies.
+Miscelato brings together 59 illustrated cocktail recipes in Polish and
+English. Each recipe includes ingredient quantities and preparation steps.
+Switch between **PL** and **EN** to read the same recipe in both languages
+without losing your place.
 
-[GitHub Pages](https://paduszyk.github.io/miscelato/) · [Technical guide](docs/README.md) · [Contributing](CONTRIBUTING.md)
+## Find a drink
 
-The [GitHub Pages workflow](.github/workflows/deploy.yml) deploys `public/`
-when changes reach `main`. In repository settings, set Pages' build and
-deployment source to **GitHub Actions**. To try the app locally, run
-`npm start` with Node.js 24.2 or later in the 24.x series and open
-[the local catalogue](http://127.0.0.1:8000/miscelato/).
+- **Have an ingredient in mind?** Search for it or combine filters. For
+  example, select **Gin** and **Vodka** under alcohol base and **Citrus**
+  under flavor to find citrus cocktails made with either spirit.
+- **Looking for a recommendation?** The ten-question **Quiz** suggests a
+  cocktail and lets you open its recipe directly.
+- **Curious about a bar tool or glass?** The **Bar guide** covers spirits,
+  liqueurs, garnishes, bar tools, glassware and ice.
 
-The [Vercel preview workflow](.github/workflows/preview.yml) publishes a
-preview after the checks pass on a pull request from this repository. Add a
-Vercel access token as the `VERCEL_TOKEN` Actions secret. Preview URLs require
-sign-in to the Vercel team.
+## Contribute
+
+Missing a favorite cocktail? [Suggest a recipe](CONTRIBUTING.md#suggest-a-cocktail)
+in Polish or English. You can share it in one language without an illustration
+or any changes to the code.
+
+The site uses HTML, CSS, vanilla JavaScript and JSON. To preview it locally,
+run `npm start` from the repository root with Node.js 24.2 or later in the
+24.x series, then open the [local catalogue](http://127.0.0.1:8000/miscelato/).
+The preview needs no install or build step.
+
+The [technical guide](docs/README.md) explains how the site works and how
+recipes, translations and artwork fit together. The
+[pull request guide](CONTRIBUTING.md#submit-a-pull-request) covers development
+setup, checks and what to include in a submission.
