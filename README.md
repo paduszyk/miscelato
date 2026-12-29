@@ -1,6 +1,8 @@
 # Miscelato
 
 Miscelato lists 59 cocktails in Polish and English, grouped by category.
+The footer credits Kamil Paduszyński and links to the
+[GitHub repository](https://github.com/paduszyk/miscelato).
 Each entry shows its number, name and taste when supplied. Use **PL** or
 **EN** to change languages. Miscelato keeps expanded recipes open by number,
 prioritizes a visible open recipe when restoring your place and saves your

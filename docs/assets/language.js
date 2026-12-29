@@ -25,6 +25,8 @@ export const labels = {
     portion: "1 porcja · płyny w ml, winogrona w sztukach. Cytrusy oznaczają sok, agawa to syrop, liczi i brzoskwinia to likiery. Użyj pasteryzowanego białka.",
     close: "Zamknij",
     variant: "* Wariant klasycznego koktajlu",
+    author: "Autor",
+    repository: "Miscelato na GitHubie",
     top: "Wróć na górę ↑",
   },
   en: {
@@ -53,6 +55,8 @@ export const labels = {
     portion: "One serving · Liquids are measured in ml. Grapes are counted individually. Use pasteurised egg white.",
     close: "Close",
     variant: "* A twist on a classic cocktail",
+    author: "Author",
+    repository: "Miscelato on GitHub",
     top: "Back to top ↑",
   },
 };
