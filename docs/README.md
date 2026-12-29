@@ -24,6 +24,15 @@ field. Keyboard focus follows the visible order.
 The browser tab shows the localized view name and a simplified version of
 the cocktail glass logo.
 
+Before opening the catalogue, visitors confirm that they are at least 18.
+The confirmation is saved in the `miscelato.ageConfirmed` cookie for six
+months (`Path=/`, `SameSite=Lax`). It is used only to remember the confirmation
+and is not used for tracking. The age gate offers **Polski**, **English** and
+**Italiano** buttons before visitors continue. Visitors who decline remain
+on the gate.
+Expand **About cookies** on the age gate or in the footer to see what the
+cookie saves, how long it lasts and how to remove it in browser settings.
+
 The variant note and back-to-top link sit below the recipes. The dark footer
 shows three pictograms on the left with a shared, localized warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and
