@@ -18,7 +18,8 @@ The tab icon uses a simplified version of the cocktail glass beside the title in
 On wide screens, search sits between the brand and the menu and language buttons.
 At 64rem and below, the buttons come first, followed by the centered logo and
 brand, then the full-width search field. The rows have 1.25rem gaps.
-A divider separates the guide and quiz. On wide screens, extra space separates the flags from the menu.
+A divider separates the guide and quiz. On wide screens, the menu is centered
+between search and the language selector.
 The stacked navbar uses smaller flags with the same tap targets. The wide navbar uses larger menu text.
 The glass logo sits beside the Miscelato title. The browser tab shows the
 localized name of the current view.

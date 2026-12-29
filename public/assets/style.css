@@ -692,8 +692,8 @@ nav [role="group"] {
 }
 
 @media (width > 64rem) {
-  nav [role="group"] {
-    margin-left: 1rem;
+  #quiz-toggle {
+    margin-right: auto;
   }
 
   nav > button {
