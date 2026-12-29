@@ -4,14 +4,17 @@ import { quizStep } from "../public/assets/quiz.js";
 import { filterRecipes } from "../public/assets/catalogue.js";
 import filters from "../public/data/filters.json" with { type: "json" };
 import recipesPL from "../public/data/recipes.pl.json" with { type: "json" };
+import italian from "../public/data/quiz.it.json" with { type: "json" };
+import recipesIT from "../public/data/recipes.it.json" with { type: "json" };
 import polish from "../public/data/quiz.pl.json" with { type: "json" };
 import english from "../public/data/quiz.en.json" with { type: "json" };
 import recipes from "../public/data/recipes.en.json" with { type: "json" };
 
-test("quiz results resolve all four full recipes independently of catalogue filters", () => {
+test("quiz results resolve all ten full recipes independently of catalogue filters", () => {
   for (const [quiz, catalogue] of [
     [polish, recipesPL],
     [english, recipes],
+    [italian, recipesIT],
   ]) {
     const filtered = filterRecipes(
       catalogue,
@@ -21,10 +24,17 @@ test("quiz results resolve all four full recipes independently of catalogue filt
       new Set(["bitter"]),
     );
     assert.ok(filtered.length);
-    for (const [index, [number]] of quiz.outcomes.entries()) {
+    const cases = [
+      ...quiz.outcomes.map((outcome, index) => [Array(10).fill(index), outcome]),
+      ...Object.entries(quiz.blends).map(([pair, outcome]) => [
+        Array.from(pair.repeat(5), Number),
+        outcome,
+      ]),
+    ];
+    for (const [answers, [number, description]] of cases) {
       assert.ok(!filtered.some(recipe => recipe.number === number));
-      const answers = Array(quiz.questions.length).fill(index);
       const result = quizStep(quiz, answers, catalogue.toReversed());
+      assert.equal(result.description, description);
       assert.equal(
         result.recipe,
         catalogue.find(recipe => recipe.number === number),

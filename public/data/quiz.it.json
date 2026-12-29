@@ -91,5 +91,31 @@
       41,
       "Apprezzi la semplicità e la precisione. Sai quando poche gocce di lime fanno la differenza."
     ]
-  ]
+  ],
+  "blends": {
+    "01": [
+      52,
+      "Fai amicizia facilmente. Ti piace sperimentare."
+    ],
+    "02": [
+      49,
+      "Fai amicizia facilmente. Ami i classici e i finali a sorpresa."
+    ],
+    "03": [
+      27,
+      "Fai amicizia facilmente. Apprezzi la semplicità e la precisione."
+    ],
+    "12": [
+      54,
+      "Ti piace sperimentare. Ami i classici e i finali a sorpresa."
+    ],
+    "13": [
+      55,
+      "Ti piace sperimentare. Apprezzi la semplicità e la precisione."
+    ],
+    "23": [
+      42,
+      "Ami i classici e i finali a sorpresa. Apprezzi la semplicità e la precisione."
+    ]
+  }
 }

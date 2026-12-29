@@ -91,5 +91,31 @@
       41,
       "You value simplicity and precision. You know when a few drops of lime will make all the difference."
     ]
-  ]
+  ],
+  "blends": {
+    "01": [
+      52,
+      "You make friends easily. You like to experiment."
+    ],
+    "02": [
+      49,
+      "You make friends easily. You love the classics and a surprise ending."
+    ],
+    "03": [
+      27,
+      "You make friends easily. You value simplicity and precision."
+    ],
+    "12": [
+      54,
+      "You like to experiment. You love the classics and a surprise ending."
+    ],
+    "13": [
+      55,
+      "You like to experiment. You value simplicity and precision."
+    ],
+    "23": [
+      42,
+      "You love the classics and a surprise ending. You value simplicity and precision."
+    ]
+  }
 }

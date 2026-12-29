@@ -153,7 +153,7 @@ intact. Choose **Try again** to start over.
 
 The [Polish](../public/data/quiz.pl.json) and [English](../public/data/quiz.en.json)
 files contain ten questions each. The title, recipe and retry button labels,
-questions 1–3 and all outcomes come unchanged from the corresponding
+questions 1–3 and the four original outcomes come unchanged from the corresponding
 `reference/ui.*.json` in the export. Questions 4–10 are original bilingual
 additions for Miscelato.
 
@@ -165,9 +165,22 @@ text. Run `node --test tests/quiz-content.test.mjs` to check the content.
 
 [`scoreQuiz(quiz, answers)`](../public/assets/quiz.js) takes one zero-based
 answer index per question in question order. It returns the recipe number
-and localized text as a pair. The most votes win. If outcomes tie for the
-lead, the first answer that voted for any of those leaders decides the
-result. Run `node --test tests/quiz-scoring.test.mjs` to check scoring.
+and localized text as a pair. Rank choices by votes, breaking ties by first
+appearance. The leader wins outright with six or more votes or when the
+runner-up has fewer than three. Otherwise, use the two highest-ranked
+choices in ascending index order as the key in `blends` across all three
+languages. Each blend combines the opening sentences of its two outcomes.
+
+| Choices | Cocktail      |
+| ------- | ------------- |
+| 01      | Mojito        |
+| 02      | Bellini       |
+| 03      | Garibaldi     |
+| 12      | Whiskey Smash |
+| 13      | Southside     |
+| 23      | Sidecar       |
+
+Run `node --test tests/quiz-scoring.test.mjs` to check scoring.
 
 ### Bar guide content
 
@@ -280,7 +293,7 @@ The current scope is complete in Polish, English and Italian.
 | Area                            | Coverage                                                                             |
 | ------------------------------- | ------------------------------------------------------------------------------------ |
 | [Catalogue](#content)           | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters |
-| [Quiz](#quiz-content)           | 10 questions, four outcomes and access to the winning recipe regardless of filters   |
+| [Quiz](#quiz-content)           | 10 questions, ten outcomes and access to the winning recipe regardless of filters    |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                            |
 
 Personal recipes remain deferred.

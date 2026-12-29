@@ -6,6 +6,7 @@
  * @typedef {object} Quiz
  * @property {string[][]} questions - Each row begins with a prompt followed by its choices.
  * @property {[number, string][]} outcomes - Recipe number and result text for each answer position.
+ * @property {Record<string, [number, string]>} blends - Outcomes keyed by two ascending choice indices.
  */
 
 /**
@@ -30,15 +31,15 @@ export function quizStep(quiz, answers, recipes) {
 }
 
 /**
- * Return the outcome with the most votes. A tie goes to the first answer in question
- * order that voted for one of the tied outcomes.
+ * Blend two strong preferences unless one has a majority. Rank equal vote counts
+ * by the first occurrence of each choice.
  *
  * @param {Quiz} quiz - Questions and outcomes in the active language.
  * @param {number[]} answers - One zero-based choice index per question, in question order.
  * @returns {[number, string]} Winning recipe number and localized result text.
  * @throws {RangeError} If the answer count is wrong or a choice index is invalid.
  */
-export function scoreQuiz({ questions, outcomes }, answers) {
+export function scoreQuiz({ questions, outcomes, blends }, answers) {
   if (!Array.isArray(answers) || answers.length !== questions.length) {
     throw new RangeError("Expected one answer per question");
   }
@@ -51,7 +52,10 @@ export function scoreQuiz({ questions, outcomes }, answers) {
     votes[answer]++;
   }
 
-  const highest = Math.max(...votes);
-  const winner = answers.find(answer => votes[answer] === highest);
-  return outcomes[winner];
+  const [first, second] = [...new Set(answers)].sort((a, b) => votes[b] - votes[a]);
+  if (votes[first] <= answers.length / 2 && votes[second] >= 3) {
+    const key = first < second ? `${first}${second}` : `${second}${first}`;
+    return blends[key];
+  }
+  return outcomes[first];
 }

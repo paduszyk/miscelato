@@ -36,7 +36,18 @@ for (const [language, quiz, recipes] of [
       quiz.outcomes.map(([number]) => number),
       [46, 51, 36, 41],
     );
-    for (const [number, description] of quiz.outcomes) {
+    assert.deepEqual(
+      Object.fromEntries(Object.entries(quiz.blends).map(([key, [number]]) => [key, number])),
+      {
+        "01": 52,
+        "02": 49,
+        "03": 27,
+        12: 54,
+        13: 55,
+        23: 42,
+      },
+    );
+    for (const [number, description] of [...quiz.outcomes, ...Object.values(quiz.blends)]) {
       assert.ok(
         recipes.some(recipe => recipe.number === number),
         `Missing recipe #${number}`,

@@ -91,5 +91,31 @@
       41,
       "Cenisz prostotę i precyzję. Wiesz, kiedy kilka kropli limonki robi różnicę."
     ]
-  ]
+  ],
+  "blends": {
+    "01": [
+      52,
+      "Łatwo nawiązujesz znajomości. Lubisz eksperymentować."
+    ],
+    "02": [
+      49,
+      "Łatwo nawiązujesz znajomości. Masz słabość do klasyki i lubisz zaskakujące zakończenia."
+    ],
+    "03": [
+      27,
+      "Łatwo nawiązujesz znajomości. Cenisz prostotę i precyzję."
+    ],
+    "12": [
+      54,
+      "Lubisz eksperymentować. Masz słabość do klasyki i lubisz zaskakujące zakończenia."
+    ],
+    "13": [
+      55,
+      "Lubisz eksperymentować. Cenisz prostotę i precyzję."
+    ],
+    "23": [
+      42,
+      "Masz słabość do klasyki i lubisz zaskakujące zakończenia. Cenisz prostotę i precyzję."
+    ]
+  }
 }
