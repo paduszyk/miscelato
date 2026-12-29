@@ -107,7 +107,7 @@ search:not([hidden]) {
 
 #search-bar {
   position: relative;
-  flex: 1 1 21rem;
+  flex: 1 1 20rem;
   max-width: 29rem;
   margin-right: auto;
   min-width: 0;
@@ -675,13 +675,11 @@ nav button[lang]:hover::after {
   background: currentColor;
 }
 
-#quiz-toggle,
-nav [role="group"] {
+#quiz-toggle {
   position: relative;
 }
 
-#quiz-toggle::before,
-nav [role="group"]::before {
+#quiz-toggle::before {
   content: "";
   position: absolute;
   inset: 25% auto 25% -0.25rem;
@@ -694,6 +692,10 @@ nav [role="group"] {
 }
 
 @media (width > 64rem) {
+  nav [role="group"] {
+    margin-left: 1rem;
+  }
+
   nav > button {
     font-size: 1.125rem;
   }
@@ -710,10 +712,6 @@ nav [role="group"] {
 
   nav [role="group"] {
     margin-left: auto;
-  }
-
-  nav [role="group"]::before {
-    content: none;
   }
 
   #brand,
