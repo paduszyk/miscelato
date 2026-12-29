@@ -2,6 +2,10 @@ export const labels = {
   pl: {
     language: "Język",
     menu: "Karta drinków",
+    quiz: "Quiz · 10 pytań",
+    question: "Pytanie",
+    previous: "Poprzednie pytanie",
+    quizError: "Nie udało się wczytać quizu.",
     search: "Szukaj",
     skipFilters: "Przejdź do przepisów",
     placeholder: "Szukaj nazwy, składnika lub smaku…",
@@ -23,6 +27,10 @@ export const labels = {
   en: {
     language: "Language",
     menu: "Cocktail menu",
+    quiz: "Quiz · 10 questions",
+    question: "Question",
+    previous: "Previous question",
+    quizError: "Could not load the quiz.",
     search: "Search",
     skipFilters: "Skip to recipes",
     placeholder: "Search by name, ingredient or flavour…",

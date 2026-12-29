@@ -2,6 +2,7 @@ import {
   filterRecipes, groupRecipes, recipeDetails, watercolorPath,
 } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
+import { quizStep } from "./quiz.js";
 
 const navigation = document.querySelector("nav");
 const search = document.querySelector("search");
@@ -13,12 +14,94 @@ const count = search.querySelector("output");
 const reset = search.querySelector("button");
 const status = document.querySelector('[role="status"]');
 const catalogue = document.querySelector("#catalogue");
+const quizSection = document.querySelector("#quiz");
+const quizToggle = quizSection.querySelector("button");
+const panel = document.querySelector("#quiz-panel");
+const answers = [];
 
 function element(tag, text) {
   const node = document.createElement(tag);
   node.textContent = text;
   return node;
 }
+
+function configureQuiz(recipes, language, signal) {
+  const text = labels[language];
+  let quiz;
+  quizToggle.textContent = text.quiz;
+  quizSection.hidden = false;
+
+  function render(focus = true) {
+    const step = quizStep(quiz, answers, recipes);
+    const title = element("h2", quiz.quizTitle);
+    const heading = element("h3", step.recipe ? step.recipe.name : step.prompt);
+    heading.tabIndex = -1;
+    panel.replaceChildren(title);
+    if (step.recipe) {
+      const image = document.createElement("img");
+      image.alt = "";
+      image.src = watercolorPath(step.recipe);
+      const restart = element("button", quiz.retry);
+      restart.onclick = () => {
+        answers.length = 0;
+        render();
+      };
+      panel.append(heading, image, element("p", step.description), restart);
+    } else {
+      const progress = element("small", `${text.question} ${step.number} / ${quiz.questions.length}`);
+      heading.prepend(progress);
+      const choices = document.createElement("div");
+      choices.className = "choices";
+      step.choices.forEach((choice, index) => {
+        const button = element("button", choice);
+        button.onclick = () => {
+          answers.push(index);
+          render();
+        };
+        choices.append(button);
+      });
+      panel.append(heading, choices);
+      if (answers.length) {
+        const previous = element("button", text.previous);
+        previous.onclick = () => {
+          answers.pop();
+          render();
+        };
+        panel.append(previous);
+      }
+    }
+    if (focus) heading.focus();
+  }
+
+  async function load() {
+    panel.replaceChildren(element("p", text.loading));
+    try {
+      quiz = await loadData(`./data/quiz.${language}.json`, signal);
+    } catch {
+      if (signal.aborted) return;
+      const retry = element("button", text.retry);
+      retry.onclick = load;
+      panel.replaceChildren(element("p", text.quizError), retry);
+      return;
+    }
+    if (!signal.aborted) render(document.activeElement === quizToggle && !panel.hidden);
+  }
+
+  quizToggle.onclick = () => {
+    panel.hidden = !panel.hidden;
+    quizToggle.setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden && !panel.childElementCount) load();
+  };
+  panel.replaceChildren();
+  if (!panel.hidden) return load();
+}
+
+quizSection.onkeydown = event => {
+  if (event.key === "Escape" && !panel.hidden) {
+    quizToggle.click();
+    quizToggle.focus();
+  }
+};
 
 function renderRecipe(recipe, text) {
   const { number, name, taste } = recipe;
@@ -189,10 +272,13 @@ async function loadCatalogue(language) {
     for (const details of catalogue.querySelectorAll("details[open]")) {
       expanded.add(details.parentElement.id);
     }
-    position = visibleRecipe();
+    const quizVisible = !panel.hidden &&
+      panel.getBoundingClientRect().bottom > navigation.getBoundingClientRect().bottom;
+    position = quizVisible ? undefined : visibleRecipe();
   }
   catalogue.replaceChildren();
   search.hidden = true;
+  quizSection.hidden = true;
   setLanguage(language);
   status.textContent = text.loading;
   try {
@@ -214,6 +300,8 @@ async function loadCatalogue(language) {
     catalogue.replaceChildren(sections);
     configureFilters(recipes, filters, language);
     search.hidden = false;
+    await configureQuiz(recipes, language, signal);
+    if (signal.aborted) return;
     if (position) {
       const item = document.getElementById(position.id);
       if (item && !item.hidden) window.scrollBy(0, item.getBoundingClientRect().top - position.top);

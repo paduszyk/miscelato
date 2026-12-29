@@ -98,11 +98,18 @@ but have no close match among the ten flavor options.
 
 ### Quiz content
 
+Open **Quiz** above search. Choose one answer to advance, or use
+**Previous question** to change your last choice. Tab moves between
+buttons and Enter or Space selects an answer. Escape closes the quiz.
+Closing it or switching languages keeps your progress until you reload.
+After question ten, the result shows your cocktail and its watercolor.
+Choose **Try again** to start over.
+
 The [Polish](docs/data/quiz.pl.json) and [English](docs/data/quiz.en.json)
 files contain ten questions each. The title, recipe and retry button labels,
 questions 1–3 and all outcomes come unchanged from the corresponding
 `reference/ui.*.json` in the export. Questions 4–10 are original bilingual
-additions for Miscelato. The quiz interface is still planned.
+additions for Miscelato.
 
 Each question starts with a prompt followed by four answers. Keep questions
 and answers aligned by position across languages. In order, the answers vote
@@ -175,8 +182,7 @@ steps are proposals for review, each with its own tests and documentation.
 1. Complete. Prepare and validate the ten bilingual questions and four
    outcomes described in [Quiz content](#quiz-content).
 2. Complete. Implement and test scoring and tie-breaking.
-3. Add a keyboard-accessible quiz with a result and restart control.
-   Keep answers when switching languages.
+3. Complete. Add a bilingual quiz with keyboard controls, results and restart.
 4. Link the result to its recipe by number, even when filters hide it.
    Provide a way back to the original search and filter selections.
 
