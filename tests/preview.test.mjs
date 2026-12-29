@@ -20,12 +20,20 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.ok(footer.includes("Kamil Paduszyński"));
   assert.match(html, /id="catalogue-notes">[\s\S]*?Wariant klasycznego koktajlu[\s\S]*?<\/main>/);
   assert.doesNotMatch(footer, /Wariant klasycznego koktajlu/);
-  assert.match(footer, /<a href="https:\/\/github\.com\/paduszyk\/miscelato" aria-label="Miscelato na GitHubie">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*<\/a>/s);
+  assert.match(
+    footer,
+    /<a href="https:\/\/github\.com\/paduszyk\/miscelato" aria-label="Miscelato na GitHubie">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*<\/a>/s,
+  );
   const css = await (await fetch(page.url + "assets/style.css")).text();
   const selectors = css.match(/([^{}]+)\{\s*filter: url\(#garnish-paper\)/);
   assert.ok(selectors, "Missing garnish transparency rule");
   const keys = Array.from(selectors[1].matchAll(/\/([\w-]+)\.webp/g), match => match[1]);
-  assert.deepEqual(keys.sort(), Object.values(guides.Garnishes.entries).map(item => item.image).sort());
+  assert.deepEqual(
+    keys.sort(),
+    Object.values(guides.Garnishes.entries)
+      .map(item => item.image)
+      .sort(),
+  );
 
   for (const [file, type] of [
     ["assets/favicon.svg", "image/svg+xml"],

@@ -7,7 +7,7 @@ export function searchRecipes(recipes, query) {
   if (!term) return recipes;
 
   return recipes.filter(({ name, ingredients, category, taste }) =>
-    [name, ingredients, category, taste].some(field => normalizeText(field).includes(term))
+    [name, ingredients, category, taste].some(field => normalizeText(field).includes(term)),
   );
 }
 
@@ -30,9 +30,14 @@ export function groupRecipes(recipes) {
   const groups = new Map();
   for (const recipe of recipes) {
     const { number, category, name, taste } = recipe;
-    if (!Number.isInteger(number) || typeof taste !== "string" ||
-        typeof category !== "string" || !category.trim() ||
-        typeof name !== "string" || !name.trim()) {
+    if (
+      !Number.isInteger(number) ||
+      typeof taste !== "string" ||
+      typeof category !== "string" ||
+      !category.trim() ||
+      typeof name !== "string" ||
+      !name.trim()
+    ) {
       throw new TypeError("Invalid recipe list entry.");
     }
 

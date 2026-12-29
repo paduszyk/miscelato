@@ -10,7 +10,10 @@ function checkText(value) {
   assert.ok(value.trim());
 }
 
-for (const [language, quiz, recipes] of [["pl", polish, recipesPL], ["en", english, recipesEN]]) {
+for (const [language, quiz, recipes] of [
+  ["pl", polish, recipesPL],
+  ["en", english, recipesEN],
+]) {
   test(`quiz has ten distinct questions with four answers each (${language})`, () => {
     [quiz.quizTitle, quiz.show, quiz.retry].forEach(checkText);
     assert.equal(quiz.questions.length, 10);
@@ -26,9 +29,15 @@ for (const [language, quiz, recipes] of [["pl", polish, recipesPL], ["en", engli
   });
 
   test(`quiz answer positions map to the original recipe numbers (${language})`, () => {
-    assert.deepEqual(quiz.outcomes.map(([number]) => number), [46, 51, 36, 41]);
+    assert.deepEqual(
+      quiz.outcomes.map(([number]) => number),
+      [46, 51, 36, 41],
+    );
     for (const [number, description] of quiz.outcomes) {
-      assert.ok(recipes.some(recipe => recipe.number === number), `Missing recipe #${number}`);
+      assert.ok(
+        recipes.some(recipe => recipe.number === number),
+        `Missing recipe #${number}`,
+      );
       checkText(description);
     }
   });

@@ -16,7 +16,7 @@ const guidesDirectory = new URL("artwork/guides/", site);
 
 test("every watercolor is centered with clearance on all four sides", () => {
   const keys = [directory, guidesDirectory, coffeeDirectory].flatMap(folder =>
-    readdirSync(folder).map(file => file.replace(/\.(webp|png)$/, ""))
+    readdirSync(folder).map(file => file.replace(/\.(webp|png)$/, "")),
   );
   assert.deepEqual(Object.keys(artworkBounds).sort(), keys.sort());
   for (const key of keys) {
@@ -81,15 +81,20 @@ test("each coffee drink has its own matching transparent PNG in both languages",
   assert.equal(files.length, 4);
   for (const recipes of [coffee.pl, coffee.en]) {
     const paths = recipes.map(watercolorPath);
-    assert.deepEqual(paths.sort(), files.map(file => `./artwork/coffee/${file}`));
+    assert.deepEqual(
+      paths.sort(),
+      files.map(file => `./artwork/coffee/${file}`),
+    );
     for (const recipe of recipes) {
       const pair = coffee.en.find(entry => entry.number === recipe.number);
       assert.equal(recipe.image, pair.image);
       const bytes = readFileSync(new URL(watercolorPath(recipe), site));
       assert.equal(bytes.toString("ascii", 1, 4), "PNG");
       assert.equal(bytes[25], 6, "Expected RGBA");
-      assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)],
-        artworkBounds[recipe.image].slice(0, 2));
+      assert.deepEqual(
+        [bytes.readUInt32BE(16), bytes.readUInt32BE(20)],
+        artworkBounds[recipe.image].slice(0, 2),
+      );
     }
   }
 });

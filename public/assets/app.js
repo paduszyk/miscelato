@@ -1,7 +1,5 @@
 import { artworkLayout } from "./artwork.js";
-import {
-  filterRecipes, groupRecipes, recipeDetails, watercolorPath,
-} from "./catalogue.js";
+import { filterRecipes, groupRecipes, recipeDetails, watercolorPath } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
 import { quizStep } from "./quiz.js";
 
@@ -86,7 +84,10 @@ function configureQuiz(recipes, language, signal) {
       actions.append(back, restart);
       panel.append(heading, image, description, show, body, actions);
     } else {
-      const progress = element("small", `${text.question} ${step.number} / ${quiz.questions.length}`);
+      const progress = element(
+        "small",
+        `${text.question} ${step.number} / ${quiz.questions.length}`,
+      );
       heading.prepend(progress);
       const choices = document.createElement("div");
       choices.className = "choices";
@@ -167,7 +168,7 @@ function renderRecipe(recipe, text) {
     summary.focus();
   }
   close.addEventListener("click", collapse);
-  details.addEventListener("keydown", (event) => {
+  details.addEventListener("keydown", event => {
     if (event.key === "Escape" && details.open) collapse();
   });
   body.append(close);
@@ -347,7 +348,13 @@ function configureFilters(recipes, filters, language) {
     const activeFlavors = selectedKeys(flavors);
     baseLabel.textContent = selectionLabel(filters.bases, activeBases, language);
     flavorLabel.textContent = selectionLabel(filters.flavors, activeFlavors, language);
-    const matches = filterRecipes(recipes, filters.recipes, query.value, activeBases, activeFlavors);
+    const matches = filterRecipes(
+      recipes,
+      filters.recipes,
+      query.value,
+      activeBases,
+      activeFlavors,
+    );
     reset.disabled = !query.value && !activeBases.size && !activeFlavors.size;
     updateResults(matches, text);
   }
@@ -412,7 +419,8 @@ async function loadCatalogue(language) {
     for (const details of catalogue.querySelectorAll("details[open]")) {
       expanded.add(details.parentElement.id);
     }
-    const quizVisible = !panel.hidden &&
+    const quizVisible =
+      !panel.hidden &&
       panel.getBoundingClientRect().bottom > navigation.getBoundingClientRect().bottom;
     position = quizVisible ? undefined : visibleRecipe();
   }

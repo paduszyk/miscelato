@@ -5,9 +5,18 @@ import filters from "../public/data/filters.json" with { type: "json" };
 import polish from "../public/data/recipes.pl.json" with { type: "json" };
 import english from "../public/data/recipes.en.json" with { type: "json" };
 
-for (const [language, recipes] of [["pl", polish], ["en", english]]) {
+for (const [language, recipes] of [
+  ["pl", polish],
+  ["en", english],
+]) {
   function numbers(bases, flavors, query = "") {
-    const matches = filterRecipes(recipes, filters.recipes, query, new Set(bases), new Set(flavors));
+    const matches = filterRecipes(
+      recipes,
+      filters.recipes,
+      query,
+      new Set(bases),
+      new Set(flavors),
+    );
     return matches.map(recipe => recipe.number);
   }
 

@@ -9,10 +9,13 @@ test("groupRecipes preserves category and recipe order", () => {
   const last = recipes.find(({ number }) => number === 55);
 
   const groups = groupRecipes([second, last, first]);
-  assert.deepEqual([...groups], [
-    [second.category, [second, first]],
-    [last.category, [last]],
-  ]);
+  assert.deepEqual(
+    [...groups],
+    [
+      [second.category, [second, first]],
+      [last.category, [last]],
+    ],
+  );
 });
 
 test("groupRecipes returns no groups for an empty catalogue", () => {

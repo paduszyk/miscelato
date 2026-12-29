@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  labels, preferredLanguage, rememberLanguage, selectionLabel,
+  labels,
+  preferredLanguage,
+  rememberLanguage,
+  selectionLabel,
 } from "../public/assets/language.js";
 import filters from "../public/data/filters.json" with { type: "json" };
 
@@ -23,7 +26,7 @@ test("rememberLanguage saves either language for the next visit", () => {
   const values = new Map();
   const browser = {
     localStorage: {
-      getItem: (key) => values.get(key),
+      getItem: key => values.get(key),
       setItem: (key, value) => values.set(key, value),
     },
   };

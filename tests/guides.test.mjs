@@ -5,21 +5,36 @@ import english from "../public/data/guides.en.json" with { type: "json" };
 
 const sections = [
   {
-    pl: "Dekoracje", en: "Garnishes",
-    images: ["green-grapes", "lemon-twist", "orange-peel", "dark-grapes", "orange-wedge", "lemon-wheel"],
+    pl: "Dekoracje",
+    en: "Garnishes",
+    images: [
+      "green-grapes",
+      "lemon-twist",
+      "orange-peel",
+      "dark-grapes",
+      "orange-wedge",
+      "lemon-wheel",
+    ],
   },
   { pl: "Alkohole bazowe", en: "Base spirits", image: "spirits" },
   { pl: "Likiery i wina", en: "Liqueurs and wines", image: "liqueurs" },
   {
-    pl: "Akcesoria barmańskie", en: "Bar tools",
+    pl: "Akcesoria barmańskie",
+    en: "Bar tools",
     images: ["jigger", "shaker", "hawthorne", "fine-strainer", "muddler", "bar-spoon"],
   },
   { pl: "Szkło i lód", en: "Glassware and ice", images: ["rocks", "highball", "coupe", "wine"] },
 ];
 
-for (const [language, guides] of [["pl", polish], ["en", english]]) {
+for (const [language, guides] of [
+  ["pl", polish],
+  ["en", english],
+]) {
   test(`bar guides contain five sections and 24 named entries with text (${language})`, () => {
-    assert.deepEqual(Object.keys(guides), sections.map(section => section[language]));
+    assert.deepEqual(
+      Object.keys(guides),
+      sections.map(section => section[language]),
+    );
     let count = 0;
     for (const section of sections) {
       const title = section[language];

@@ -4,9 +4,7 @@ import polish from "../public/data/recipes.pl.json" with { type: "json" };
 import english from "../public/data/recipes.en.json" with { type: "json" };
 
 const recipeCount = 55;
-const textFields = [
-  "name", "category", "ingredients", "method", "taste", "garnish", "image",
-];
+const textFields = ["name", "category", "ingredients", "method", "taste", "garnish", "image"];
 
 function indexRecipes(recipes, language) {
   assert.ok(Array.isArray(recipes), `${language} catalogue must be an array`);
@@ -53,7 +51,7 @@ test("checkPairs matches translations in a different order", () => {
 
 test("checkPairs rejects mismatched image keys", () => {
   const changed = structuredClone(english);
-  changed.find((recipe) => recipe.number === 1).image += "-mismatch";
+  changed.find(recipe => recipe.number === 1).image += "-mismatch";
   assert.throws(() => checkPairs(polish, changed), {
     name: "AssertionError",
     message: /^Image mismatch for recipe #1\b/,

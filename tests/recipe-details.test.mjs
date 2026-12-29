@@ -5,7 +5,10 @@ import { labels } from "../public/assets/language.js";
 import polish from "../public/data/recipes.pl.json" with { type: "json" };
 import english from "../public/data/recipes.en.json" with { type: "json" };
 
-for (const [language, recipes] of [["pl", polish], ["en", english]]) {
+for (const [language, recipes] of [
+  ["pl", polish],
+  ["en", english],
+]) {
   const text = labels[language];
 
   test(`recipeDetails preserves quantities and notes for a variant (${language})`, () => {

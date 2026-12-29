@@ -22,7 +22,8 @@ export const labels = {
     ingredients: "Składniki z ilościami",
     method: "Przygotowanie",
     garnish: "Dekoracja",
-    portion: "1 porcja · płyny w ml, winogrona w sztukach. Cytrusy oznaczają sok, agawa to syrop, liczi i brzoskwinia to likiery. Użyj pasteryzowanego białka.",
+    portion:
+      "1 porcja · płyny w ml, winogrona w sztukach. Cytrusy oznaczają sok, agawa to syrop, liczi i brzoskwinia to likiery. Użyj pasteryzowanego białka.",
     close: "Zamknij",
     variant: "* Wariant klasycznego koktajlu",
     author: "Autor",
@@ -52,7 +53,8 @@ export const labels = {
     ingredients: "Ingredients and quantities",
     method: "Method",
     garnish: "Garnish",
-    portion: "One serving · Liquids are measured in ml. Grapes are counted individually. Use pasteurised egg white.",
+    portion:
+      "One serving · Liquids are measured in ml. Grapes are counted individually. Use pasteurised egg white.",
     close: "Close",
     variant: "* A twist on a classic cocktail",
     author: "Author",

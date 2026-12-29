@@ -62,16 +62,16 @@ catalogues are byte-for-byte copies of the files with the same names in the
 archive’s `data/` directory. Each is a JSON array of 55 recipes. Pair them by
 `number` because names and array positions can differ.
 
-| Field | Meaning |
-| --- | --- |
-| `number` | Stable integer identifier shared across languages, initially 1–55. |
-| `name` | Recipe name. A trailing `*` marks a variation on a classic. |
-| `category` | Localized category label. |
+| Field         | Meaning                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| `number`      | Stable integer identifier shared across languages, initially 1–55.                                |
+| `name`        | Recipe name. A trailing `*` marks a variation on a classic.                                       |
+| `category`    | Localized category label.                                                                         |
 | `ingredients` | Display text, usually separated by middle dots (`·`). Liquids default to millilitres per serving. |
-| `method` | Preparation instructions, including glassware where supplied. |
-| `taste` | Localized description of the flavor. |
-| `garnish` | Finishing touch for the drink. |
-| `image` | Shared filename stem for `artwork/cocktails/<image>.webp` in the export. |
+| `method`      | Preparation instructions, including glassware where supplied.                                     |
+| `taste`       | Localized description of the flavor.                                                              |
+| `garnish`     | Finishing touch for the drink.                                                                    |
+| `image`       | Shared filename stem for `artwork/cocktails/<image>.webp` in the export.                          |
 
 In both languages, recipes 51–55 use commas between ingredients and supply
 empty strings for `taste` and `garnish`. Keep both fields present.
@@ -215,7 +215,9 @@ adding files. Press Ctrl+C to stop. If port 8000 is busy, run
 
 ### Checks
 
-Run `npm test` locally. The [GitHub Actions workflow](../.github/workflows/checks.yml)
+Run `npm run format:check` to check formatting with Prettier. Recipe and guide
+data under `public/data/` stays unchanged by formatting. Run `npm test` locally.
+The [GitHub Actions workflow](../.github/workflows/checks.yml)
 runs the same command on Node.js 24 for pushes and pull requests. It has
 read-only access to repository contents and no deployment steps.
 The preview test briefly opens a local port to check the page, assets and
@@ -254,11 +256,11 @@ Controls, focus outlines, image frames and the quiz panel share the 12px
 
 The current scope is complete in Polish and English.
 
-| Area | Coverage |
-| --- | --- |
-| [Catalogue](#content) | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters |
-| [Quiz](#quiz-content) | 10 questions, four outcomes and access to the winning recipe regardless of filters |
-| [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors |
+| Area                            | Coverage                                                                             |
+| ------------------------------- | ------------------------------------------------------------------------------------ |
+| [Catalogue](#content)           | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters |
+| [Quiz](#quiz-content)           | 10 questions, four outcomes and access to the winning recipe regardless of filters   |
+| [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                            |
 
 Personal recipes remain deferred. Deployment stays disabled.
 
