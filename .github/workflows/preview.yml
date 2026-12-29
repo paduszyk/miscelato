@@ -60,6 +60,11 @@ jobs:
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Link the deployed commit in the footer
+        if: steps.current.outputs.deploy == 'true'
+        run: |
+          sha="$PR_HEAD_SHA"
+          sed -i "s|<!-- deployed-commit -->|<a href='https://github.com/$GITHUB_REPOSITORY/commit/$sha'><code>${sha:0:8}</code></a>|" public/index.html
       - name: Deploy preview
         id: deployment
         if: steps.current.outputs.deploy == 'true'

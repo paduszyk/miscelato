@@ -466,11 +466,25 @@ footer a:focus-visible {
   stroke-width: 3;
 }
 
-.credits a {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+.repository {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
+  column-gap: 1rem;
+  font-size: 0.9375rem;
+}
+
+.repository a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.repository code {
+  color: #ffb6ab;
 }
 
 a {

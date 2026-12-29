@@ -30,6 +30,10 @@ jobs:
           persist-credentials: false
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Link the deployed commit in the footer
+        run: |
+          sha="$GITHUB_SHA"
+          sed -i "s|<!-- deployed-commit -->|<a href='https://github.com/$GITHUB_REPOSITORY/commit/$sha'><code>${sha:0:8}</code></a>|" public/index.html
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4
         with:
