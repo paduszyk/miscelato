@@ -78,7 +78,8 @@ The [Italian catalogue](../public/data/recipes.it.json),
 [quiz](../public/data/quiz.it.json) and [guide](../public/data/guides.it.json)
 are translations of the English content. Italian uses the English cocktail
 names, quantities, units and serving guidance. The original export contains
-only Polish and English.
+only Polish and English. Use **Whisky** for the generic Italian base and
+keep **Whiskey** in cocktail names and specific spirit designations.
 
 In all three languages, recipes 51–55 use commas between ingredients and supply
 empty strings for `taste` and `garnish`. Keep both fields present.

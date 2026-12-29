@@ -102,9 +102,9 @@
   {
     "number": 11,
     "name": "Bitter Sidecar*",
-    "category": "Cognac e whiskey",
+    "category": "Cognac e whisky",
     "ingredients": "45 cognac · 20 aperitivo · 20 succo di limone · 10 succo d’arancia · 5 sciroppo d’agave",
-    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whiskey in un bicchiere rocks con ghiaccio.",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whisky in un bicchiere rocks con ghiaccio.",
     "taste": "arancia amara",
     "garnish": "Scorza d’arancia",
     "image": "sidecar"
@@ -112,9 +112,9 @@
   {
     "number": 12,
     "name": "Peach Sidecar*",
-    "category": "Cognac e whiskey",
+    "category": "Cognac e whisky",
     "ingredients": "45 cognac · 20 liquore alla pesca · 20 succo di limone",
-    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whiskey in un bicchiere rocks con ghiaccio.",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whisky in un bicchiere rocks con ghiaccio.",
     "taste": "vellutato",
     "garnish": "Scorza d’arancia",
     "image": "gimlet"
@@ -122,9 +122,9 @@
   {
     "number": 13,
     "name": "Whiskey Sour*",
-    "category": "Cognac e whiskey",
-    "ingredients": "50 whiskey · 25 succo di limone · 10 sciroppo d’agave",
-    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whiskey in un bicchiere rocks con ghiaccio.",
+    "category": "Cognac e whisky",
+    "ingredients": "50 whisky · 25 succo di limone · 10 sciroppo d’agave",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whisky in un bicchiere rocks con ghiaccio.",
     "taste": "acidulo",
     "garnish": "Uva nera",
     "image": "whiskey-sour"
@@ -132,9 +132,9 @@
   {
     "number": 14,
     "name": "Peach Whiskey Sour",
-    "category": "Cognac e whiskey",
-    "ingredients": "45 whiskey · 20 liquore alla pesca · 20 succo di limone · 5 sciroppo d’agave",
-    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whiskey in un bicchiere rocks con ghiaccio.",
+    "category": "Cognac e whisky",
+    "ingredients": "45 whisky · 20 liquore alla pesca · 20 succo di limone · 5 sciroppo d’agave",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whisky in un bicchiere rocks con ghiaccio.",
     "taste": "pesca",
     "garnish": "Mezza fetta d’arancia",
     "image": "orchard"
@@ -142,9 +142,9 @@
   {
     "number": 15,
     "name": "Bitter Gold",
-    "category": "Cognac e whiskey",
-    "ingredients": "40 whiskey · 25 aperitivo · 20 succo di limone · 5 sciroppo d’agave",
-    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whiskey in un bicchiere rocks con ghiaccio.",
+    "category": "Cognac e whisky",
+    "ingredients": "40 whisky · 25 aperitivo · 20 succo di limone · 5 sciroppo d’agave",
+    "method": "Shakera con ghiaccio per 12 secondi. Filtra i cocktail al cognac in una coppetta da cocktail fredda e quelli al whisky in un bicchiere rocks con ghiaccio.",
     "taste": "secco",
     "garnish": "Scorza d’arancia",
     "image": "bitter-gold"
@@ -323,7 +323,7 @@
     "number": 33,
     "name": "Grape Whiskey Smash",
     "category": "Cocktail all’uva",
-    "ingredients": "40 whiskey · 15 aperitivo · 20 succo di limone · 5 sciroppo d’agave · 6 acini d’uva",
+    "ingredients": "40 whisky · 15 aperitivo · 20 succo di limone · 5 sciroppo d’agave · 6 acini d’uva",
     "method": "Pesta leggermente gli acini d’uva. Aggiungi gli altri ingredienti e il ghiaccio, poi shakera per 12 secondi. Filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
     "taste": "leggermente acidulo",
     "garnish": "Mezza fetta d’arancia",
@@ -353,7 +353,7 @@
     "number": 36,
     "name": "New York Sour",
     "category": "Sour con schiuma",
-    "ingredients": "50 whiskey · 25 succo di limone · 15 sciroppo di zucchero · 15 albume · 20 vino rosso secco",
+    "ingredients": "50 whisky · 25 succo di limone · 15 sciroppo di zucchero · 15 albume · 20 vino rosso secco",
     "method": "Tieni da parte il vino. Shakera gli altri ingredienti per 10 secondi senza ghiaccio, poi per 12 secondi con ghiaccio. Filtra in un bicchiere rocks con ghiaccio. Versa lentamente il vino sul dorso di un cucchiaio. Non mescolare. L’albume è facoltativo.",
     "taste": "finale vinoso",
     "garnish": "Mezza fetta d’arancia",
@@ -383,7 +383,7 @@
     "number": 39,
     "name": "Amaretto Sour",
     "category": "Sour con schiuma",
-    "ingredients": "45 amaretto · 20 whiskey · 25 succo di limone · 15 albume",
+    "ingredients": "45 amaretto · 20 whisky · 25 succo di limone · 15 albume",
     "method": "Shakera per 10 secondi senza ghiaccio, poi per 12 secondi con ghiaccio. Filtra in un bicchiere rocks con ghiaccio. L’albume è facoltativo.",
     "taste": "mandorla",
     "garnish": "Uva nera",
@@ -533,8 +533,8 @@
     "number": 54,
     "name": "Whiskey Smash",
     "category": "Basilico e menta",
-    "ingredients": "50 ml di whiskey, mezzo limone a pezzi, 15 ml di sciroppo di zucchero, 6 foglie di menta",
-    "method": "Pesta il limone nello shaker. Aggiungi menta, whiskey, sciroppo e ghiaccio. Shakera e filtra in un bicchiere rocks con ghiaccio fresco.",
+    "ingredients": "50 ml di whisky, mezzo limone a pezzi, 15 ml di sciroppo di zucchero, 6 foglie di menta",
+    "method": "Pesta il limone nello shaker. Aggiungi menta, whisky, sciroppo e ghiaccio. Shakera e filtra in un bicchiere rocks con ghiaccio fresco.",
     "taste": "",
     "garnish": "",
     "image": "whiskey-smash"
