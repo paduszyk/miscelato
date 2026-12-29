@@ -12,7 +12,8 @@ const ageGateConfirm = ageGate.querySelector("#age-gate-confirm");
 const ageGateDecline = ageGate.querySelector("#age-gate-decline");
 const ageGateFeedback = ageGate.querySelector("#age-gate-feedback");
 const ageCookie = "miscelato.ageConfirmed";
-const cookiePanels = document.querySelectorAll(".cookie-info");
+const cookiePanel = document.querySelector("#age-gate .cookie-info");
+const cookieNotice = document.querySelector(".cookie-notice");
 
 const menu = document.querySelector("main");
 const guide = document.querySelector("#guide");
@@ -360,11 +361,10 @@ function setLanguage(language) {
   document.querySelector(".alcohol-warning").setAttribute("aria-label", text.alcoholWarning);
   document.querySelector("#age-gate-title").textContent = text.ageTitle;
   document.querySelector("#age-gate-message").textContent = text.ageMessage;
-  for (const panel of cookiePanels) {
-    panel.querySelector("summary").textContent = text.cookieTitle;
-    panel.querySelector("p").textContent = text.cookieInfo;
-    panel.hidden = false;
-  }
+  cookiePanel.querySelector("summary").textContent = text.cookieTitle;
+  cookiePanel.querySelector("p").textContent = text.cookieInfo;
+  cookieNotice.textContent = text.cookieInfo;
+  cookieNotice.hidden = false;
   ageGateConfirm.textContent = text.ageConfirm;
   ageGateDecline.textContent = text.ageDecline;
   ageGateLanguages.setAttribute("aria-label", text.language);
