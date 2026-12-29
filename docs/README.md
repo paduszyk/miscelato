@@ -23,8 +23,8 @@ The Pages and Vercel preview workflows replace the `<!-- deployed-commit -->`
 marker with an eight-character commit link below the repository name. A branch
 icon appears beside the commit hash. The GitHub logo is centered vertically
 beside both links. Local previews omit the commit link.
-Each entry shows its number, name and taste when supplied. Use **PL**, **EN** or
-**IT** to change languages. The current catalogue stays visible while the
+Each entry shows its number, name and taste when supplied. Use the flags to
+change languages. Hover over a flag to see the language name. The current catalogue stays visible while the
 translation loads. Miscelato keeps expanded recipes open by number and
 restores the viewport position of a visible open recipe. It saves your
 language choice in local storage under
@@ -290,7 +290,7 @@ localized labels and tag lists, and enforce the documented flavor exceptions.
 Follow [AGENTS.md](../AGENTS.md) for the one-commit workflow. Run
 `node --check public/assets/app.js` to check the entry script. Check visible
 changes at narrow and wide widths in Polish, English and Italian. Open recipe 33
-mid-list and switch PL → EN → IT → PL. Check that the recipe stays expanded
+mid-list and switch Polish → English → Italian → Polish. Check that the recipe stays expanded
 at the same viewport position, including while a delayed translation loads.
 Repeat with the keyboard and reload to verify the saved language. Simulate
 a delayed initial response, an empty array and an HTTP error to check
@@ -328,11 +328,11 @@ with a fresh page in Polish and no filters.
    choose the first answer to reach question 2. Check that the progress bar
    advances from 1/12 to 2/12 alongside the question count.
 2. Open **Przewodnik**, select **Akcesoria barmańskie** and switch to
-   **EN**. Confirm that **Bar tools** remains selected.
+   **English**. Confirm that **Bar tools** remains selected.
 3. Press Escape. Check that the quiz is on question 2 and the search still
    shows `Enzoni` with four matches.
 4. Reopen **Bar guide**, check that **Bar tools** is selected and switch
-   to **PL**. Return to the menu and check the same question and search.
+   to **Polish**. Return to the menu and check the same question and search.
 5. Check that the bar still shows 2/12. Go back one question and confirm
    it returns to 1/12. Finish the quiz and check that the bar fills on
    question 12, disappears on the result and resets to 1/12 on retry.

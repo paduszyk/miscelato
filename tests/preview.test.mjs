@@ -17,8 +17,17 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.match(html, /<filter id="garnish-paper"/);
   assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./assets/favicon.svg"'));
   assert.deepEqual(
-    Array.from(html.matchAll(/<button lang="(\w+)"/g), match => match[1]),
-    ["pl", "en", "it"],
+    Array.from(
+      html.matchAll(
+        /<button\s+lang="(\w+)"\s+aria-label="([^"]+)"\s+title="\2"[^>]*>\s*(\S+)\s*<\/button>/g,
+      ),
+      match => match.slice(1),
+    ),
+    [
+      ["pl", "Polski", "🇵🇱"],
+      ["en", "English", "🇬🇧"],
+      ["it", "Italiano", "🇮🇹"],
+    ],
   );
   const footer = html.match(/<footer>(.*?)<\/footer>/s)[1];
   const warning = footer.match(

@@ -589,8 +589,22 @@ nav button {
   text-decoration: none;
 }
 
-nav button[aria-pressed="true"],
-nav button:hover {
+nav button[lang] {
+  position: relative;
+  font-size: 1.3125rem;
+  letter-spacing: normal;
+}
+
+nav button[aria-pressed="true"]::after,
+nav button[lang]:hover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.5625rem 0.3125rem;
+  height: 2px;
+  background: currentColor;
+}
+
+#guide-toggle:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;
