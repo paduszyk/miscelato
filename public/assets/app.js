@@ -98,6 +98,12 @@ function configureQuiz(recipes, language, signal) {
       panel.append(heading, image, description, show, body, actions);
     } else {
       const progress = element("small", `${text.question} ${step.number} / ${roundLength}`);
+      const bar = document.createElement("progress");
+      bar.max = roundLength;
+      bar.value = step.number;
+      // The focused heading already announces the same count.
+      bar.setAttribute("aria-hidden", "true");
+      progress.append(bar);
       heading.prepend(progress);
       const choices = document.createElement("div");
       choices.className = "choices";

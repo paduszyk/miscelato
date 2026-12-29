@@ -314,10 +314,14 @@ Use the [local preview](#local-preview) at narrow and wide widths. Start
 with a fresh page in Polish and no filters.
 
 1. Search for `Enzoni`. Confirm that four recipes match. Open the quiz and
-   choose the first answer to reach question 2.
+   choose the first answer to reach question 2. Check that the progress bar
+   advances from 1/12 to 2/12 alongside the question count.
 2. Open **Przewodnik**, select **Akcesoria barmańskie** and switch to
    **EN**. Confirm that **Bar tools** remains selected.
 3. Press Escape. Check that the quiz is on question 2 and the search still
    shows `Enzoni` with four matches.
 4. Reopen **Bar guide**, check that **Bar tools** is selected and switch
    to **PL**. Return to the menu and check the same question and search.
+5. Check that the bar still shows 2/12. Go back one question and confirm
+   it returns to 1/12. Finish the quiz and check that the bar fills on
+   question 12, disappears on the result and resets to 1/12 on retry.
