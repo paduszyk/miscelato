@@ -5,6 +5,16 @@ import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./l
 import { quizStep } from "./quiz.js";
 
 const navigation = document.querySelector("nav");
+const languages = navigation.querySelector('[role="group"]');
+const menu = document.querySelector("main");
+const guide = document.querySelector("#guide");
+const guideToggle = document.querySelector("#guide-toggle");
+const topics = guide.querySelector("#topics");
+const topic = guide.querySelector("h2");
+const guideBack = guide.querySelector(":scope > button");
+let topicIndex = 0;
+let guideRequest;
+let menuScroll = 0;
 const search = document.querySelector("search");
 const query = search.querySelector("input");
 const skipFilters = search.querySelector("#skip-filters");
@@ -194,15 +204,91 @@ function renderCategory(category, recipes, text) {
   return section;
 }
 
+function updateHeading(text) {
+  const title = guide.hidden ? text.menu : text.guide;
+  document.title = `Miscelato — ${title}`;
+  document.querySelector("header p").textContent = title;
+  guideToggle.textContent = guide.hidden ? text.guide : text.backToMenu;
+  guideToggle.setAttribute("aria-expanded", String(!guide.hidden));
+}
+
+async function loadGuide(language) {
+  guideRequest?.abort();
+  guideRequest = new AbortController();
+  const { signal } = guideRequest;
+  const text = labels[language];
+  const message = guide.querySelector('[role="status"]');
+  const section = guide.querySelector("section");
+  const list = guide.querySelector("dl");
+  guideBack.textContent = text.backToMenu;
+  topics.setAttribute("aria-label", text.guide);
+  topics.replaceChildren();
+  section.hidden = true;
+  message.textContent = text.loading;
+  try {
+    const data = await loadData(`./data/guides.${language}.json`, signal);
+    if (signal.aborted) return;
+    const sections = Object.entries(data);
+    function select(index) {
+      topicIndex = index;
+      const [title, { entries }] = sections[index];
+      topic.textContent = title;
+      list.replaceChildren();
+      for (const [name, entry] of Object.entries(entries)) {
+        const row = document.createElement("div");
+        row.append(element("dt", name), element("dd", entry.text));
+        list.append(row);
+      }
+      Array.from(topics.children).forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i === index));
+      });
+    }
+    sections.forEach(([title], index) => {
+      const button = element("button", title);
+      button.onclick = () => {
+        select(index);
+        topic.focus();
+      };
+      topics.append(button);
+    });
+    select(topicIndex);
+    message.textContent = "";
+    section.hidden = false;
+  } catch {
+    if (signal.aborted) return;
+    const retry = element("button", text.retry);
+    retry.onclick = () => loadGuide(language);
+    message.replaceChildren(text.guideError + " ", retry);
+  }
+}
+
+function toggleGuide() {
+  const language = document.documentElement.lang;
+  const opening = guide.hidden;
+  if (opening) menuScroll = window.scrollY;
+  guide.hidden = !opening;
+  menu.hidden = opening;
+  document.querySelector("footer").hidden = opening;
+  updateHeading(labels[language]);
+  if (opening) loadGuide(language);
+  else guideRequest?.abort();
+  guideToggle.focus({ preventScroll: true });
+  window.scrollTo(0, opening ? 0 : menuScroll);
+}
+
+guideToggle.onclick = guideBack.onclick = toggleGuide;
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !guide.hidden) toggleGuide();
+});
+
 function setLanguage(language) {
   const text = labels[language];
   document.documentElement.lang = language;
-  document.title = `Miscelato — ${text.menu}`;
-  navigation.setAttribute("aria-label", text.language);
-  for (const button of navigation.querySelectorAll("button")) {
+  updateHeading(text);
+  languages.setAttribute("aria-label", text.language);
+  for (const button of languages.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.lang === language));
   }
-  document.querySelector("header p").textContent = text.menu;
   query.setAttribute("aria-label", text.search);
   query.placeholder = text.placeholder;
   skipFilters.textContent = text.skipFilters;
@@ -365,11 +451,12 @@ for (const panel of search.querySelectorAll("details")) {
   });
 }
 
-for (const button of navigation.querySelectorAll("button")) {
+for (const button of languages.querySelectorAll("button")) {
   button.addEventListener("click", () => {
     if (button.lang === document.documentElement.lang) return;
     rememberLanguage(window, button.lang);
     loadCatalogue(button.lang);
+    if (!guide.hidden) loadGuide(button.lang);
   });
 }
 navigation.hidden = false;

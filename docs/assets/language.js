@@ -2,6 +2,8 @@ export const labels = {
   pl: {
     language: "Język",
     menu: "Karta drinków",
+    guide: "Przewodnik",
+    guideError: "Nie udało się wczytać przewodnika.",
     quiz: "Quiz · 10 pytań",
     backToMenu: "Wróć do karty",
     question: "Pytanie",
@@ -28,6 +30,8 @@ export const labels = {
   en: {
     language: "Language",
     menu: "Cocktail menu",
+    guide: "Bar guide",
+    guideError: "Could not load the bar guide.",
     quiz: "Quiz · 10 questions",
     backToMenu: "Back to menu",
     question: "Question",

@@ -350,7 +350,7 @@ details button {
   padding: 0;
 }
 
-footer {
+footer:not([hidden]) {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -415,7 +415,7 @@ nav:not([hidden]) {
   top: 0;
   z-index: 1;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   background: #fcf7ed;
   margin-top: -1.5rem;
 }
@@ -442,6 +442,61 @@ nav button[aria-pressed="true"], nav button:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;
+}
+
+#topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+#topics button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  text-decoration: none;
+  scroll-margin-top: 3.25rem;
+}
+
+#topics button:hover {
+  border-color: var(--wine);
+}
+
+#topics button[aria-pressed="true"] {
+  background: var(--wine);
+  color: white;
+}
+
+#topic {
+  scroll-margin-top: 4rem;
+  outline-offset: 0.4rem;
+  outline-color: var(--wine);
+}
+
+#guide dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  column-gap: 3rem;
+  line-height: 1.55;
+}
+
+#guide dl div {
+  padding: 1.25rem 0;
+  border-bottom: 1px dotted var(--rule);
+}
+
+#guide dt {
+  margin: 0 0 0.5rem;
+  font: normal 1.45rem/1.2 Georgia, serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+#guide > button {
+  display: block;
+  margin: auto;
 }
 
 #quiz {

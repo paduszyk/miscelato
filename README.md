@@ -128,6 +128,11 @@ result. Run `node --test tests/quiz-scoring.test.mjs` to check scoring.
 
 ### Bar guide content
 
+Choose **Bar guide** in the top navigation, then select a topic to read
+its entries. Switching languages keeps the same topic. Press Escape or
+choose **Back to menu** at the top or bottom to return to the catalogue.
+Your search, filter selections and quiz progress stay in place.
+
 The [Polish](docs/data/guides.pl.json) and [English](docs/data/guides.en.json)
 files are unchanged copies of `reference/guides.pl.json` and
 `reference/guides.en.json` from the export. Each file uses localized section
@@ -206,7 +211,6 @@ steps are proposals for review, each with its own tests and documentation.
 ### Bar guides
 
 1. Complete. Import and validate both [bar guide files](#bar-guide-content).
-2. Add bilingual guide navigation and text with a return to the catalogue.
-   Preserve the current section when switching languages.
+2. Complete. Add bilingual guide navigation, text and a return to the catalogue.
 3. Import only the referenced guide watercolors. Verify their mappings
    and check that each illustration fits without cropping.
