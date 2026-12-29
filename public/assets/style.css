@@ -36,16 +36,8 @@ body {
 }
 
 #brand svg {
-  grid-row: span 2;
   width: auto;
   height: 3.625rem;
-}
-
-#brand p {
-  margin-top: 0.25rem;
-  font: 600 0.625rem/1.4 system-ui, sans-serif;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 h1,

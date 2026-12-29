@@ -235,11 +235,10 @@ function renderCategory(category, recipes, text) {
   return section;
 }
 
-/** Update the document title and header for the active view and language. */
-function updateHeading(text) {
+/** Update the document title and guide button for the active view and language. */
+function updateViewLabels(text) {
   const title = guide.hidden ? text.menu : text.guide;
   document.title = `Miscelato — ${title}`;
-  document.querySelector("#brand p").textContent = title;
   guideToggle.textContent = guide.hidden ? text.guide : text.backToMenu;
   guideToggle.setAttribute("aria-expanded", String(!guide.hidden));
 }
@@ -322,7 +321,7 @@ function toggleGuide() {
   guide.hidden = !opening;
   menu.hidden = opening;
   searchBar.hidden = quizToggle.hidden = opening || quizSection.hidden;
-  updateHeading(labels[language]);
+  updateViewLabels(labels[language]);
   if (opening) loadGuide(requestedLanguage);
   else guideRequest?.abort();
   guideToggle.focus({ preventScroll: true });
@@ -339,7 +338,7 @@ document.addEventListener("keydown", event => {
 function setLanguage(language) {
   const text = labels[language];
   document.documentElement.lang = language;
-  updateHeading(text);
+  updateViewLabels(text);
   languages.setAttribute("aria-label", text.language);
   for (const button of languages.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.lang === language));
