@@ -1,0 +1,112 @@
+{
+  "Garnishes": {
+    "entries": {
+      "Green grapes": {
+        "image": "green-grapes",
+        "text": "Thread three grapes onto a long cocktail pick. Rest it across the rim just above the ice."
+      },
+      "Lemon twist": {
+        "image": "lemon-twist",
+        "text": "Cut a narrow strip of zest. Wrap it around the handle of a spoon, slide it off and drape it over the rim."
+      },
+      "Orange peel": {
+        "image": "orange-peel",
+        "text": "Cut a wide strip of peel, avoiding the white pith. Twist it over the drink to release the oils, then lay it on the ice."
+      },
+      "Dark grapes": {
+        "image": "dark-grapes",
+        "text": "Thread two dark grapes onto a pick and lay it across the glass. Green grapes work too."
+      },
+      "Orange half-wheel": {
+        "image": "orange-wedge",
+        "text": "Halve a thin orange slice. Cut a small slit in the middle of the straight edge and slip it onto the rim."
+      },
+      "Lemon wheel": {
+        "image": "lemon-wheel",
+        "text": "Slice a lemon thinly and remove the seeds. Lay one slice flat on the ice cubes."
+      }
+    }
+  },
+  "Base spirits": {
+    "image": "spirits",
+    "entries": {
+      "Gin and vodka": {
+        "text": "Juniper leads in gin, and lime brings it out in a Gimlet. Vodka has a lighter aroma, so the floral notes of lychee stand out in a Lychee Martini."
+      },
+      "Rum": {
+        "text": "Choose a light white rum for a Daiquiri. For notes of vanilla and caramel, try barrel-aged rum. Its aroma pairs well with coconut."
+      },
+      "Whiskey": {
+        "text": "Bourbon often smells of vanilla and caramel. Rye whiskey brings a peppery note. A fruity red wine complements either in a New York Sour."
+      },
+      "Cognac and pisco": {
+        "text": "Both spirits come from grapes. Oak ageing gives cognac its spicy notes. For a Pisco Sour, choose a pisco with a distinct fresh fruit aroma."
+      }
+    }
+  },
+  "Liqueurs and wines": {
+    "image": "liqueurs",
+    "entries": {
+      "Aperol and Campari": {
+        "text": "Aperol is mildly bitter with a sweet orange flavour. Campari is more intense. For an Aperol Enzoni, leave out the syrup at first and sweeten to taste."
+      },
+      "Triple sec, limoncello and amaretto": {
+        "text": "Triple sec smells of orange peel, limoncello of lemons and amaretto of almonds. A drier triple sec brings out the cognac in a Sidecar."
+      },
+      "Fruit liqueurs": {
+        "text": "Passoã adds passion fruit and Malibu adds coconut. Lychee liqueur has a floral aroma, while peach usually tastes juicier. When combining two liqueurs, taste before adding syrup."
+      },
+      "Prosecco and red wine": {
+        "text": "Use chilled brut prosecco for a spritz. A fruity dry red works well in a New York Sour. Pour it slowly over a spoon to keep the layers separate."
+      }
+    }
+  },
+  "Bar tools": {
+    "entries": {
+      "Jigger": {
+        "image": "jigger",
+        "text": "Check the capacity of both ends and the markings inside. Hold it upright over the shaker. A 5 ml measuring spoon works well for small amounts of syrup."
+      },
+      "Shaker": {
+        "image": "shaker",
+        "text": "A three-piece shaker has a strainer in the lid. A Boston shaker has two cups and needs a separate strainer. Hold both parts firmly when shaking with ice."
+      },
+      "Hawthorne strainer": {
+        "image": "hawthorne",
+        "text": "Set it on the open shaker with the spring facing inwards. Hold it with a finger as you pour. The spring catches ice cubes and larger pieces of fruit."
+      },
+      "Fine strainer": {
+        "image": "fine-strainer",
+        "text": "Hold it just above the glass and pour through both the shaker strainer and the fine mesh. This second step catches ice chips and small pieces of basil in a Gin Basil Smash."
+      },
+      "Muddler": {
+        "image": "muddler",
+        "text": "Use the flat end to crush grapes or lemon pieces in the shaker. Mint needs only a few gentle presses to release its aroma."
+      },
+      "Bar spoon": {
+        "image": "bar-spoon",
+        "text": "The long handle reaches the bottom of a highball glass. Stir along the inside wall to avoid splashes. Pour wine slowly over the back of the spoon for a New York Sour."
+      }
+    }
+  },
+  "Glassware and ice": {
+    "entries": {
+      "Rocks glass": {
+        "image": "rocks",
+        "text": "This wide glass accommodates a large ice cube. Use it for a Whiskey Sour or Enzoni. Strain the shaken drink over fresh ice to control dilution."
+      },
+      "Highball glass": {
+        "image": "highball",
+        "text": "A tall glass leaves room for juice and plenty of ice. For a Malibu Sunrise, add grenadine last. It sinks to form a red band beneath the orange layer."
+      },
+      "Coupe": {
+        "image": "coupe",
+        "text": "The shallow, wide bowl shows off the surface of the drink. Before serving a Gimlet or Sidecar, fill the coupe with ice and empty it just before pouring."
+      },
+      "Wine glass and flute": {
+        "image": "wine",
+        "text": "A spritz needs a large bowl for ice and an orange slice. Serve a Bellini in a narrow flute without ice. Pour chilled wine slowly. Never shake carbonated ingredients."
+      }
+    }
+  }
+}

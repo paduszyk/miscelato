@@ -1,0 +1,112 @@
+{
+  "Dekoracje": {
+    "entries": {
+      "Zielone winogrona": {
+        "image": "green-grapes",
+        "text": "Nabij trzy winogrona na długi patyczek. Oprzyj go na brzegach szklanki, tuż nad lodem."
+      },
+      "Spirala z cytryny": {
+        "image": "lemon-twist",
+        "text": "Wytnij wąski pasek skórki. Owiń go wokół trzonka łyżeczki, zsuń i zawieś na brzegu kieliszka."
+      },
+      "Skórka pomarańczy": {
+        "image": "orange-peel",
+        "text": "Zetnij szeroki pasek skórki bez białej części. Skręć go nad drinkiem, żeby uwolnić olejki, i połóż na lodzie."
+      },
+      "Ciemne winogrona": {
+        "image": "dark-grapes",
+        "text": "Nabij dwa ciemne winogrona na patyczek. Ułóż go w poprzek kieliszka. Jasne winogrona też się sprawdzą."
+      },
+      "Półplaster pomarańczy": {
+        "image": "orange-wedge",
+        "text": "Przekrój cienki plaster na pół. Natnij go od środka prostej krawędzi i nasuń na brzeg szklanki."
+      },
+      "Plaster cytryny": {
+        "image": "lemon-wheel",
+        "text": "Pokrój cytrynę w cienkie plastry. Usuń pestki i połóż jeden plaster płasko na kostkach lodu."
+      }
+    }
+  },
+  "Alkohole bazowe": {
+    "image": "spirits",
+    "entries": {
+      "Gin i wódka": {
+        "text": "W ginie na pierwszy plan wysuwa się jałowiec. W Gimlecie podkreśla go limonka. Wódka jest łagodniejsza aromatycznie, więc w Lychee Martini łatwiej wyczuć kwiatowy zapach liczi."
+      },
+      "Rum": {
+        "text": "Do Daiquiri wybierz lekki biały rum. Jeśli wolisz nuty wanilii i karmelu, spróbuj rumu dojrzewającego w beczce. Jego aromat dobrze współgra z kokosem."
+      },
+      "Whiskey": {
+        "text": "Bourbon często pachnie wanilią i karmelem. Żytnia whiskey wnosi więcej pieprznych nut. W New York Sour owocowe czerwone wino dobrze łączy się z obiema wersjami."
+      },
+      "Koniak i pisco": {
+        "text": "Oba destylaty powstają z winogron. Koniak dojrzewa w dębie, który dodaje mu nut korzennych. W Pisco Sour warto sięgnąć po pisco o wyraźnym aromacie świeżych owoców."
+      }
+    }
+  },
+  "Likiery i wina": {
+    "image": "liqueurs",
+    "entries": {
+      "Aperol i Campari": {
+        "text": "Aperol ma łagodniejszą goryczkę i słodki, pomarańczowy smak. Campari jest intensywniejsze. W Enzoni z Aperolem zacznij bez syropu i dosłódź po spróbowaniu."
+      },
+      "Triple sec, limoncello i amaretto": {
+        "text": "Triple sec pachnie skórką pomarańczy, limoncello cytryną, a amaretto migdałami. Do Sidecara wybierz wytrawniejszy triple sec, który podkreśli aromat koniaku."
+      },
+      "Likiery owocowe": {
+        "text": "Passoã wnosi smak marakui, Malibu kokosa. Likier liczi jest kwiatowy, brzoskwiniowy zwykle bardziej soczysty. Przy łączeniu dwóch likierów dodaj syrop dopiero po spróbowaniu."
+      },
+      "Prosecco i czerwone wino": {
+        "text": "Do spritzów pasuje schłodzone prosecco brut. W New York Sour sprawdzi się owocowe czerwone wino wytrawne. Wlej je powoli po łyżeczce, aby zachować dwie warstwy."
+      }
+    }
+  },
+  "Akcesoria barmańskie": {
+    "entries": {
+      "Miarka barmańska • jigger": {
+        "image": "jigger",
+        "text": "Sprawdź pojemność obu stron miarki i wewnętrzne podziałki. Trzymaj ją pionowo nad shakerem. Małe ilości syropu możesz odmierzyć łyżeczką miarową o pojemności 5 ml."
+      },
+      "Shaker": {
+        "image": "shaker",
+        "text": "Model trzyczęściowy ma sitko w pokrywie. Shaker bostoński składa się z dwóch kubków i wymaga osobnego sitka. Wstrząsaj z lodem, przytrzymując obie części."
+      },
+      "Sitko ze sprężyną • Hawthorne": {
+        "image": "hawthorne",
+        "text": "Oprzyj sitko na otwartym shakerze, sprężyną do środka. Przytrzymaj je palcem podczas przelewania. Sprężyna zatrzyma kostki lodu i większe kawałki owoców."
+      },
+      "Drobne sitko • fine strainer": {
+        "image": "fine-strainer",
+        "text": "Trzymaj je tuż nad kieliszkiem. Przelej przez nie koktajl odcedzony przez sitko ze sprężyną lub sitko shakera. Ten drugi etap zatrzymuje drobiny lodu i fragmenty ziół w Gin Basil Smash."
+      },
+      "Tłuczek • muddler": {
+        "image": "muddler",
+        "text": "Płaską końcówką rozgnieć winogrona lub kawałki cytryny w shakerze. Z miętą postępuj delikatniej. Wystarczy kilka lekkich naciśnięć, żeby liście oddały aromat."
+      },
+      "Łyżeczka barmańska": {
+        "image": "bar-spoon",
+        "text": "Długi trzonek sięga dna wysokiej szklanki. Mieszaj wzdłuż ścianki, żeby nie rozchlapać drinka. Po wypukłej stronie łyżeczki możesz powoli wlać wino do New York Sour."
+      }
+    }
+  },
+  "Szkło i lód": {
+    "entries": {
+      "Niska szklanka • rocks": {
+        "image": "rocks",
+        "text": "Szeroka szklanka mieści dużą kostkę lodu. Sprawdza się przy Whiskey Sour i Enzoni. Po wstrząśnięciu przecedź drink na świeży lód, aby łatwiej kontrolować rozcieńczenie."
+      },
+      "Wysoka szklanka • highball": {
+        "image": "highball",
+        "text": "Zostawia miejsce na sok i dużo lodu. W Malibu Sunrise grenadynę wlej na końcu. Opadnie na dno i utworzy czerwony pas pod pomarańczową warstwą."
+      },
+      "Kieliszek koktajlowy • coupe": {
+        "image": "coupe",
+        "text": "Płytka, szeroka czasza dobrze eksponuje powierzchnię drinka. Przed podaniem Gimletu lub Sidecara napełnij kieliszek lodem, a tuż przed nalaniem opróżnij go."
+      },
+      "Kieliszek do wina i do prosecco": {
+        "image": "wine",
+        "text": "Spritz potrzebuje dużej czaszy na lód i plaster pomarańczy. Do Bellini wybierz wąski kieliszek bez lodu. Schłodzone wino wlewaj powoli. Gazowanych składników nie wstrząsaj."
+      }
+    }
+  }
+}

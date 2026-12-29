@@ -126,6 +126,21 @@ and localized text as a pair. The most votes win. If outcomes tie for the
 lead, the first answer that voted for any of those leaders decides the
 result. Run `node --test tests/quiz-scoring.test.mjs` to check scoring.
 
+### Bar guide content
+
+The [Polish](docs/data/guides.pl.json) and [English](docs/data/guides.en.json)
+files are unchanged copies of `reference/guides.pl.json` and
+`reference/guides.en.json` from the export. Each file uses localized section
+titles as keys. Within each section, `entries` maps localized names to objects
+with a `text` description. The five sections have the same order in both
+languages and contain 24 entries in total per language.
+
+Base spirits and Liqueurs and wines each share one section illustration.
+Garnishes, Bar tools and Glassware and ice have one illustration per entry.
+Each `image` value names a file under `reference/artwork/guides/` without
+the `.webp` extension. Run `node --test tests/guides.test.mjs` to check
+section order, entry counts, text and the 18 image references per language.
+
 ## Development
 
 The site uses native HTML, CSS, ES modules and JSON under `docs/`, with
@@ -190,9 +205,7 @@ steps are proposals for review, each with its own tests and documentation.
 
 ### Bar guides
 
-1. Check both `reference/guides.*.json` files for matching coverage of
-   five sections and 24 entries per language. Preserve the supplied text
-   and verify image references at both section and entry level.
+1. Complete. Import and validate both [bar guide files](#bar-guide-content).
 2. Add bilingual guide navigation and text with a return to the catalogue.
    Preserve the current section when switching languages.
 3. Import only the referenced guide watercolors. Verify their mappings
