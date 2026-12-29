@@ -4,7 +4,7 @@
 
 Miscelato brings together 59 illustrated cocktail recipes in Polish, English
 and Italian. Each recipe includes ingredient quantities and preparation steps.
-Switch between **PL**, **EN** and **IT** to read the same recipe in another
+Use the flags to read the same recipe in another
 language without losing your place.
 
 ## Find a drink
