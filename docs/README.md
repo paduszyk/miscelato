@@ -30,9 +30,9 @@ months (`Path=/`, `SameSite=Lax`). It is used only to remember the confirmation
 and is not used for tracking. The age gate offers **Polski**, **English** and
 **Italiano** buttons before visitors continue. Visitors who decline remain
 on the gate.
-Expand **About cookies** on the age gate or in the footer to see what the
-cookie saves, how long it lasts and how to remove it in browser settings.
-In the footer, it has its own row below the pictograms and repository link.
+Expand **About cookies** on the age gate to see what the cookie saves, how
+long it lasts and how to remove it in browser settings. The footer always
+shows the same text, dimmed, below the pictograms and repository link.
 
 The variant note and back-to-top link sit below the recipes. The dark footer
 shows three pictograms on the left with a shared, localized warning against
