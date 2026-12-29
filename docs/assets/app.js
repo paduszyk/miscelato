@@ -153,10 +153,11 @@ function renderRecipe(recipe, text) {
   const summary = document.createElement("summary");
   summary.id = `summary-${number}`;
   const heading = document.createElement("h3");
-  const illustration = watercolor(recipe.image, watercolorPath(recipe));
+  heading.append(element("span", String(number).padStart(2, "0")));
+  if (recipe.image) heading.append(watercolor(recipe.image, watercolorPath(recipe)));
   const title = element("span", name);
   if (taste) title.append(element("i", taste));
-  heading.append(element("span", String(number).padStart(2, "0")), illustration, title);
+  heading.append(title);
   summary.append(heading);
 
   const body = recipeBody(recipe, text);
@@ -420,10 +421,12 @@ async function loadCatalogue(language) {
   setLanguage(language);
   status.textContent = text.loading;
   try {
-    const [recipes, filters] = await Promise.all([
+    const [originals, filters, coffee] = await Promise.all([
       loadData(`./data/recipes.${language}.json`, signal),
       loadData("./data/filters.json", signal),
+      loadData("./data/coffee.json", signal),
     ]);
+    const recipes = originals.length ? originals.concat(coffee[language]) : originals;
     const groups = groupRecipes(recipes);
     if (signal.aborted) return;
     if (!groups.size) {

@@ -1,6 +1,6 @@
 # Miscelato
 
-Miscelato lists 55 cocktails in Polish and English, grouped by category.
+Miscelato lists 58 cocktails in Polish and English, grouped by category.
 Each entry shows its number, name and taste when supplied. Use **PL** or
 **EN** to change languages. Miscelato keeps expanded recipes open by number,
 prioritizes a visible open recipe when restoring your place and saves your
@@ -77,6 +77,17 @@ The menu, language label, loading message, recipe labels and notes in
 differs by language. Preserve each version as supplied. The empty state refers to
 the catalogue itself, and the error message offers a retry button.
 
+### Coffee cocktails
+
+[Coffee recipes](docs/data/coffee.json) extend the original catalogue with
+three text-only entries in Polish and English. Choose **Coffee** and
+**Whiskey** together for recipes 56 and 57. The serving note for 57 keeps
+the published US fluid ounces. Descriptions and taste tags are editorial.
+
+- 56 follows the IBA [Irish Coffee](https://iba-world.com/iba-cocktail/irish-coffee/).
+- 57 follows the Four Roses [Bourbon Espresso Martini](https://www.fourrosesbourbon.com/cocktails/bourbon-espresso) with bourbon listed generically.
+- 58 follows the IBA [Espresso Martini](https://iba-world.com/iba-cocktail/espresso-martini/).
+
 ### Alcohol base and flavor
 
 [`filters.json`](docs/data/filters.json) contains editorial metadata for
@@ -99,7 +110,7 @@ give a drink a citrus tag.
 An empty flavor list leaves a recipe available when no flavor is selected.
 Recipes 51–55 lack taste descriptions. The descriptions for 12 (velvety),
 19 (fragrant), 32 (wine), 36 (wine finish) and 39 (almond) remain searchable
-but have no close match among the ten flavor options.
+but have no close match among the eleven flavor options.
 
 ### Quiz content
 
@@ -210,7 +221,7 @@ error for the recipe request to check loading, empty and retry states.
 Check the compact filters with both groups open. Tab to **Gin**, press
 Space and verify that the whole button shows focus and selection without
 a visible checkbox. Select **Citrus**, switch languages and check both
-choices. Reset and confirm all 55 recipes return. At phone widths, check
+choices. Reset and confirm all 58 recipes return. At phone widths, check
 that options wrap without scrolling sideways and remain at least 44px tall.
 
 Check short and tall glasses in thumbnails, expanded recipes, the quiz
@@ -224,7 +235,7 @@ The current scope is complete in Polish and English.
 
 | Area | Coverage |
 | --- | --- |
-| [Catalogue](#content) | 55 recipes, 25 watercolors, text search and combined alcohol base and flavor filters |
+| [Catalogue](#content) | 58 recipes, 25 watercolors, text search and combined alcohol base and flavor filters |
 | [Quiz](#quiz-content) | 10 questions, four outcomes and access to the winning recipe regardless of filters |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors |
 

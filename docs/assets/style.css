@@ -306,8 +306,11 @@ summary:hover, details[open] summary {
   object-fit: contain;
 }
 
-details[open] h3 {
+details[open] h3, :where(#catalogue) h3:not(:has(.watercolor)) {
   grid-template-columns: 2rem 1fr 1.75rem;
+}
+
+details[open] h3 {
   padding-top: 1rem;
 }
 

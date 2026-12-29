@@ -24,6 +24,7 @@
     "floral": { "pl": "Kwiatowy", "en": "Floral" },
     "tropical": { "pl": "Tropikalny", "en": "Tropical" },
     "refreshing": { "pl": "Rześki", "en": "Refreshing" },
+    "coffee": { "pl": "Kawa", "en": "Coffee" },
     "dry": { "pl": "Wytrawny", "en": "Dry" }
   },
   "recipes": {
@@ -81,6 +82,9 @@
     "52": { "bases": ["rum"], "flavors": [] },
     "53": { "bases": ["whiskey"], "flavors": [] },
     "54": { "bases": ["whiskey"], "flavors": [] },
-    "55": { "bases": ["gin"], "flavors": [] }
+    "55": { "bases": ["gin"], "flavors": [] },
+    "56": { "bases": ["whiskey"], "flavors": ["coffee", "sweet"] },
+    "57": { "bases": ["whiskey"], "flavors": ["coffee", "sweet", "bitter"] },
+    "58": { "bases": ["vodka"], "flavors": ["coffee", "sweet", "bitter"] }
   }
 }

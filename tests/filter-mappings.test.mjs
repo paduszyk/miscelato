@@ -4,18 +4,21 @@ import filters from "../docs/data/filters.json" with { type: "json" };
 import polish from "../docs/data/recipes.pl.json" with { type: "json" };
 import english from "../docs/data/recipes.en.json" with { type: "json" };
 
+import coffee from "../docs/data/coffee.json" with { type: "json" };
+import { filterRecipes } from "../docs/assets/catalogue.js";
+
 const options = {
   bases: [
     "gin", "vodka", "rum", "whiskey", "cognac", "pisco", "prosecco", "aperitivo", "liqueur",
   ],
   flavors: [
-    "sweet", "sour", "bitter", "fruity", "citrus", "herbal", "floral", "tropical", "refreshing", "dry",
+    "sweet", "sour", "bitter", "fruity", "citrus", "herbal", "floral", "tropical", "refreshing", "coffee", "dry",
   ],
 };
 
 test("filter mappings cover exactly the recipe numbers in both catalogues", () => {
   const mapped = new Set(Object.keys(filters.recipes));
-  for (const recipes of [polish, english]) {
+  for (const recipes of [polish.concat(coffee.pl), english.concat(coffee.en)]) {
     assert.deepEqual(mapped, new Set(recipes.map(recipe => String(recipe.number))));
   }
 });
@@ -62,4 +65,17 @@ test("Enzoni retains both bases and both parts of its bittersweet flavor", () =>
   const enzoni = filters.recipes[1];
   assert.deepEqual(new Set(enzoni.bases), new Set(["gin", "aperitivo"]));
   assert.deepEqual(new Set(enzoni.flavors), new Set(["sweet", "bitter"]));
+});
+
+test("coffee and whiskey select the same two drinks in both languages", () => {
+  for (const [language, originals] of [["pl", polish], ["en", english]]) {
+    const recipes = originals.concat(coffee[language]);
+    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 58);
+    const matches = bases => filterRecipes(recipes, filters.recipes, "", new Set(bases), new Set(["coffee"]));
+    assert.deepEqual(matches([]).map(recipe => recipe.number), [56, 57, 58]);
+    assert.deepEqual(matches(["whiskey"]).map(recipe => recipe.number), [56, 57]);
+    for (const recipe of matches([])) {
+      assert.ok(recipe.name && recipe.ingredients && recipe.method && recipe.taste);
+    }
+  }
 });

@@ -53,7 +53,7 @@ export function recipeDetails(recipe, text) {
   ];
   if (recipe.garnish) fields.push([text.garnish, recipe.garnish]);
 
-  const notes = [text.portion];
+  const notes = [recipe.portion ?? text.portion];
   if (recipe.name.endsWith("*")) notes.push(text.variant);
   return { fields, notes };
 }

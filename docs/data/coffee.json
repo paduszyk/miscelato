@@ -1,0 +1,62 @@
+{
+  "pl": [
+    {
+      "number": 56,
+      "name": "Irish Coffee",
+      "category": "Koktajle kawowe",
+      "ingredients": "50 ml irlandzkiej whiskey · 120 ml gorącej czarnej kawy · 50 ml schłodzonej gęstej śmietanki · 1 łyżeczka cukru",
+      "method": "Wlej kawę do ogrzanej szklanki do Irish Coffee. Dodaj whiskey i cukier. Mieszaj, aż cukier się rozpuści. Tuż nad kawą przytrzymaj łyżeczkę wypukłą stroną do góry. Powoli wlej po niej śmietankę, aby utworzyła osobną warstwę.",
+      "taste": "kawowy, słodki i kremowy",
+      "garnish": ""
+    },
+    {
+      "number": 57,
+      "name": "Bourbon Espresso Martini*",
+      "category": "Koktajle kawowe",
+      "portion": "1 porcja · fl oz to amerykańskie uncje płynu.",
+      "ingredients": "1½ fl oz bourbonu (amerykańskiej whiskey) · ½ fl oz likieru kawowego · 1 fl oz espresso · ½ fl oz syropu cukrowego",
+      "method": "Wlej składniki do shakera i dodaj lód. Wstrząsaj przez 15 sekund. Przelej do schłodzonego kieliszka przez sitko barmańskie i drobne sitko.",
+      "taste": "kawowy, słodko-gorzki",
+      "garnish": "Trzy ziarna kawy"
+    },
+    {
+      "number": 58,
+      "name": "Espresso Martini",
+      "category": "Koktajle kawowe",
+      "ingredients": "50 ml wódki · 30 ml likieru kawowego Kahlúa · 10 ml syropu cukrowego · 1 mocne espresso",
+      "method": "Schłodź kieliszek koktajlowy. Wstrząśnij energicznie wódkę, likier, syrop i espresso z lodem. Przecedź do kieliszka.",
+      "taste": "kawowy, słodko-gorzki",
+      "garnish": "Trzy ziarna kawy"
+    }
+  ],
+  "en": [
+    {
+      "number": 56,
+      "name": "Irish Coffee",
+      "category": "Coffee cocktails",
+      "ingredients": "50 ml Irish whiskey · 120 ml hot black coffee · 50 ml chilled thick cream · 1 teaspoon sugar",
+      "method": "Warm an Irish coffee glass and fill it with the coffee. Stir in the whiskey and sugar until the sugar dissolves. Hold a spoon just above the coffee and slowly pour the cream over its curved back to form a separate layer.",
+      "taste": "sweet, creamy coffee",
+      "garnish": ""
+    },
+    {
+      "number": 57,
+      "name": "Bourbon Espresso Martini*",
+      "category": "Coffee cocktails",
+      "portion": "One serving · Measures are in US fluid ounces.",
+      "ingredients": "1½ fl oz bourbon whiskey · ½ fl oz coffee liqueur · 1 fl oz espresso · ½ fl oz simple syrup",
+      "method": "Combine the liquids in a shaker and add ice. Shake for 15 seconds. Pour through a cocktail strainer and a fine sieve into a glass you have chilled beforehand.",
+      "taste": "bittersweet coffee",
+      "garnish": "Three coffee beans"
+    },
+    {
+      "number": 58,
+      "name": "Espresso Martini",
+      "category": "Coffee cocktails",
+      "ingredients": "50 ml vodka · 30 ml Kahlúa coffee liqueur · 10 ml sugar syrup · 1 strong espresso",
+      "method": "Chill a cocktail glass. Shake the vodka, liqueur, syrup and espresso vigorously with ice, then strain the drink into the glass.",
+      "taste": "bittersweet coffee",
+      "garnish": "Three coffee beans"
+    }
+  ]
+}
