@@ -600,6 +600,21 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
 }
 
 @media (max-width: 56rem) {
+  search h2 {
+    margin-bottom: 0;
+    font: 1.375rem/1.3 Georgia, serif;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  search h2::before {
+    flex: 1;
+    height: 1px;
+    margin: 0;
+    background: var(--rule);
+    transform: none;
+  }
+
   search details {
     border-bottom: 1px solid var(--rule);
   }
