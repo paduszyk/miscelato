@@ -17,7 +17,7 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.match(html, /<filter id="garnish-paper"/);
   assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./assets/favicon.svg"'));
   const footer = html.match(/<footer>(.*?)<\/footer>/s)[1];
-  assert.ok(footer.includes("Kamil Paduszyński"));
+  assert.doesNotMatch(footer, /Kamil Paduszyński|author-label/);
   assert.match(html, /id="catalogue-notes">[\s\S]*?Wariant klasycznego koktajlu[\s\S]*?<\/main>/);
   assert.doesNotMatch(footer, /Wariant klasycznego koktajlu/);
   assert.match(

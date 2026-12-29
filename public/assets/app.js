@@ -306,7 +306,6 @@ function setLanguage(language) {
   reset.textContent = text.reset;
   document.querySelector("#catalogue-notes span").textContent = text.variant;
   document.querySelector("#catalogue-notes a").textContent = text.top;
-  document.querySelector("#author-label").textContent = text.author;
   document.querySelector(".credits a").setAttribute("aria-label", text.repository);
 }
 
