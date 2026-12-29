@@ -12,6 +12,8 @@ framework, build step or runtime dependencies.
 
 [GitHub Pages](https://paduszyk.github.io/miscelato/) · [Technical guide](docs/README.md)
 
-Deployment is disabled. To try the app locally, run `npm start` with
-Node.js 24.2 or later in the 24.x series and open
+The [GitHub Pages workflow](.github/workflows/deploy.yml) deploys `public/`
+when changes reach `main`. In repository settings, set Pages' build and
+deployment source to **GitHub Actions**. To try the app locally, run
+`npm start` with Node.js 24.2 or later in the 24.x series and open
 [the local catalogue](http://127.0.0.1:8000/miscelato/).
