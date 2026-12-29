@@ -115,7 +115,7 @@ search:not([hidden]) {
 
 #search-bar {
   position: relative;
-  flex: 1 1 23rem;
+  flex: 1 1 21rem;
   max-width: 29rem;
   margin-right: auto;
   min-width: 0;
@@ -681,7 +681,17 @@ nav [role="group"] {
   display: flex;
 }
 
+@media (width > 64rem) {
+  nav > button {
+    font-size: 1.125rem;
+  }
+}
+
 @media (max-width: 64rem) {
+  nav button[lang] {
+    font-size: 1.125rem;
+  }
+
   nav:not([hidden]) {
     row-gap: 1.25rem;
   }
