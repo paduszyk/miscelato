@@ -1083,6 +1083,16 @@ nav button[aria-controls]:hover,
   font-style: italic;
 }
 
+:is(details, #quiz-recipe) p.variant {
+  margin: 0.75rem 0;
+  border-left: 4px solid var(--wine);
+  padding: 0.5rem 0.75rem;
+  background: #f3e5dc;
+  color: var(--wine);
+  font-style: normal;
+  font-weight: bold;
+}
+
 .quiz-actions {
   display: flex;
   flex-wrap: wrap;

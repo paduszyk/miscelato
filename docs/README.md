@@ -81,7 +81,8 @@ Select a recipe row or focus it and press Enter or Space to enlarge its
 watercolor and show quantities,
 method, garnish when supplied, serving guidance and any variant note.
 Names appear without asterisks. Only the expanded recipe says that it is
-a twist on a classic.
+a twist on a classic, in a highlighted note that stands apart from the
+serving guidance.
 Select the row again to collapse it. The Close button or Escape inside the
 recipe returns focus to its summary.
 

@@ -230,7 +230,11 @@ function recipeBody(recipe, text) {
     list.append(element("dt", label), element("dd", value));
   }
   body.append(list);
-  for (const note of notes) body.append(element("p", note));
+  for (const note of notes) {
+    const paragraph = element("p", note);
+    if (note === text.variant) paragraph.className = "variant";
+    body.append(paragraph);
+  }
   return body;
 }
 
