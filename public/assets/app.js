@@ -11,6 +11,7 @@ const ageGateLanguages = ageGate.querySelector('[role="group"]');
 const ageGateConfirm = ageGate.querySelector("#age-gate-confirm");
 const ageGateDecline = ageGate.querySelector("#age-gate-decline");
 const ageGateFeedback = ageGate.querySelector("#age-gate-feedback");
+const ageGateRemember = ageGate.querySelector("#age-gate-remember");
 const ageCookie = "miscelato.ageConfirmed";
 const cookiePanel = document.querySelector("#age-gate .cookie-info");
 const cookieNotice = document.querySelector(".cookie-notice");
@@ -365,6 +366,7 @@ function setLanguage(language) {
   cookiePanel.querySelector("p").textContent = text.cookieInfo;
   cookieNotice.textContent = text.cookieInfo;
   cookieNotice.hidden = false;
+  ageGate.querySelector(".age-gate-remember span").textContent = text.ageRemember;
   ageGateConfirm.textContent = text.ageConfirm;
   ageGateDecline.textContent = text.ageDecline;
   ageGateLanguages.setAttribute("aria-label", text.language);
@@ -624,7 +626,7 @@ function rememberAgeConfirmation() {
 
 ageGate.addEventListener("cancel", event => event.preventDefault());
 ageGateConfirm.addEventListener("click", () => {
-  rememberAgeConfirmation();
+  if (ageGateRemember.checked) rememberAgeConfirmation();
   ageGate.close();
   enterCatalogue();
 });
@@ -632,6 +634,7 @@ ageGateDecline.addEventListener("click", () => {
   ageGateFeedback.textContent = labels[document.documentElement.lang].ageDeclined;
   ageGateConfirm.disabled = true;
   ageGateDecline.disabled = true;
+  ageGateRemember.disabled = true;
 });
 if (document.cookie.split(";").some(cookie => cookie.trim() === `${ageCookie}=1`)) {
   enterCatalogue();
