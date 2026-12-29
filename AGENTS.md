@@ -22,7 +22,9 @@ Keep it free of build steps, frameworks, CDNs and runtime dependencies.
    Propose separate small steps for each future feature before building it.
 
 Do not amend, rewrite history, push, publish or change remotes without
-explicit instructions. Keep deployment disabled.
+explicit instructions. Allow Vercel preview deployments for pull requests only
+after all repository checks pass. Do not change the production deployment
+without explicit instructions.
 
 ## Protect the source
 
