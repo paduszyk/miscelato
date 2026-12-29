@@ -13,7 +13,7 @@ test("local preview serves the catalogue under its project path", async t => {
   const page = await fetch(origin);
   assert.equal(page.url, origin + "/miscelato/");
   const html = await page.text();
-  assert.match(html, /<h1>Miscelato<\/h1>/);
+  assert.match(html, /<a href="\.\/">(?:(?!<\/a>).)*<h1>Miscelato<\/h1>\s*<\/a>/s);
   assert.match(html, /<filter id="garnish-paper"/);
   assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./assets/favicon.svg"'));
   assert.deepEqual(

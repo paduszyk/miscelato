@@ -21,6 +21,10 @@ the language selector. At 64rem and below, the menu and language buttons
 share the first row, followed by the centered brand and full-width search
 field. Keyboard focus follows the visible order.
 
+The logo and name in the navigation bar link to the homepage. Following the
+link reloads the page, so the age gate returns unless the visitor chose to be
+remembered.
+
 The browser tab shows the localized view name and a simplified version of
 the cocktail glass logo.
 
