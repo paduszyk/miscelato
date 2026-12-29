@@ -8,7 +8,7 @@ import polish from "../public/data/quiz.pl.json" with { type: "json" };
 import english from "../public/data/quiz.en.json" with { type: "json" };
 import recipes from "../public/data/recipes.en.json" with { type: "json" };
 
-test("quiz results resolve all four full recipes independently of catalogue filters", () => {
+test("quiz results resolve all six full recipes independently of catalogue filters", () => {
   for (const [quiz, catalogue] of [
     [polish, recipesPL],
     [english, recipes],
@@ -43,9 +43,9 @@ test("quizStep keeps the current question and choice order across languages", ()
   }
 });
 
-test("quizStep shows the tenth question, resolves the result by number and restarts", () => {
-  const answers = Array(9).fill(3);
-  assert.equal(quizStep(english, answers, recipes).number, 10);
+test("quizStep shows the final question, resolves the result by number and restarts", () => {
+  const answers = Array(11).fill(3);
+  assert.equal(quizStep(english, answers, recipes).number, 12);
   answers.push(3);
   const result = quizStep(english, answers, recipes.toReversed());
   assert.equal(result.recipe.number, 41);

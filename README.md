@@ -2,7 +2,7 @@
 
 Miscelato is a bilingual cocktail catalogue with 59 illustrated recipes in
 Polish and English. Search by ingredient, combine spirit and flavor filters,
-or take a ten-question quiz to pick a drink. The bar guide covers spirits,
+or take a twelve-question quiz to pick a drink. The bar guide covers spirits,
 liqueurs, garnishes, tools and glassware.
 
 I built Miscelato as a portfolio project in **HTML, CSS and vanilla JavaScript**.

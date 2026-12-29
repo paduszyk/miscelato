@@ -8,70 +8,108 @@
       "On a seaside terrace",
       "In a garden",
       "At a jazz club",
-      "In a little harbour bar"
+      "In a little harbour bar",
+      "In a quiet courtyard",
+      "Somewhere I’ve never been"
     ],
     [
       "What do you usually do in a group?",
       "Meet new people",
       "Improvise",
       "Tell stories",
-      "Make a plan"
+      "Make a plan",
+      "Listen and notice the details",
+      "Suggest an adventure"
     ],
     [
       "Which scent do you prefer?",
       "Orange",
       "Fresh basil",
       "Oak barrel",
-      "Lime"
+      "Lime",
+      "Coconut",
+      "Lemon zest"
     ],
     [
       "You have time for one stop at the market. Where do you go?",
       "To say hello to my favourite olive seller",
       "To try a fruit I can’t name",
       "To buy bread from a wood-fired oven",
-      "To pick up the item on my list"
+      "To pick up the item on my list",
+      "To browse the flower stalls",
+      "To follow the busiest path"
     ],
     [
       "Someone hands you a camera. What do you photograph?",
       "Everyone at the table",
       "The city reflected in a puddle",
       "An old cinema’s neon sign",
-      "A perfectly straight row of glasses"
+      "A perfectly straight row of glasses",
+      "A patch of afternoon light",
+      "The view from the highest point"
     ],
     [
       "What do you play on a weekend road trip?",
       "Songs we all know",
       "New releases from an indie label",
       "A radio whodunit",
-      "A short playlist timed to the journey"
+      "A short playlist timed to the journey",
+      "A gentle instrumental album",
+      "Something with a strong beat"
     ],
     [
       "Rain hits just before your picnic. What’s your new plan?",
       "Invite everyone over",
       "Build a blanket tent on the balcony",
       "Put on an old film",
-      "Check when the rain will stop"
+      "Check when the rain will stop",
+      "Listen to the rain with a cup of tea",
+      "Put on a raincoat and go anyway"
     ],
     [
       "In a bookshop, you reach for…",
       "A deck of party conversation cards",
       "A dot-grid notebook for new ideas",
       "Short stories with twist endings",
-      "A pocket atlas of the city"
+      "A pocket atlas of the city",
+      "A book of botanical illustrations",
+      "A collection of travel writing"
     ],
     [
       "What do you bring to dinner at a friend’s place?",
       "A big platter of snacks to share",
       "A homemade sauce I dreamed up",
       "A dessert from a family recipe",
-      "Exactly what they asked me to bring"
+      "Exactly what they asked me to bring",
+      "Flowers for the table",
+      "A new dish I want everyone to try"
     ],
     [
       "What do you keep as a souvenir of a trip?",
       "A photo with new friends",
       "A packet of local spices",
       "A ticket from the last concert",
-      "A map with my route marked on it"
+      "A map with my route marked on it",
+      "A pressed flower",
+      "A photo from the top of a hill"
+    ],
+    [
+      "How do you spend a free afternoon?",
+      "Catching up with friends",
+      "Trying a new creative project",
+      "Revisiting a favourite film",
+      "Finishing a task I planned",
+      "Reading somewhere peaceful",
+      "Exploring a new trail"
+    ],
+    [
+      "Choose a place to watch the sunset.",
+      "A lively terrace",
+      "A rooftop garden",
+      "An old cinema balcony",
+      "A familiar spot by the water",
+      "A quiet meadow",
+      "The top of a hill"
     ]
   ],
   "outcomes": [
@@ -90,6 +128,14 @@
     [
       41,
       "You value simplicity and precision. You know when a few drops of lime will make all the difference."
+    ],
+    [
+      24,
+      "You appreciate quiet moments and small details. Coconut Blossom’s floral sweetness suits your pace."
+    ],
+    [
+      13,
+      "You are ready to take the scenic route. Whiskey Sour brings a bold spirit and a bright squeeze of lemon."
     ]
   ]
 }

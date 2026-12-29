@@ -138,23 +138,25 @@ Open **Quiz** above search. Choose one answer to advance, or use
 **Previous question** to change your last choice. Tab moves between
 buttons and Enter or Space selects an answer.
 Closing it or switching languages keeps your progress until you reload.
-After question ten, the result shows your cocktail and its watercolor.
+After question twelve, the result shows your cocktail and its watercolor.
 Choose **View recipe** to read the full recipe inside the quiz, even if
 your filters exclude it. Escape closes the recipe first, then the quiz.
 **Back to menu** returns focus to search with your query and selections
 intact. Choose **Try again** to start over.
 
 The [Polish](../public/data/quiz.pl.json) and [English](../public/data/quiz.en.json)
-files contain ten questions each. The title, recipe and retry button labels,
-questions 1–3 and all outcomes come unchanged from the corresponding
-`reference/ui.*.json` in the export. Questions 4–10 are original bilingual
-additions for Miscelato.
+files contain twelve questions each. The title, recipe and retry button labels,
+the prompts and first four answers of questions 1–3, and the first four
+outcomes come unchanged from the corresponding `reference/ui.*.json` in the
+export. Questions 4–12 and the remaining answers and outcomes are original
+bilingual additions for Miscelato.
 
-Each question starts with a prompt followed by four answers. Keep questions
+Each question starts with a prompt followed by six answers. Keep questions
 and answers aligned by position across languages. In order, the answers vote
-for Aperol Spritz (46), Gin Basil Smash (51), New York Sour (36) and
-Gimlet (41). Each outcome contains the recipe number and localized result
-text. Run `node --test tests/quiz-content.test.mjs` to check the content.
+for Aperol Spritz (46), Gin Basil Smash (51), New York Sour (36),
+Gimlet (41), Coconut Blossom (24) and Whiskey Sour (13). Each outcome
+contains the recipe number and localized result text. Run
+`node --test tests/quiz-content.test.mjs` to check the content.
 
 [`scoreQuiz(quiz, answers)`](../public/assets/quiz.js) takes one zero-based
 answer index per question in question order. It returns the recipe number
@@ -270,7 +272,7 @@ The current scope is complete in Polish and English.
 | Area                            | Coverage                                                                             |
 | ------------------------------- | ------------------------------------------------------------------------------------ |
 | [Catalogue](#content)           | 59 recipes, 29 watercolors, text search and combined alcohol base and flavor filters |
-| [Quiz](#quiz-content)           | 10 questions, four outcomes and access to the winning recipe regardless of filters   |
+| [Quiz](#quiz-content)           | 12 questions, six outcomes and access to the winning recipe regardless of filters    |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                            |
 
 Personal recipes remain deferred. Deployment stays disabled.
