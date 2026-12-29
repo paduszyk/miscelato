@@ -689,6 +689,10 @@ nav [role="group"] {
     margin-left: auto;
   }
 
+  nav [role="group"]::before {
+    content: none;
+  }
+
   #brand,
   #search-bar {
     flex-basis: 100%;
@@ -701,8 +705,7 @@ nav [role="group"] {
     column-gap: 0;
   }
 
-  #quiz-toggle::before,
-  nav [role="group"]::before {
+  #quiz-toggle::before {
     left: 0;
   }
 }
