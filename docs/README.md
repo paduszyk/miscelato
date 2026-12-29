@@ -17,7 +17,8 @@ Miscelato lists 63 cocktails in Polish, English and Italian, grouped by category
 The tab icon uses a simplified version of the cocktail glass beside the title in the navigation bar.
 On wide screens, search sits between the brand and the menu and language buttons.
 At 64rem and below, the buttons come first, followed by the centered logo and
-brand, then the full-width search field.
+brand, then the full-width search field. The rows have 1.25rem gaps.
+The glass logo matches the combined height of the title and subtitle.
 The variant note and back-to-top link sit below the recipes. The dark footer
 shows three pictograms on the left with a shared, localized warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and
