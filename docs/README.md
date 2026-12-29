@@ -8,8 +8,8 @@ The preview server exposes only `public/`. The browser loads
 [`app.js`](../public/assets/app.js) from [the entry page](../public/index.html).
 It coordinates data loading, rendering and keyboard interaction.
 [`catalogue.js`](../public/assets/catalogue.js) handles search, filtering,
-grouping and recipe details. Language preferences, artwork framing and quiz
-scoring live in separate modules under [assets](../public/assets/).
+grouping and recipe details. Language preferences and quiz scoring live in
+separate modules under [assets](../public/assets/).
 
 ## Catalogue behavior
 
@@ -79,14 +79,12 @@ empty strings for `taste` and `garnish`. Keep both fields present.
 Preserve the ingredient text, counts and explicit units. Use the supplied
 serving and variation guidance. Never invent translations, quantities or
 structured ingredient data. The 55 pairs intentionally share 25 watercolors.
-The [cocktail artwork](../public/artwork/cocktails/) contains only the referenced
-WebP originals, copied unchanged from the same directory in the export.
-The [artwork layout](../public/assets/artwork.js) records the source dimensions
-and painted bounds in pixels for each cocktail and guide watercolor.
-The browser centers the painted area in a square and scales its longest
-side to 86% of the frame. Only surplus paper margins fall outside the
-frame. The illustrations use `object-fit: contain` and empty alternative
-text because the adjacent labels already identify them.
+The [cocktail artwork](../public/artwork/cocktails/) contains square display
+copies of the 25 referenced originals. The unedited WebPs are in the export.
+The display files crop or pad the source canvas around the painted area.
+The longest painted side fills about 86% of each square, and the painted
+pixels keep their original resolution. CSS sets the display size. The
+illustrations use empty alternative text because adjacent labels identify them.
 
 The menu, language label, loading message, recipe labels and notes in
 [`language.js`](../public/assets/language.js) come from the export’s
@@ -106,8 +104,8 @@ the published US fluid ounces. Descriptions and taste tags are editorial.
 - 58 follows the IBA [Espresso Martini](https://iba-world.com/iba-cocktail/espresso-martini/).
 - 59 follows [Coffee Old Fashioned from Difford’s Guide](https://www.diffordsguide.com/cocktails/recipe/11939/coffee-old-fashioned).
 
-The four [coffee illustrations](../public/artwork/coffee/) are original AI-generated
-transparent PNGs made for Miscelato, separate from the archive artwork.
+The four [coffee illustrations](../public/artwork/coffee/) are AI-generated
+for Miscelato and saved as square transparent PNGs.
 
 ### Alcohol base and flavor
 
@@ -180,15 +178,15 @@ languages and contain 24 entries in total per language.
 Base spirits and Liqueurs and wines each share one section illustration.
 Garnishes, Bar tools and Glassware and ice have one illustration per entry.
 Each `image` value names a file under `reference/artwork/guides/` without
-the `.webp` extension. The [18 original watercolors](../public/artwork/guides/)
-are unchanged copies. They appear above a section or beside an entry with
-the same framing as the cocktail illustrations.
+the `.webp` extension. The [18 guide watercolors](../public/artwork/guides/)
+use square display copies of the export images. They appear above a section
+or beside an entry with the same framing as the cocktail illustrations.
 The six garnish files have opaque cream backgrounds. An SVG filter makes
-the pale paper transparent in the guide without altering the WebPs.
+the pale paper transparent in the guide.
 When checking **Garnishes** at both widths, look for a continuous page
 background around each glass and check that stems and picks remain visible.
 Run `node --test tests/guides.test.mjs tests/watercolors.test.mjs` to check
-the content, image mappings, file inventory and WebP headers.
+the content, image mappings, file inventory and square image dimensions.
 
 ## Development
 

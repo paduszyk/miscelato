@@ -1,4 +1,3 @@
-import { artworkLayout } from "./artwork.js";
 import { filterRecipes, groupRecipes, recipeDetails, watercolorPath } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
 import { quizStep } from "./quiz.js";
@@ -48,7 +47,7 @@ function configureQuiz(recipes, language, signal) {
     heading.tabIndex = -1;
     panel.replaceChildren(title);
     if (step.recipe) {
-      const image = watercolor(step.recipe.image, watercolorPath(step.recipe));
+      const image = watercolor(watercolorPath(step.recipe));
       const description = element("p", step.description);
       const show = document.createElement("button");
       show.className = "show-recipe";
@@ -155,7 +154,7 @@ function renderRecipe(recipe, text) {
   summary.id = `summary-${number}`;
   const heading = document.createElement("h3");
   heading.append(element("span", String(number).padStart(2, "0")));
-  if (recipe.image) heading.append(watercolor(recipe.image, watercolorPath(recipe)));
+  if (recipe.image) heading.append(watercolor(watercolorPath(recipe)));
   const title = element("span", name);
   if (taste) title.append(element("i", taste));
   heading.append(title);
@@ -211,14 +210,12 @@ function updateHeading(text) {
   guideToggle.setAttribute("aria-expanded", String(!guide.hidden));
 }
 
-function watercolor(key, path = `./artwork/guides/${key}.webp`) {
+function watercolor(path) {
   const frame = document.createElement("span");
   frame.className = "watercolor";
-  const { scale, x, y } = artworkLayout(key);
   const image = document.createElement("img");
   image.alt = "";
   image.src = path;
-  image.style.transform = `translate(${x * 100}%, ${y * 100}%) scale(${scale})`;
   frame.append(image);
   return frame;
 }
@@ -245,12 +242,12 @@ async function loadGuide(language) {
       const [title, { entries, image }] = sections[index];
       topic.textContent = title;
       section.replaceChildren(topic, list);
-      if (image) topic.after(watercolor(image));
+      if (image) topic.after(watercolor(`./artwork/guides/${image}.webp`));
       list.replaceChildren();
       for (const [name, entry] of Object.entries(entries)) {
         const row = document.createElement("div");
         const term = element("dt", name);
-        if (entry.image) term.prepend(watercolor(entry.image));
+        if (entry.image) term.prepend(watercolor(`./artwork/guides/${entry.image}.webp`));
         row.append(term, element("dd", entry.text));
         list.append(row);
       }
