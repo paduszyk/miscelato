@@ -91,6 +91,8 @@
     "58": { "bases": ["vodka"], "flavors": ["coffee", "sweet", "bitter"] },
     "59": { "bases": ["whiskey"], "flavors": ["coffee", "sweet", "bitter", "citrus"] },
     "60": { "bases": ["rum"], "flavors": ["cola", "refreshing", "citrus"] },
-    "61": { "bases": ["vodka", "tequila", "rum", "gin", "liqueur"], "flavors": ["cola", "sweet", "sour"] }
+    "61": { "bases": ["vodka", "tequila", "rum", "gin", "liqueur"], "flavors": ["cola", "sweet", "sour"] },
+    "62": { "bases": ["whiskey"], "flavors": ["cola", "sweet"] },
+    "63": { "bases": ["tequila"], "flavors": ["cola", "citrus"] }
   }
 }

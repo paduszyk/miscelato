@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { watercolorPath } from "../public/assets/catalogue.js";
+import cola from "../public/data/cola.json" with { type: "json" };
 import coffee from "../public/data/coffee.json" with { type: "json" };
 import polish from "../public/data/recipes.pl.json" with { type: "json" };
 import english from "../public/data/recipes.en.json" with { type: "json" };
@@ -77,4 +78,15 @@ test("each coffee drink has its own matching square RGBA PNG in both languages",
       assert.equal(bytes.readUInt32BE(16), bytes.readUInt32BE(20), recipe.image);
     }
   }
+});
+
+test("all cola recipes share one square RGBA watercolor", () => {
+  const path = "./artwork/cola.png";
+  for (const recipes of [cola.pl, cola.en, cola.it]) {
+    for (const recipe of recipes) assert.equal(watercolorPath(recipe), path);
+  }
+  const bytes = readFileSync(new URL(path, site));
+  assert.equal(bytes.toString("ascii", 1, 4), "PNG");
+  assert.equal(bytes[25], 6);
+  assert.equal(bytes.readUInt32BE(16), bytes.readUInt32BE(20));
 });
