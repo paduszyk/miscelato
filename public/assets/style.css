@@ -1148,8 +1148,8 @@ nav button[aria-controls]:hover,
   width: 2.75rem;
   padding: 0;
 }
-#basket:has(span:not(:empty)) svg {
-  transform: translate(-3px, 2px);
+#basket span:empty {
+  display: none;
 }
 #basket-panel li {
   display: flex;
@@ -1158,24 +1158,24 @@ nav button[aria-controls]:hover,
 }
 #basket span:not(:empty) {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: -0.1875rem;
+  right: -0.1875rem;
   display: grid;
   place-items: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 6px;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 5px;
   background: #f6c6ad;
   color: #481924;
   box-shadow: 0 0 0 2px var(--nav-background);
   font:
-    700 0.75rem/1 system-ui,
+    700 0.6875rem/1 system-ui,
     sans-serif;
   font-variant-numeric: tabular-nums;
   letter-spacing: normal;
 }
 #basket:focus-visible {
-  outline-offset: 2px;
+  outline-offset: 4px;
 }
 #catalogue li {
   position: relative;
@@ -1379,6 +1379,15 @@ details[open] + .servings {
 
 #basket-panel p {
   margin-top: 1rem;
+}
+
+@media (max-width: 22rem) {
+  nav > #guide-toggle {
+    margin-left: -0.625rem;
+  }
+  nav [role="group"] {
+    margin-right: -0.625rem;
+  }
 }
 
 @media (max-width: 25rem) {
