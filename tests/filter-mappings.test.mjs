@@ -6,9 +6,10 @@ import english from "../public/data/recipes.en.json" with { type: "json" };
 import italian from "../public/data/recipes.it.json" with { type: "json" };
 
 import cola from "../public/data/cola.json" with { type: "json" };
+import mocktails from "../public/data/mocktails.json" with { type: "json" };
 import tropical from "../public/data/tropical.json" with { type: "json" };
 import coffee from "../public/data/coffee.json" with { type: "json" };
-import { filterRecipes } from "../public/assets/catalogue.js";
+import { filterRecipes, withFlavorDescriptions } from "../public/assets/catalogue.js";
 
 const options = {
   bases: [
@@ -43,9 +44,9 @@ const options = {
 test("filter mappings cover exactly the recipe numbers in all catalogues", () => {
   const mapped = new Set(Object.keys(filters.recipes));
   for (const recipes of [
-    polish.concat(coffee.pl, cola.pl, tropical.pl),
-    english.concat(coffee.en, cola.en, tropical.en),
-    italian.concat(coffee.it, cola.it, tropical.it),
+    polish.concat(coffee.pl, cola.pl, tropical.pl, mocktails.pl),
+    english.concat(coffee.en, cola.en, tropical.en, mocktails.en),
+    italian.concat(coffee.it, cola.it, tropical.it, mocktails.it),
   ]) {
     assert.equal(recipes.length, mapped.size);
     assert.deepEqual(mapped, new Set(recipes.map(recipe => String(recipe.number))));
@@ -102,8 +103,13 @@ test("coffee and whiskey select the same three drinks in all languages", () => {
     ["en", english],
     ["it", italian],
   ]) {
-    const recipes = originals.concat(coffee[language], cola[language], tropical[language]);
-    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 70);
+    const recipes = originals.concat(
+      coffee[language],
+      cola[language],
+      tropical[language],
+      mocktails[language],
+    );
+    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 77);
     const matches = bases =>
       filterRecipes(recipes, filters.recipes, "", new Set(bases), new Set(["coffee"]));
     assert.deepEqual(
@@ -159,6 +165,55 @@ test("tropical recipes preserve measures and identify alcohol-free drinks in eve
         source.ingredients.match(/\d+(?: ml)?/g),
       );
       assert.ok(recipe.category && recipe.method && recipe.taste);
+    }
+  }
+});
+
+test("the non-alcoholic base selects all ten drinks in each language", () => {
+  for (const [language, originals] of Object.entries({ pl: polish, en: english, it: italian })) {
+    const recipes = originals.concat(
+      coffee[language],
+      cola[language],
+      tropical[language],
+      mocktails[language],
+    );
+    const matches = filterRecipes(
+      recipes,
+      filters.recipes,
+      "",
+      new Set(["alcoholFree"]),
+      new Set(),
+    );
+    assert.deepEqual(
+      matches.map(recipe => recipe.number),
+      [68, 69, 70, 71, 72, 73, 74, 75, 76, 77],
+    );
+    for (const recipe of matches) {
+      assert.doesNotMatch(
+        recipe.ingredients + " " + recipe.method,
+        /\b(prosecco|gin(u)?|rum(u)?|malibu|aperitivo)\b/i,
+      );
+    }
+  }
+});
+
+test("every recipe has a localized flavor description without overwriting supplied text", () => {
+  for (const [language, originals] of Object.entries({ pl: polish, en: english, it: italian })) {
+    const recipes = originals.concat(
+      coffee[language],
+      cola[language],
+      tropical[language],
+      mocktails[language],
+    );
+    const localized = withFlavorDescriptions(recipes, filters, language);
+    for (const [index, recipe] of localized.entries()) {
+      assert.ok(recipe.taste.trim(), language + " #" + recipe.number);
+      if (recipes[index].taste) assert.equal(recipe.taste, recipes[index].taste);
+    }
+    const expected = { pl: "ziołowy, kwaśny", en: "herbal, sour", it: "erbaceo, aspro" };
+    for (const number of [73]) {
+      assert.equal(localized.find(recipe => recipe.number === number).taste, expected[language]);
+      assert.equal(recipes.find(recipe => recipe.number === number).taste, "");
     }
   }
 });

@@ -6,6 +6,7 @@ import {
   recipeDetails,
   recipeName,
   watercolorPath,
+  withFlavorDescriptions,
 } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
 import { drawQuestions, quizStep, resultWait, roundLength } from "./quiz.js";
@@ -559,15 +560,25 @@ async function loadCatalogue(language) {
   catalogue.setAttribute("aria-busy", "true");
   if (!catalogue.childElementCount) showCatalogueStatus(language, text.loading);
   try {
-    const [originals, filters, coffee, cola, tropical] = await Promise.all([
+    const [originals, filters, coffee, cola, tropical, mocktails] = await Promise.all([
       loadData(`./data/recipes.${language}.json`, signal),
       loadData("./data/filters.json", signal),
       loadData("./data/coffee.json", signal),
       loadData("./data/cola.json", signal),
       loadData("./data/tropical.json", signal),
+      loadData("./data/mocktails.json", signal),
     ]);
     const recipes = originals.length
-      ? originals.concat(coffee[language], cola[language], tropical[language])
+      ? withFlavorDescriptions(
+          originals.concat(
+            coffee[language],
+            cola[language],
+            tropical[language],
+            mocktails[language],
+          ),
+          filters,
+          language,
+        )
       : originals;
     const groups = groupRecipes(recipes);
     if (signal.aborted) return;

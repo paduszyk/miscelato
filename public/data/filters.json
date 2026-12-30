@@ -101,6 +101,13 @@
     "67": { "bases": ["prosecco"], "flavors": ["tropical", "fruity", "refreshing"] },
     "68": { "bases": ["alcoholFree"], "flavors": ["tropical", "refreshing", "citrus"] },
     "69": { "bases": ["alcoholFree"], "flavors": ["tropical", "sweet"] },
-    "70": { "bases": ["alcoholFree"], "flavors": ["tropical", "refreshing", "herbal", "citrus"] }
+    "70": { "bases": ["alcoholFree"], "flavors": ["tropical", "refreshing", "herbal", "citrus"] },
+    "71": { "bases": ["alcoholFree"], "flavors": ["fruity", "sweet"] },
+    "72": { "bases": ["alcoholFree"], "flavors": ["citrus", "sweet"] },
+    "73": { "bases": ["alcoholFree"], "flavors": ["herbal", "sour"] },
+    "74": { "bases": ["alcoholFree"], "flavors": ["herbal", "refreshing", "citrus"] },
+    "75": { "bases": ["alcoholFree"], "flavors": ["fruity", "refreshing"] },
+    "76": { "bases": ["alcoholFree"], "flavors": ["fruity", "bitter", "citrus"] },
+    "77": { "bases": ["alcoholFree"], "flavors": ["tropical", "sweet"] }
   }
 }
