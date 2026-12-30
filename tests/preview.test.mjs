@@ -66,6 +66,11 @@ test("local preview serves the catalogue under its project path", async t => {
     /<a href="https:\/\/github\.com\/paduszyk\/miscelato">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*paduszyk\/miscelato\s*<\/a>\s*<!-- deployed-commit -->/s,
   );
   const css = await (await fetch(page.url + "assets/style.css")).text();
+  assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*8rem;/);
+  assert.match(
+    css,
+    /:where\(#catalogue\) h3 > span:last-child\s*\{\s*min-width:\s*0;\s*padding-inline-end:\s*0\.5rem;/,
+  );
   assert.match(
     css,
     /\.choices button:focus-visible\s*\{\s*color: white;\s*background: var\(--wine\);/,

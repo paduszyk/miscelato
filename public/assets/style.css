@@ -439,6 +439,11 @@ details[open] summary {
   line-height: 1.2;
 }
 
+:where(#catalogue) h3 > span:last-child {
+  min-width: 0;
+  padding-inline-end: 0.5rem;
+}
+
 .watercolor:not([hidden]) {
   position: relative;
   display: block;
@@ -1376,7 +1381,7 @@ nav button[aria-controls]:hover,
   container-type: inline-size;
 }
 #catalogue li:has(.servings) summary {
-  margin-right: 7rem;
+  margin-right: 8rem;
 }
 #catalogue .servings {
   position: absolute;
