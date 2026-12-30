@@ -158,3 +158,11 @@ export function recipeDetails(recipe, text) {
   if (recipe.name.endsWith("*")) notes.push(text.variant);
   return { fields, notes };
 }
+
+/** Reserve the numeric seal for explicitly verified alcohol-free recipes. */
+export function alcoholSeal(mapping, label) {
+  if (mapping?.bases?.length !== 1 || mapping.bases[0] !== "alcoholFree") return null;
+  return mapping.zeroAlcohol === true
+    ? { src: "./assets/zero-seal.svg", alt: "0.0%" }
+    : { src: "./assets/alcohol-free.svg", alt: label };
+}

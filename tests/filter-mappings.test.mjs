@@ -9,7 +9,7 @@ import cola from "../public/data/cola.json" with { type: "json" };
 import mocktails from "../public/data/mocktails.json" with { type: "json" };
 import tropical from "../public/data/tropical.json" with { type: "json" };
 import coffee from "../public/data/coffee.json" with { type: "json" };
-import { filterRecipes, withFlavorDescriptions } from "../public/assets/catalogue.js";
+import { filterRecipes, alcoholSeal, withFlavorDescriptions } from "../public/assets/catalogue.js";
 
 const options = {
   bases: [
@@ -215,5 +215,17 @@ test("every recipe has a localized flavor description without overwriting suppli
       assert.equal(localized.find(recipe => recipe.number === number).taste, expected[language]);
       assert.equal(recipes.find(recipe => recipe.number === number).taste, "");
     }
+  }
+});
+
+test("Tropical Ginger Fizz gets a localized non-numeric alcohol-free seal", () => {
+  for (const label of Object.values(filters.bases.alcoholFree)) {
+    assert.deepEqual(alcoholSeal(filters.recipes[68], label), {
+      src: "./assets/alcohol-free.svg",
+      alt: label,
+    });
+    assert.equal(alcoholSeal(filters.recipes[69], label).alt, "0.0%");
+    assert.equal(alcoholSeal({ zeroAlcohol: true, bases: ["alcoholFree", "gin"] }, label), null);
+    assert.equal(alcoholSeal({ zeroAlcohol: "false", bases: ["alcoholFree"] }, label).alt, label);
   }
 });
