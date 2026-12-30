@@ -85,7 +85,7 @@ test("every recipe has a base and only documented exceptions lack flavors", () =
     assert.ok(bases.length, `Recipe #${number} has no alcohol base`);
     if (!flavors.length) untagged.add(Number(number));
   }
-  assert.deepEqual(untagged, new Set([12, 19, 32, 36, 39, 51, 52, 53, 54, 55]));
+  assert.deepEqual(untagged, new Set([12, 19, 32, 36, 39]));
 });
 
 test("Enzoni retains both bases and both parts of its bittersweet flavor", () => {
