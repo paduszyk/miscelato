@@ -1,8 +1,19 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createPreview } from "../scripts/preview.mjs";
 import guides from "../public/data/guides.en.json" with { type: "json" };
+
+test("recipe thumbnails keep their compact layout when expanded", () => {
+  const css = readFileSync(new URL("../public/assets/style.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /details\[open\] (?:h3,\s*|\.watercolor\s*\{)/);
+  for (const width of ["4rem", "3.1rem", "2.6rem"]) {
+    assert.match(css, new RegExp(`#catalogue h3 \\.watercolor\\s*\\{\\s*width: ${width};`));
+  }
+  assert.equal((css.match(/#catalogue h3:has\(\.watercolor\)\s*\{/g) || []).length, 3);
+  assert.doesNotMatch(css, /#catalogue details:not\(\[open\]\)/);
+});
 
 test("local preview serves the catalogue under its project path", async t => {
   const server = createPreview();
