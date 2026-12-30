@@ -126,8 +126,20 @@ export function remainingChecks(rows, previous) {
 }
 
 const states = new Map();
+const progressKey = record => "miscelato.checks." + record.format;
+export function clearProgress(record, browser = globalThis) {
+  const slot = progressKey(record);
+  states.delete(slot);
+  try {
+    browser.localStorage.removeItem(slot);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function progress(record, rows) {
-  const slot = "miscelato.checks." + record.format;
+  const slot = progressKey(record);
   if (!states.has(slot)) {
     let saved;
     try {

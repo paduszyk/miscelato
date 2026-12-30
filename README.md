@@ -44,6 +44,10 @@ Use **Copy list** to share grouped ingredients, quantities and checkmarks
 as plain text without guest names. If clipboard access is blocked, copy
 the selected text manually.
 
+Choose **Clear list** or **Clear party** to start over with a new ID. After
+confirmation this removes the active record and its checkmarks from this
+browser. The other mode and any downloaded files stay unchanged.
+
 ## Contribute
 
 Missing a favorite cocktail? [Suggest a recipe](CONTRIBUTING.md#suggest-a-cocktail)

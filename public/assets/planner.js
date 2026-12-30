@@ -1,10 +1,14 @@
-import { renderChecklist } from "./checklist.js";
+import { clearProgress, renderChecklist } from "./checklist.js";
 import { createShoppingFile, readShoppingFile } from "./shopping-files.js";
 import { mergeShoppingFiles } from "./shopping-merge.js";
 import { setGuests } from "./shopping-state.js";
 
 const labels = {
   en: {
+    clear: "Clear list",
+    clearParty: "Clear party",
+    reset: "Remove all orders and checkmarks?",
+    failed: "Could not clear browser storage.",
     personal: "My drinks",
     party: "Party",
     name: "Your name",
@@ -29,6 +33,10 @@ const labels = {
     remove: "Remove guest?",
   },
   pl: {
+    clear: "Wyczyść listę",
+    clearParty: "Usuń imprezę",
+    reset: "Usunąć wszystkie zamówienia i zaznaczenia?",
+    failed: "Nie udało się usunąć danych z przeglądarki.",
     personal: "Moje drinki",
     party: "Impreza",
     name: "Twoje imię",
@@ -53,6 +61,10 @@ const labels = {
     remove: "Usunąć gościa?",
   },
   it: {
+    clear: "Svuota lista",
+    clearParty: "Cancella festa",
+    reset: "Eliminare tutti gli ordini e le spunte?",
+    failed: "Impossibile cancellare i dati nel browser.",
     personal: "I miei drink",
     party: "Festa",
     name: "Il tuo nome",
@@ -115,6 +127,7 @@ export function configurePlanner(panel, storage, names, language, text, refresh)
     own = get("add-own"),
     status = get("planner-status");
   let active = storage.list;
+  const clear = get("clear-orders");
   personal.textContent = t.personal;
   party.textContent = t.party;
   get("add-files").textContent = t.add;
@@ -137,6 +150,7 @@ export function configurePlanner(panel, storage, names, language, text, refresh)
       .trim();
   }
   function show(isParty, message) {
+    clear.textContent = isParty ? t.clearParty : t.clear;
     active = isParty ? storage.party : storage.list;
     personal.setAttribute("aria-pressed", String(!isParty));
     party.setAttribute("aria-pressed", String(isParty));
@@ -181,6 +195,19 @@ export function configurePlanner(panel, storage, names, language, text, refresh)
     get("party-total").textContent =
       t.guests + " · " + record.guests.length + " / " + text.total + " · " + total;
   }
+
+  clear.onclick = async () => {
+    const record = active.read();
+    const action = clear.textContent;
+    if ((await ask(action, t.reset, { cancel: t.cancel, clear: action })) !== "clear") return;
+    if (!active.clear()) {
+      notice(t.failed);
+      return;
+    }
+    const removed = clearProgress(record);
+    show(active === storage.party, removed ? "" : t.failed);
+    input.focus();
+  };
 
   input.onchange = () => {
     active.save({

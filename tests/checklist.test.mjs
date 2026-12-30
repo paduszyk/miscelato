@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   checklistText,
+  clearProgress,
   describeItem,
   groups,
   remainingChecks,
@@ -73,4 +74,12 @@ test("plain text keeps checked and unmeasured items separate in each language", 
   );
   assert.match(checklistText(rows, "it", checked), /☐ cola per completare$/);
   assert.match(checklistText(rows, "pl", checked), /☐ cola do uzupełnienia$/);
+});
+
+test("clearing checklist progress targets only the active format and reports failures", () => {
+  const record = { format: "miscelato-party" };
+  const removed = [];
+  assert.ok(clearProgress(record, { localStorage: { removeItem: key => removed.push(key) } }));
+  assert.deepEqual(removed, ["miscelato.checks.miscelato-party"]);
+  assert.equal(clearProgress(record, {}), false);
 });
