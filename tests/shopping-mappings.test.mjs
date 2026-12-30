@@ -5,30 +5,68 @@ import english from "../public/data/recipes.en.json" with { type: "json" };
 import italian from "../public/data/recipes.it.json" with { type: "json" };
 import ingredients from "../public/data/ingredients.json" with { type: "json" };
 import recipes from "../public/data/recipe-ingredients.json" with { type: "json" };
+import coffee from "../public/data/coffee.json" with { type: "json" };
+import cola from "../public/data/cola.json" with { type: "json" };
 
-test("shopping mappings cover the implicit-unit recipes and use every ingredient", () => {
+test("shopping mappings cover the catalogue and use every ingredient", () => {
   assert.deepEqual(
     Object.keys(recipes),
-    Array.from({ length: 50 }, (_, i) => String(i + 1)),
+    Array.from({ length: 63 }, (_, i) => String(i + 1)),
   );
   const ids = new Set(Object.values(recipes).flatMap(row => Object.keys(row)));
   assert.deepEqual(ids, new Set(Object.keys(ingredients)));
-  for (const [id, entry] of Object.entries(ingredients)) {
-    assert.equal(entry.unit, id === "grapes" ? "piece" : "ml", id);
-  }
+  assert.deepEqual(ingredients["lime-or-lemon"].choices, ["lime-juice", "lemon-juice"]);
+  assert.equal(recipes[63]["lime-or-lemon"], 15);
+  assert.equal(recipes[54].lemon, "1/2");
+  assert.equal(recipes[61].cola, null);
 });
+
+const countUnits = {
+  grapes: "piece",
+  lemon: "piece",
+  mint: "leaf",
+  basil: "leaf",
+  sugar: "teaspoon",
+  "strong-espresso": "shot",
+  "angostura-orange": "dash",
+  jameson: "measure",
+};
+const fractions = { "1/2": "½", "3/2": "1½", "4/3": "1⅓", "2/3": "⅔" };
+
+// Reconstruct quantity prefixes independently of the localized ingredient terms.
+function prefix(number, id, value, locale) {
+  const unit = value?.unit ?? ingredients[id].unit;
+  if (value === null) {
+    assert.ok(["rim-salt", "crushed-ice", "cola"].includes(id));
+    return "";
+  }
+  const amount = value.amount ?? value;
+  assert.ok((Number.isInteger(amount) && amount > 0) || Object.hasOwn(fractions, amount));
+  const digits = fractions[amount] ?? amount;
+  if (Object.hasOwn(countUnits, id)) {
+    assert.equal(unit, countUnits[id]);
+    return id === "lemon" ? "" : digits + " ";
+  }
+  assert.ok(unit === "ml" || unit === "fl oz");
+  if (number <= 50) {
+    assert.equal(unit, "ml");
+    return digits + " ";
+  }
+  return `${digits} ${unit} ${locale === "it" ? "di " : ""}`;
+}
 
 for (const [locale, source] of Object.entries({ en: english, pl: polish, it: italian })) {
   test(`shopping quantities and terms match the ${locale} source`, () => {
-    const byNumber = new Map(source.map(recipe => [recipe.number, recipe.ingredients]));
+    const catalogue = [...source, ...coffee[locale], ...cola[locale]];
+    const byNumber = new Map(catalogue.map(recipe => [recipe.number, recipe.ingredients]));
     for (const [number, row] of Object.entries(recipes)) {
-      const parts = byNumber.get(Number(number)).split(" · ");
+      const parts = byNumber.get(Number(number)).split(/ · |, /);
       assert.equal(parts.length, Object.keys(row).length, number);
       for (const [id, quantity] of Object.entries(row)) {
-        assert.ok(Number.isInteger(quantity) && quantity > 0);
         const terms = [].concat(ingredients[id][locale]);
-        const index = parts.findIndex(part => terms.some(term => part === `${quantity} ${term}`));
-        assert.notEqual(index, -1, `#${number} ${id} ${quantity}`);
+        const start = prefix(Number(number), id, quantity, locale);
+        const index = parts.findIndex(part => terms.some(term => part === start + term));
+        assert.notEqual(index, -1, `#${number} ${id} ${start}`);
         parts.splice(index, 1);
       }
     }

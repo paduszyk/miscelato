@@ -37,7 +37,7 @@ cola to top up and rim salt. Only the lemon has a specified quantity.
   Expect 90 ml gin, 85 ml aperitivo, 60 ml lemon juice, 10 ml agave syrup,
   15 ml lychee liqueur and 15 grapes before garnish.
 
-## Reviewed mappings for recipes 1–50
+## Reviewed mappings for recipes 1–63
 
 [Recipe quantities](../public/data/recipe-ingredients.json) use recipe numbers
 as keys. Each row maps ingredient IDs to amounts per serving. Look up the
@@ -49,5 +49,13 @@ Language fields record exact source terms for verification. Polish uses both
 Source terms may be abbreviated or inflected. They need review before use
 as standalone shopping labels.
 
-Recipes 51–63 are pending. Treat an absent mapping as unsupported, never as
-an empty list. Mixed units will need a way to specify the unit per amount.
+Whole amounts are positive integers. Fractions use exact strings such as
+`"4/3"`. An object with `amount` and `unit` overrides the dictionary unit
+for that recipe. Recipe 57 uses fluid ounces for bourbon and simple syrup.
+Keep separate totals for each ingredient and unit. Recipe 58 shares the
+simple syrup ID because Polish and Italian use the same terms for both syrups.
+
+A `null` amount means an unmeasured requirement. Preserve it alongside any
+measured total, especially for cola in recipe 61. A missing recipe mapping
+indicates an unsupported recipe. Recipe 63's `lime-or-lemon` has two
+`choices` for one 15 ml portion. Keep it unresolved until a juice is chosen.

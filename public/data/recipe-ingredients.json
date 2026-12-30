@@ -48,5 +48,18 @@
   "47": {"prosecco": 90, "campari": 60, "soda-water": 30},
   "48": {"prosecco": 90, "limoncello": 45, "soda-water": 30},
   "49": {"prosecco": 100, "white-peach-puree": 50},
-  "50": {"prosecco": 75, "orange-juice": 75}
+  "50": {"prosecco": 75, "orange-juice": 75},
+  "51": {"gin": 60, "lemon-juice": 25, "simple-syrup": 15, "basil": 12},
+  "52": {"white-rum": 50, "lime-juice": 25, "simple-syrup": 15, "mint": 8, "soda-water": 50},
+  "53": {"bourbon": 60, "simple-syrup": 10, "mint": 8, "crushed-ice": null},
+  "54": {"whiskey": 50, "lemon": "1/2", "simple-syrup": 15, "mint": 6},
+  "55": {"gin": 60, "lime-juice": 25, "simple-syrup": 15, "mint": 6},
+  "56": {"irish-whiskey": 50, "black-coffee": 120, "thick-cream": 50, "sugar": 1},
+  "57": {"bourbon": {"amount": "3/2", "unit": "fl oz"}, "coffee-liqueur": "1/2", "espresso": 1, "simple-syrup": {"amount": "1/2", "unit": "fl oz"}},
+  "58": {"vodka": 50, "kahlua": 30, "simple-syrup": 10, "strong-espresso": 1},
+  "59": {"straight-rye-50": "4/3", "galliano-espresso": "2/3", "angostura-orange": 2},
+  "60": {"white-rum": 50, "cola": 120, "fresh-lime-juice": 10},
+  "61": {"vodka": 15, "tequila": 15, "white-rum": 15, "gin": 15, "cointreau": 15, "lemon-juice": 25, "simple-syrup": 30, "cola": null},
+  "62": {"jameson": 1, "cola": 150},
+  "63": {"olmeca-silver": 60, "cola": 150, "lime-or-lemon": 15, "rim-salt": null}
 }
