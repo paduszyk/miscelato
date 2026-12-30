@@ -554,6 +554,10 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
 }
 
 @media (width > 56rem) {
+  footer {
+    padding-block: 1rem;
+  }
+
   main:not([hidden]):has(> search:not([hidden])) {
     display: grid;
     grid-template-columns: 18rem minmax(0, 1fr);
