@@ -52,7 +52,7 @@ function prefix(number, id, value, locale) {
     return id === "lemon" || id === "passion-fruit-pulp" ? "" : digits + " ";
   }
   assert.ok(unit === "ml" || unit === "fl oz");
-  if (number <= 50 || (number >= 71 && number !== 78 && ![73, 74].includes(number))) {
+  if (number <= 50 || (number >= 71 && ![73, 74].includes(number))) {
     assert.equal(unit, "ml");
     return digits + " ";
   }
