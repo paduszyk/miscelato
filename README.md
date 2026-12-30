@@ -22,9 +22,9 @@ language without losing your place.
 
 ## Plan servings
 
-Use **+** beside a cocktail to add it to your basket. Select its serving count
-or open the basket in the navigation to adjust portions. Reducing the count
-to zero removes the cocktail. Selections stay in this browser when local
+Use **−** and **+** beside each cocktail to adjust servings directly in the
+menu. Zero removes the drink. The basket icon counts distinct cocktails.
+Select it to review your order. Selections stay in this browser when local
 storage is available.
 
 In the basket, enter your name under **My drinks** and choose **Export JSON**

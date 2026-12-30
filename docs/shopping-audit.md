@@ -147,14 +147,17 @@ recipe counts servings. The basket opens on the personal list.
 
 Repeat these checks on narrow and wide layouts in Polish, English and Italian.
 
-1. Activate + beside Enzoni with Enter. Confirm the recipe stays collapsed.
-   Activate its new count to open the basket and use Space on + to reach two.
-2. Press Escape and verify focus returns to the recipe count. Reload and
-   check that two servings remain when local storage is available.
+1. Press Enter then Space on + beside Enzoni. Verify the count reaches two,
+   the recipe stays collapsed and the basket stays closed. Try reaching 12,
+   then subtract back to two. The basket icon should still show one cocktail.
+2. Open the navigation basket and confirm two servings. Press Escape and
+   verify focus returns to the basket icon. Reload and check that two
+   servings remain when local storage is available.
 3. Search for vodka and switch languages. Open the navigation basket and
    verify Enzoni still has two servings despite being filtered out.
 4. Subtract twice. Check the empty message and focus on the close button.
-   Clear the search and verify Enzoni shows + again.
+   Clear the search and verify Enzoni shows zero with − disabled. Repeat
+   from the menu and verify focus moves to + when the count reaches zero.
 
 ## Party planner checks
 

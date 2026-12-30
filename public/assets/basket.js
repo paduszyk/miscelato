@@ -7,8 +7,6 @@ import { openShoppingStorage } from "./shopping-storage.js";
 const copy = {
   pl: {
     title: "Koszyk",
-    add: "Dodaj do koszyka",
-    edit: "Zmień liczbę porcji",
     more: "Dodaj porcję",
     less: "Odejmij porcję",
     remove: "Usuń",
@@ -18,8 +16,6 @@ const copy = {
   },
   en: {
     title: "Basket",
-    add: "Add to basket",
-    edit: "Edit servings",
     more: "Add a serving",
     less: "Subtract a serving",
     remove: "Remove",
@@ -29,8 +25,6 @@ const copy = {
   },
   it: {
     title: "Carrello",
-    add: "Aggiungi al carrello",
-    edit: "Modifica porzioni",
     more: "Aggiungi una porzione",
     less: "Riduci di una porzione",
     remove: "Rimuovi",
@@ -53,7 +47,7 @@ export function configureBasket(recipes, language, close) {
   done.textContent = close;
   panel.querySelector("h2").textContent = text.title;
   const names = new Map(recipes.map(recipe => [recipe.number, recipeName(recipe)]));
-  const buttons = new Map();
+  const controls = new Map();
   function show() {
     planner.showList();
     panel.showModal();
@@ -67,18 +61,27 @@ export function configureBasket(recipes, language, close) {
     refresh();
   }
 
-  for (const id of names.keys()) {
-    const button = document.createElement("button");
-    button.className = "basket-add";
-    document.getElementById("recipe-" + id).append(button);
-    buttons.set(id, button);
-    button.onclick = () => {
-      if (button.dataset.selected) show();
-      else {
-        change(id, 1);
-        if (list.status !== "saved") show();
-      }
-    };
+  for (const [id, name] of names) {
+    const group = document.createElement("div");
+    group.className = "servings";
+    const count = document.createElement("output");
+    count.setAttribute("aria-label", name);
+    function step(delta, label) {
+      const button = document.createElement("button");
+      button.title = label + " · " + name;
+      button.setAttribute("aria-label", button.title);
+      button.onclick = () => {
+        const next = Number(count.value) + delta;
+        if (next === 0) plus.focus({ preventScroll: true });
+        change(id, next);
+      };
+      return button;
+    }
+    const minus = step(-1, text.less);
+    const plus = step(1, text.more);
+    group.append(minus, count, plus);
+    document.getElementById("recipe-" + id).append(group);
+    controls.set(id, { minus, count });
   }
 
   function refresh() {
@@ -94,12 +97,10 @@ export function configureBasket(recipes, language, close) {
     toggle.querySelector("span").textContent = drinks.length;
     toggle.title = text.title;
     toggle.setAttribute("aria-label", text.title + " · " + drinks.length);
-    for (const [id, button] of buttons) {
-      const count = quantities.get(id);
-      button.dataset.selected = count || "";
-      button.textContent = count || "+";
-      button.title = (count ? text.edit : text.add) + " · " + names.get(id);
-      button.setAttribute("aria-label", button.title + (count ? " · " + count : ""));
+    for (const [id, { minus, count }] of controls) {
+      const value = quantities.get(id) ?? 0;
+      minus.disabled = value === 0;
+      if (count.value !== String(value)) count.value = String(value);
     }
     const total = drinks.reduce((sum, d) => sum + d.servings, 0);
     panel.querySelector("p").textContent = total ? text.total + " · " + total : text.empty;

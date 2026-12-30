@@ -1156,11 +1156,136 @@ nav button[aria-controls]:hover,
 }
 #catalogue li {
   position: relative;
+  container-type: inline-size;
 }
-#catalogue li:has(.basket-add) summary {
-  margin-right: 3.25rem;
+#catalogue li:has(.servings) summary {
+  margin-right: 7rem;
 }
-.basket-add,
+.servings {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  color: var(--wine);
+}
+details[open] + .servings {
+  top: 1.75rem;
+}
+.servings output {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  text-align: center;
+  font:
+    600 0.9375rem/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.servings button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+  touch-action: manipulation;
+}
+.servings button:focus-visible {
+  outline-offset: -5px;
+}
+.servings button::before,
+.servings button::after {
+  grid-area: 1/1;
+  content: "";
+}
+.servings button::before {
+  width: 1.6875rem;
+  height: 1.6875rem;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px #cda699;
+}
+.servings button::after {
+  width: 11px;
+  height: 2px;
+  background: currentColor;
+}
+.servings button:last-child::before {
+  background: var(--wine);
+  box-shadow: none;
+}
+.servings button:last-child::after {
+  height: 11px;
+  background:
+    linear-gradient(white, white) center/100% 2px no-repeat,
+    linear-gradient(white, white) center/2px 100% no-repeat;
+}
+.servings button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.servings button:disabled + output {
+  color: #806d60;
+  font-weight: 400;
+}
+.servings button:enabled:active::before {
+  transform: scale(0.9);
+}
+@media (hover: hover) {
+  .servings button:first-child:enabled:hover::before {
+    background: #f3e4d8;
+  }
+  .servings button:last-child:hover::before {
+    background: #651d29;
+  }
+}
+@media (forced-colors: active) {
+  .servings button::before {
+    border: 1px solid ButtonText;
+  }
+  .servings button::after {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+  .servings button:last-child::after {
+    background:
+      linear-gradient(ButtonText, ButtonText) center/100% 2px no-repeat,
+      linear-gradient(ButtonText, ButtonText) center/2px 100% no-repeat;
+  }
+}
+@container (23rem <= width < 27rem) {
+  #catalogue details:not([open]) h3 {
+    grid-template-columns: 1.6rem 4.5rem 1fr 1.1rem;
+    font-size: 1.2rem;
+  }
+  #catalogue details:not([open]) .watercolor {
+    width: 4rem;
+  }
+}
+@container (width < 23rem) {
+  #catalogue h3 {
+    font-size: 1.1rem;
+  }
+  #catalogue details:not([open]) h3 {
+    grid-template-columns: 1.4rem 3.5rem 1fr 1rem;
+  }
+  #catalogue details:not([open]) .watercolor {
+    width: 3.1rem;
+  }
+  #catalogue h3 i {
+    font-size: 0.9rem;
+  }
+}
+@container (width < 20rem) {
+  #catalogue details:not([open]) h3 {
+    grid-template-columns: 2.8rem 1fr 1rem;
+  }
+  #catalogue details:not([open]) h3 span:first-child {
+    display: none;
+  }
+  #catalogue details:not([open]) .watercolor {
+    width: 2.6rem;
+  }
+}
 #basket-panel li button {
   width: 2.75rem;
   border: 1px solid var(--rule);
@@ -1168,16 +1293,6 @@ nav button[aria-controls]:hover,
   font-size: 1.35rem;
   text-decoration: none;
 }
-.basket-add {
-  position: absolute;
-  right: 0;
-  top: 1.625rem;
-}
-details[open] + .basket-add {
-  top: 0.6rem;
-}
-.basket-add:not([data-selected=""]),
-.basket-add:hover,
 #basket-panel li button:hover {
   background: var(--wine);
   color: #fcf7ed;
