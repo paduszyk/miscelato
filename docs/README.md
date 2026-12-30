@@ -92,6 +92,8 @@ recipe returns focus to its summary.
 
 ## Content
 
+See the [shopping list audit](shopping-audit.md) for quantity and unit exceptions.
+
 The read-only source is `Miscelato-recipes.zip`. Read its README before
 importing. Keep the archive and any extracted source outside this repository.
 
