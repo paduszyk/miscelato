@@ -99,6 +99,10 @@ to close it and return focus to its heading. Closed groups list your active
 choices. When there are results, press Tab from search and then Enter to
 skip the filters and focus the first matching recipe.
 
+On a phone, open Enzoni and rotate to landscape and back. Check that the
+recipe labels and instructions stay smaller than the drink title and that
+pinch zoom still works.
+
 Select a recipe row or focus it and press Enter or Space to show quantities,
 method, garnish when supplied, serving guidance and any variant note.
 Names appear without asterisks. Only the expanded recipe says that it is

@@ -516,6 +516,9 @@ details div {
 }
 
 #catalogue details div {
+  /* Keep Safari from enlarging long recipe lines after rotation. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   font-size: clamp(0.9375rem, 4cqi, 1rem);
 }
 
