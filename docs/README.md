@@ -55,10 +55,11 @@ Each pictogram has a two-line localized caption on its right.
 Screen readers announce a shared warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and
 [paduszyk/miscelato](https://github.com/paduszyk/miscelato) link to the repository.
-The Pages and Vercel preview workflows replace the `<!-- deployed-commit -->`
-marker with an eight-character commit link below the repository name. A branch
+The Pages workflow replaces the `<!-- deployed-commit -->` marker with a link to
+the released tag, such as `v1.2.0`, below the repository name; the Vercel preview
+workflow uses an eight-character commit link instead. A branch
 icon appears beside the commit hash. The GitHub logo is centered vertically
-beside both links. Local previews omit the commit link.
+beside both links. Local previews omit this link.
 Each entry shows its number, name and taste when supplied. Use the flags to
 change languages. Hover over a flag to see the language name. The current catalogue stays visible while the
 translation loads. Miscelato keeps expanded recipes open by number and
@@ -360,9 +361,13 @@ formatting. Run `npm test` to run the tests and check the entry script syntax.
 The [GitHub Actions check workflow](../.github/workflows/checks.yml) installs
 the development tools and runs lint and tests on Node.js 24 for pushes and
 pull requests. It has read-only access to repository contents. The
-[GitHub Pages workflow](../.github/workflows/deploy.yml) publishes the contents
-of `public/` on pushes to `main`; its manual trigger also deploys only from
-`main`. Set Pages' build and deployment source to **GitHub Actions** in the
+[release and Pages workflow](../.github/workflows/deploy.yml) runs lint and
+tests on pushes to `main`, then uses [`scripts/release.mjs`](../scripts/release.mjs)
+to derive the next `vMAJOR.MINOR.PATCH` tag from Conventional Commits since the
+latest tag (`fix:` patch, `feat:` minor, `!` or `BREAKING CHANGE:` major;
+the first release starts from `v0.0.0`). It creates a GitHub release and
+publishes `public/` only when a release is created. Its manual trigger
+redeploys the latest tag from `main`. Set Pages' build and deployment source to **GitHub Actions** in the
 repository settings. The [Vercel preview workflow](../.github/workflows/preview.yml)
 deploys the tested commit after the checks workflow succeeds on a same-repository
 pull request. It needs a `VERCEL_TOKEN` Actions secret; Vercel preview URLs are
