@@ -45,7 +45,8 @@ places the warning pictograms on the left and the branding on the right.
 The desktop row below contains copyright, “Suggest a cocktail”, “Report an
 issue” and the GitHub panel. The links open the recipe submission section
 and GitHub Issues. At 44rem and below, the centered pictograms and branding
-stack above two equal-width links for suggestions and issue reports.
+stack above two equal-width links for suggestions and issue reports. Each link
+centers its icon above its label.
 A horizontal rule separates these links from the mobile bottom row, with
 copyright on the left and GitHub on the right.
 Miscelato appears beside the glass at every screen width.
