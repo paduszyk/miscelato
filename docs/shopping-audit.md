@@ -201,6 +201,12 @@ order. Add the order to a party and verify the party starts unchecked.
 Check it there too and reload. Increase the personal order and verify only
 its gin reopens. Replace the party order and verify its gin reopens as well.
 
+In both modes, press Enter on **Copy list**. Verify that a checkmark and
+**Copied** appear inside the button without shifting the list. The original
+label should return after two seconds or when a checkbox changes. With
+clipboard access blocked, verify that the manual copy field includes the
+current checkmarks.
+
 ## Keyboard regression check across views
 
 1. Add a drink, open the bar guide and open the basket from the navigation.

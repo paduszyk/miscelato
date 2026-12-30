@@ -1512,8 +1512,41 @@ details[open] + .servings {
   text-decoration: line-through;
 }
 
-.shopping button {
-  margin-right: 0.8rem;
+.copy-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 9.25rem;
+  margin: 0.8rem auto 0;
+  border: 1px solid var(--rule);
+  border-radius: 2rem;
+  font:
+    600 0.875rem system-ui,
+    sans-serif;
+  text-decoration: none;
+}
+.copy-list:hover {
+  background: #f6e8df;
+  border-color: currentColor;
+}
+.copy-list.copied {
+  color: #32583e;
+  background: #e9efe2;
+  border-color: #a7bda0;
+}
+.copy-list:not(.copied) svg > path,
+.copy-list.copied svg > g {
+  display: none;
+}
+.shopping h2:first-of-type {
+  margin-top: 0.85rem;
+}
+.copy-list + span:not(:empty) {
+  display: block;
+  text-align: center;
+  font-size: 1rem;
+  margin: 0.6rem 0;
 }
 .shopping textarea {
   box-sizing: border-box;

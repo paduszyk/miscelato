@@ -223,15 +223,35 @@ export function renderChecklist(panel, record, language, warning) {
   manual.readOnly = true;
   manual.setAttribute("aria-label", titles[language]);
   const words = sharing[language];
-  copy.textContent = words.copy;
+  copy.className = "copy-list";
+  copy.innerHTML = `<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+    stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <g><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></g>
+    <path d="m3 10 5 5 9-10"/>
+  </svg>`;
+  const caption = document.createElement("span");
+  caption.setAttribute("aria-live", "polite");
+  copy.append(caption);
+  let timer;
+  function resetCopy() {
+    clearTimeout(timer);
+    copy.classList.remove("copied");
+    caption.textContent = words.copy;
+    manual.hidden = true;
+    feedback.textContent = "";
+  }
+  resetCopy();
   body.append(copy, feedback, manual);
   copy.onclick = async () => {
     const text = checklistText(rows, language, checks);
     try {
       await navigator.clipboard.writeText(text);
-      feedback.textContent = words.copied;
-      manual.hidden = true;
+      resetCopy();
+      copy.classList.add("copied");
+      caption.textContent = words.copied;
+      timer = setTimeout(resetCopy, 2000);
     } catch {
+      resetCopy();
       feedback.textContent = words.manual;
       manual.value = text;
       manual.hidden = false;
@@ -255,8 +275,7 @@ export function renderChecklist(panel, record, language, warning) {
       box.onchange = () => {
         if (box.checked) checks.set(key(row), row.amount);
         else checks.delete(key(row));
-        manual.hidden = true;
-        feedback.textContent = "";
+        resetCopy();
         message.textContent = save() ? "" : warning;
         update();
       };
