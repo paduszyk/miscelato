@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#32634b">
+  <g stroke="#32634b" fill="none">
+    <path fill="#f3f5e6" stroke-width="3.5"
+      d="M50 4C76 3 97 25 96 50S76 97 49 96 3 75 4 49 24 5 50 4Z"/>
+    <circle cx="50" cy="50" r="40" stroke-width="1.8"/>
+  </g>
+  <path id="sprig" d="M50 34Q38 33 33 23Q46 22 50 34Q54 22 67 23Q62 33 50 34Z"/>
+  <use href="#sprig" transform="rotate(180 50 50)"/>
+  <text x="50" y="61" text-anchor="middle" font-family="Georgia, serif"
+    font-weight="bold" font-size="32" textLength="68" lengthAdjust="spacingAndGlyphs">0.0%</text>
+</svg>

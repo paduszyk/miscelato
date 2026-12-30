@@ -158,3 +158,12 @@ export function recipeDetails(recipe, text) {
   if (recipe.name.endsWith("*")) notes.push(text.variant);
   return { fields, notes };
 }
+
+/** Only mark verified zero-alcohol recipes with no conflicting alcohol base. */
+export function isZeroAlcohol(mapping) {
+  return (
+    mapping?.zeroAlcohol === true &&
+    mapping.bases?.length === 1 &&
+    mapping.bases[0] === "alcoholFree"
+  );
+}

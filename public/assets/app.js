@@ -3,6 +3,7 @@
 import {
   filterRecipes,
   groupRecipes,
+  isZeroAlcohol,
   recipeDetails,
   recipeName,
   watercolorPath,
@@ -91,7 +92,7 @@ function configureQuiz(recipes, language, signal) {
     heading.tabIndex = -1;
     panel.replaceChildren(title);
     if (step.recipe) {
-      const image = watercolor(watercolorPath(step.recipe));
+      const image = watercolor(watercolorPath(step.recipe), step.recipe.zeroAlcohol);
       const description = element("p", step.description);
       const show = document.createElement("button");
       show.className = "show-recipe";
@@ -217,7 +218,7 @@ function renderRecipe(recipe, text) {
   summary.id = `summary-${number}`;
   const heading = document.createElement("h3");
   heading.append(element("span", String(number).padStart(2, "0")));
-  if (recipe.image) heading.append(watercolor(watercolorPath(recipe)));
+  if (recipe.image) heading.append(watercolor(watercolorPath(recipe), recipe.zeroAlcohol));
   const title = element("span", recipeName(recipe));
   if (taste) title.append(element("i", taste));
   heading.append(title);
@@ -282,13 +283,20 @@ function updateViewLabels(text) {
 }
 
 /** Create a decorative watercolor image frame. */
-function watercolor(path) {
+function watercolor(path, zeroAlcohol = false) {
   const frame = document.createElement("span");
   frame.className = "watercolor";
   const image = document.createElement("img");
   image.alt = "";
   image.src = path;
   frame.append(image);
+  if (zeroAlcohol) {
+    const seal = document.createElement("img");
+    seal.className = "zero-seal";
+    seal.src = "./assets/zero-seal.svg";
+    seal.alt = "0.0%";
+    frame.append(seal);
+  }
   return frame;
 }
 
@@ -580,6 +588,9 @@ async function loadCatalogue(language) {
           language,
         )
       : originals;
+    for (const recipe of recipes) {
+      recipe.zeroAlcohol = isZeroAlcohol(filters.recipes[recipe.number]);
+    }
     const groups = groupRecipes(recipes);
     if (signal.aborted) return;
     if (!groups.size) {

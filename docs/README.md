@@ -215,6 +215,11 @@ give each option a language-independent key and Polish, English and Italian labe
 Look up `recipes` by the decimal string of the recipe number in any
 catalogue. Each entry lists the applicable keys for both controls.
 
+For a verified 0.0% recipe, set `"zeroAlcohol": true` and `"bases": ["alcoholFree"]` in its
+entry. This adds a green seal to catalogue and quiz illustrations in every
+language. Recipe 68 stays unmarked because its non-alcoholic ginger beer
+has no specified ABV.
+
 Base tags describe the main alcohols in the drink. A mixed base can have
 several tags, as in gin and aperitivo for Enzoni. A supporting ingredient
 such as the cognac in recipe 10 need not count as a base. Whiskey includes

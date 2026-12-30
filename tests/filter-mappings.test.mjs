@@ -9,7 +9,11 @@ import cola from "../public/data/cola.json" with { type: "json" };
 import mocktails from "../public/data/mocktails.json" with { type: "json" };
 import tropical from "../public/data/tropical.json" with { type: "json" };
 import coffee from "../public/data/coffee.json" with { type: "json" };
-import { filterRecipes, withFlavorDescriptions } from "../public/assets/catalogue.js";
+import {
+  filterRecipes,
+  isZeroAlcohol,
+  withFlavorDescriptions,
+} from "../public/assets/catalogue.js";
 
 const options = {
   bases: [
@@ -216,4 +220,11 @@ test("every recipe has a localized flavor description without overwriting suppli
       assert.equal(recipes.find(recipe => recipe.number === number).taste, "");
     }
   }
+});
+
+test("the 0.0% seal requires verification and an exclusively alcohol-free base", () => {
+  const marked = Object.keys(filters.recipes).filter(key => isZeroAlcohol(filters.recipes[key]));
+  assert.deepEqual(marked.map(Number), [69, 70, 71, 72, 73, 74, 75, 76, 77]);
+  assert.ok(!isZeroAlcohol({ zeroAlcohol: true, bases: ["alcoholFree", "gin"] }));
+  assert.ok(!isZeroAlcohol({ zeroAlcohol: "false", bases: ["alcoholFree"] }));
 });
