@@ -53,7 +53,8 @@ A horizontal rule separates these links from the mobile bottom row, with
 copyright on the left and GitHub on the right.
 The glass and Miscelato name form one homepage link at every screen width.
 The logo height matches the site name’s font size.
-Each pictogram has a two-line localized caption on its right.
+Each pictogram has a localized caption on its right. At 27rem and below,
+the pictograms sit above their captions in three equal columns.
 Screen readers announce a shared warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and
 [paduszyk/miscelato](https://github.com/paduszyk/miscelato) link to the repository.
