@@ -459,7 +459,7 @@ details[open] summary {
   position: absolute;
   top: 3%;
   right: 3%;
-  width: clamp(2rem, 30%, 4rem);
+  width: clamp(1.5rem, 20%, 3rem);
   height: auto;
   transform: rotate(-12deg);
   pointer-events: none;
