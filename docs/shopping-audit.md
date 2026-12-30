@@ -59,3 +59,16 @@ A `null` amount means an unmeasured requirement. Preserve it alongside any
 measured total, especially for cola in recipe 61. A missing recipe mapping
 indicates an unsupported recipe. Recipe 63's `lime-or-lemon` has two
 `choices` for one 15 ml portion. Keep it unresolved until a juice is chosen.
+
+## Calculating a list
+
+Pass an array of `{ recipeId, servings }` to `calculateShoppingList` in
+[shopping-list.js](../public/assets/shopping-list.js). For a party, pass
+`guests.flatMap(guest => guest.drinks)` after resolving duplicate guests.
+Every selection counts. Unknown recipe numbers, invalid serving counts
+and totals above the safe integer limit raise errors.
+
+Rows appear in first-use order with `id`, `unit` and `amount`. Fractions
+remain reduced strings. Unmeasured rows have both unit and amount set to
+`null`. Identify checklist rows by both ID and unit. A row with `choices`
+represents one unresolved requirement. Garnishes are outside this calculation.
