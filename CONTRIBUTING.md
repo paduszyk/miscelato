@@ -6,9 +6,9 @@ Check the [catalogue](https://paduszyk.github.io/miscelato/) and
 [existing issues](https://github.com/paduszyk/miscelato/issues) for the drink.
 If someone has already suggested it, add your notes to that discussion.
 
-Otherwise, [open an issue](https://github.com/paduszyk/miscelato/issues/new)
-with the cocktail's name in the title. In the description, include as much
-as you know about the recipe.
+Otherwise, use **Suggest a drink** in the [issue chooser](https://github.com/paduszyk/miscelato/issues/new/choose).
+Put the cocktail's name in the title and include as much as you know about
+the recipe.
 
 - List the ingredients with quantities and units.
 - Describe how to prepare and serve the drink, including any garnish.
@@ -16,6 +16,13 @@ as you know about the recipe.
 
 You can propose a recipe in one language. You don't need to prepare a
 translation, draw an illustration or edit the catalogue files.
+
+## Report a bug or request a feature
+
+Check [existing issues](https://github.com/paduszyk/miscelato/issues) first.
+Use **Report a bug** for something that behaves unexpectedly, or **Request a
+feature** for an improvement to the catalogue.
+[Choose an issue template](https://github.com/paduszyk/miscelato/issues/new/choose).
 
 ## Submit a pull request
 
