@@ -82,6 +82,21 @@ test("one invalid guest rejects the entire party", () => {
   ]) {
     reject({ ...invalid, drinks: [drink] });
   }
-  const large = () => setServings(createList(), 1, 200_000_000_000_000);
+  const large = () => ({
+    ...createList(),
+    drinks: [{ recipeId: 1, servings: 200_000_000_000_000 }],
+  });
   assert.throws(() => serializeShoppingJSON({ ...party, guests: [large(), large()] }), RangeError);
+});
+
+test("the serving limit applies per recipe and guest, including file imports", async () => {
+  const full = setServings(setServings(guest(), 59, 99), 1, 99);
+  assert.throws(() => setServings(full, 59, 100), RangeError);
+  const party = createParty("", [full, setServings(guest(), 59, 99)]);
+  assert.deepEqual(await readShoppingFile(createShoppingFile(party)), party);
+  full.drinks[0].servings = 100;
+  for (const record of [full, createParty("", [full])]) {
+    assert.deepEqual(parseShoppingJSON(JSON.stringify(record)), record);
+    await assert.rejects(readShoppingFile(createShoppingFile(record)), RangeError);
+  }
 });

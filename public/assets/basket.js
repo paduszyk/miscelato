@@ -1,7 +1,7 @@
 import { renderChecklist } from "./checklist.js";
 import { configurePlanner } from "./planner.js";
 import { recipeName } from "./catalogue.js";
-import { setServings } from "./shopping-state.js";
+import { maxServings, setServings } from "./shopping-state.js";
 import { openShoppingStorage } from "./shopping-storage.js";
 
 const copy = {
@@ -72,7 +72,8 @@ export function configureBasket(recipes, language, close) {
       button.title = label + " · " + name;
       button.setAttribute("aria-label", button.title);
       button.onclick = () => {
-        const next = Number(count.value) + delta;
+        const next = Math.min(maxServings, Number(count.value) + delta);
+        if (next === maxServings) minus.focus({ preventScroll: true });
         if (next === 0) plus.focus({ preventScroll: true });
         change(id, next);
       };
@@ -82,7 +83,7 @@ export function configureBasket(recipes, language, close) {
     const plus = step(1, text.more);
     group.append(minus, count, plus);
     document.getElementById("recipe-" + id).append(group);
-    controls.set(id, { minus, count });
+    controls.set(id, { minus, count, plus });
   }
 
   function refresh() {
@@ -99,9 +100,10 @@ export function configureBasket(recipes, language, close) {
     toggle.querySelector("span").textContent = total || "";
     toggle.title = text.title;
     toggle.setAttribute("aria-label", text.title + " · " + text.total + " · " + total);
-    for (const [id, { minus, count }] of controls) {
+    for (const [id, { minus, count, plus }] of controls) {
       const value = quantities.get(id) ?? 0;
       minus.disabled = value === 0;
+      plus.disabled = value >= maxServings;
       if (count.value !== String(value)) count.value = String(value);
     }
     const status = panel.querySelector("p");
@@ -126,12 +128,17 @@ export function configureBasket(recipes, language, close) {
       amount.textContent = servings;
       function step(delta, label) {
         const button = document.createElement("button");
+        button.disabled = delta > 0 && servings >= maxServings;
         button.title = label;
         button.setAttribute("aria-label", label + " · " + name.textContent);
         button.onclick = () => {
-          change(recipeId, servings + delta);
+          change(recipeId, Math.min(maxServings, servings + delta));
           const next = rows.children[index] ?? rows.lastElementChild;
-          const target = next?.querySelectorAll("button")[delta > 0 ? 1 : 0];
+          const target = next?.querySelector(
+            delta > 0 && servings + delta < maxServings
+              ? "button:last-child"
+              : "button:first-child",
+          );
           (target ?? done).focus();
         };
         return button;

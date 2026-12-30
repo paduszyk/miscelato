@@ -1,5 +1,5 @@
 import { calculateShoppingList } from "./shopping-list.js";
-import { partyInventory } from "./shopping-state.js";
+import { maxServings, partyInventory } from "./shopping-state.js";
 
 const listFormat = "miscelato-shopping-list";
 const partyFormat = "miscelato-party";
@@ -66,5 +66,11 @@ export function createShoppingFile(record) {
 }
 
 export async function readShoppingFile(file) {
-  return parseShoppingJSON(await file.text());
+  // Keep older browser records readable while enforcing the limit on new imports.
+  const record = parseShoppingJSON(await file.text());
+  for (const list of record.guests ?? [record]) {
+    if (list.drinks.some(drink => drink.servings > maxServings))
+      throw new RangeError("Too many servings");
+  }
+  return record;
 }

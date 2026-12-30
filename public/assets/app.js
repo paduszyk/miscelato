@@ -226,18 +226,15 @@ function renderRecipe(recipe, text) {
   summary.append(heading);
 
   const body = recipeBody(recipe, text);
-  const close = element("button", text.close);
   /** Close the recipe disclosure and return focus to its summary. */
   function collapse() {
     details.open = false;
     summary.focus();
   }
-  close.addEventListener("click", collapse);
   /** Close an expanded recipe when Escape is pressed inside it. */
   details.addEventListener("keydown", event => {
     if (event.key === "Escape" && details.open) collapse();
   });
-  body.append(close);
   details.append(summary, body);
   return details;
 }
