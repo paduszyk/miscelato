@@ -49,7 +49,7 @@ stack above two equal-width links for suggestions and issue reports. Each link
 centers its icon above its label.
 A horizontal rule separates these links from the mobile bottom row, with
 copyright on the left and GitHub on the right.
-Miscelato appears beside the glass at every screen width.
+The glass and Miscelato name form one homepage link at every screen width.
 The logo height matches the site name’s font size.
 Each pictogram has a two-line localized caption on its right.
 Screen readers announce a shared warning against

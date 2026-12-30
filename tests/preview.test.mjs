@@ -35,8 +35,9 @@ test("local preview serves the catalogue under its project path", async t => {
     footer,
     /class="alcohol-warning".*class="footer-brand".*id="feedback".*class="repository"/s,
   );
-  assert.match(footer, /<svg [^>]*height="1em"[^>]*>\s+<use href="#miscelato-logo"/);
-  assert.match(footer, /<p class="footer-name">Miscelato<\/p>/);
+  const footerBrand = footer.match(/<a class="footer-brand" href="\.\/">(.*?)<\/a>/s)[1];
+  assert.match(footerBrand, /<svg [^>]*height="1em"[^>]*>\s+<use href="#miscelato-logo"/);
+  assert.match(footerBrand, /<p class="footer-name">Miscelato<\/p>/);
   const warning = footer.match(
     /<div\s+class="alcohol-warning"\s+role="img"\s+aria-label="Nie pij alkoholu[^"]+"\s*>(.*?)<\/div>/s,
   )[1];
