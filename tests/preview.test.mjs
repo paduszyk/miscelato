@@ -65,6 +65,10 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.match(footer, /<small>© 2026 Kamil Paduszyński<\/small>/);
   assert.equal(footer.match(/class="repository"/g).length, 1);
   assert.doesNotMatch(footer, /recipe-total|artwork-credit/);
+  assert.match(
+    html,
+    /<dialog id="basket-panel"[^>]*>[^]*?class="manual-link"[^>]*>\s*<svg[^>]*>\s*<use href="#manual-book"/,
+  );
   const actions = footer.match(/<div class="footer-actions">(.*?)<\/div>/s)[1];
   assert.equal(actions.match(/<a\s/g).length, 4);
   assert.match(actions, /class="manual-link" href="\.\/manual\.html"[^>]*>\s*<svg/);

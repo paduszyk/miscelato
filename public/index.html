@@ -130,7 +130,12 @@
           </svg>
         </button>
       </form>
-      <a class="manual-link" href="./manual.html" target="_blank" rel="noopener"><span></span> ↗</a>
+      <a class="manual-link" href="./manual.html" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#manual-book" />
+        </svg>
+        <span></span>
+      </a>
       <div class="planner-modes">
         <button id="personal-mode"></button><button id="party-mode"></button>
       </div>
@@ -307,7 +312,7 @@
           </a>
           <a class="manual-link" href="./manual.html" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14" />
+              <path id="manual-book" d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14" />
             </svg>
             <span>Instrukcja listy zakupów</span>
           </a>

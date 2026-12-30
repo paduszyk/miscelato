@@ -582,8 +582,9 @@ footer {
   gap: 1rem;
 }
 
-.footer-actions a {
-  display: inline-flex;
+.footer-actions a,
+.manual-link {
+  display: flex;
   align-items: center;
   gap: 0.4rem;
   min-height: 1.5rem;
@@ -595,7 +596,8 @@ footer {
   color: #ffb6ab;
 }
 
-.footer-actions svg {
+.footer-actions svg,
+.manual-link svg {
   width: 1.125rem;
   height: 1.125rem;
   flex-shrink: 0;
@@ -666,7 +668,8 @@ footer {
     text-align: center;
   }
 
-  .footer-actions a {
+  .footer-actions a,
+  .manual-link {
     display: grid;
     grid-template-rows: auto 1fr;
     justify-items: center;
@@ -1885,11 +1888,15 @@ nav button[aria-controls]:hover {
 }
 
 #basket-panel .manual-link {
-  display: block;
+  color: #705b50;
   width: fit-content;
   margin-inline: auto;
   padding-block: 0.75rem;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+}
+
+#basket-panel .manual-link:is(:hover, :focus-visible) {
+  color: var(--wine);
 }
 
 .manual {
