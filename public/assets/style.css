@@ -866,7 +866,8 @@ nav [role="group"] {
     row-gap: 1.25rem;
   }
 
-  nav [role="group"] {
+  #basket,
+  #basket[hidden] + [role="group"] {
     margin-left: auto;
   }
 

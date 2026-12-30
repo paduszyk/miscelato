@@ -145,7 +145,8 @@ new identity. If removal fails it returns false and retains the current state.
 The navigation badge counts distinct recipes and disappears at zero.
 At 320, 360, 390 and 1280 pixels, compare zero, one and 12 distinct drinks.
 The icon should stay centered in its button with the badge clear of the
-basket handle. Check that the language buttons stay on the same row.
+basket handle. On mobile, verify the basket sits immediately left of the
+language buttons, with any spare space between the quiz and basket.
 The number beside a selected recipe counts servings. The basket opens on the personal list.
 
 Repeat these checks on narrow and wide layouts in Polish, English and Italian.
