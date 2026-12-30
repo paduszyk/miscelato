@@ -864,6 +864,10 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
 }
 
 @media (width > 56rem) {
+  footer {
+    padding-block: 1rem;
+  }
+
   main:not([hidden]):has(> search:not([hidden])) {
     display: grid;
     grid-template-columns: 18rem minmax(0, 1fr);
@@ -1043,6 +1047,28 @@ nav [role="group"] {
 }
 
 @media (max-width: 38rem) {
+  footer {
+    padding-block: 0.75rem;
+  }
+
+  .credits {
+    gap: 0.5rem;
+  }
+
+  .repository {
+    gap: 0.25rem;
+    min-height: 2.75rem;
+  }
+
+  .repository svg {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .repository a {
+    min-height: 1.25rem;
+  }
+
   nav:not([hidden]) {
     column-gap: 0;
   }
