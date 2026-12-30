@@ -102,7 +102,8 @@ method, garnish when supplied, serving guidance and any variant note.
 Names appear without asterisks. Only the expanded recipe says that it is
 a twist on a classic, in a highlighted note that stands apart from the
 serving guidance.
-Select the row again to collapse it. The Close button or Escape inside the
+Select the row again to collapse it. The name returns to its original color
+even if the pointer stays over it. The Close button or Escape inside the
 recipe returns focus to its summary.
 
 ## Content

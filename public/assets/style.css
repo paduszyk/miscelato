@@ -425,7 +425,7 @@ summary:not(.cookie-info > summary)::-webkit-details-marker {
   display: none;
 }
 
-summary:hover,
+summary:where(:not(#catalogue *)):hover,
 details[open] summary {
   color: var(--wine);
 }
