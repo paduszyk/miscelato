@@ -15,6 +15,15 @@ test("recipe thumbnails keep their compact layout when expanded", () => {
   assert.doesNotMatch(css, /#catalogue details:not\(\[open\]\)/);
 });
 
+test("recipe serving controls use the same positions when expanded", () => {
+  const css = readFileSync(new URL("../public/assets/style.css", import.meta.url), "utf8");
+  assert.match(css, /#catalogue \.servings\s*\{[^}]*top:\s*3rem;/);
+  for (const top of ["2.5rem", "2.05rem", "1.8rem"]) {
+    assert.match(css, new RegExp(`#catalogue \\.servings\\s*\\{\\s*top: ${top};`));
+  }
+  assert.doesNotMatch(css, /details\[open\]\s*\+\s*\.servings/);
+});
+
 test("local preview serves the catalogue under its project path", async t => {
   const server = createPreview();
   server.listen(0, "127.0.0.1");
