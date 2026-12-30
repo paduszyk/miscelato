@@ -107,6 +107,7 @@ function configureQuiz(recipes, language, signal) {
     const actions = document.createElement("div");
     actions.className = "quiz-actions";
     const reset = element("button", step.recipe ? quiz.retry : text.resetQuiz);
+    reset.className = "quiz-restart";
     reset.onclick = restart;
     if (step.recipe) {
       const image = watercolor(watercolorPath(step.recipe), step.recipe.seal);

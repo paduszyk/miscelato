@@ -271,7 +271,7 @@ Each attempt draws 12 distinct questions from a pool of 20. The quiz shuffles
 each question’s four answers independently. Going back, closing the quiz
 or switching languages preserves both orders and your progress.
 Choose **Reset quiz** during a round or **Try again** after the result to
-start a fresh draw. Reloading also starts a new round.
+start a fresh draw. Both buttons have a circular arrow. Reloading also starts a new round.
 After question twelve, a loading indicator appears briefly before the result
 shows your cocktail and its watercolor.
 Choose **View recipe** to read the full recipe inside the quiz, even if
