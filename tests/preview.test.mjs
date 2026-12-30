@@ -67,27 +67,6 @@ test("local preview serves the catalogue under its project path", async t => {
   );
   const css = await (await fetch(page.url + "assets/style.css")).text();
   assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*8rem;/);
-  assert.match(css, /#catalogue details:not\(\[open\]\) \.watercolor\s*\{\s*align-self:\s*center;/);
-  assert.match(
-    css,
-    /#catalogue \.servings\s*\{[^}]*top:\s*calc\(0\.5rem \+ var\(--recipe-row-height\) \/ 2\);/,
-  );
-  assert.match(
-    css,
-    /#catalogue details\[open\] \+ \.servings\s*\{\s*top:\s*calc\(1rem \+ var\(--recipe-row-height\) \/ 2\);/,
-  );
-  assert.match(
-    css,
-    /#catalogue li:has\(details\[open\]\) :is\(h3, \.servings\)\s*\{\s*--recipe-row-height:\s*2\.75rem;/,
-  );
-  assert.match(
-    css,
-    /#catalogue h3 > span:last-child\s*\{\s*padding-top:\s*calc\(\(var\(--recipe-row-height\) - 1\.2em\) \/ 2\);/,
-  );
-  assert.match(
-    css,
-    /#catalogue h3::after\s*\{\s*align-self:\s*start;\s*margin-top:\s*calc\(\(var\(--recipe-row-height\) - 0\.45rem - 1\.5px\) \/ 2\);/,
-  );
   assert.match(
     css,
     /\.choices button:focus-visible\s*\{\s*color: white;\s*background: var\(--wine\);/,

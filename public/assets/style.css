@@ -1378,33 +1378,10 @@ nav button[aria-controls]:hover,
 #catalogue li:has(.servings) summary {
   margin-right: 8rem;
 }
-#catalogue :is(h3, .servings) {
-  --recipe-row-height: 2.75rem;
-}
-#catalogue li:has(.watercolor) :is(h3, .servings) {
-  --recipe-row-height: 5rem;
-}
-#catalogue h3 {
-  align-items: start;
-  grid-template-rows: minmax(var(--recipe-row-height), auto);
-}
-#catalogue details:not([open]) .watercolor {
-  align-self: center;
-}
-#catalogue h3 > span:first-child {
-  margin-top: calc((var(--recipe-row-height) - 1.2rem) / 2);
-}
-#catalogue h3 > span:last-child {
-  padding-top: calc((var(--recipe-row-height) - 1.2em) / 2);
-}
-#catalogue h3::after {
-  align-self: start;
-  margin-top: calc((var(--recipe-row-height) - 0.45rem - 1.5px) / 2);
-}
 #catalogue .servings {
   position: absolute;
   right: 0;
-  top: calc(0.5rem + var(--recipe-row-height) / 2);
+  top: 50%;
   transform: translateY(-50%);
 }
 .servings {
@@ -1412,8 +1389,8 @@ nav button[aria-controls]:hover,
   align-items: center;
   color: var(--wine);
 }
-#catalogue details[open] + .servings {
-  top: calc(1rem + var(--recipe-row-height) / 2);
+details[open] + .servings {
+  top: 1.75rem;
 }
 .servings output {
   display: grid;
@@ -1495,9 +1472,6 @@ nav button[aria-controls]:hover,
   }
 }
 @container (23rem <= width < 27rem) {
-  #catalogue li:has(.watercolor) :is(h3, .servings) {
-    --recipe-row-height: 4rem;
-  }
   #catalogue details:not([open]) h3 {
     grid-template-columns: 1.6rem 4.5rem 1fr 1.1rem;
     font-size: 1.2rem;
@@ -1507,9 +1481,6 @@ nav button[aria-controls]:hover,
   }
 }
 @container (width < 23rem) {
-  #catalogue li:has(.watercolor) :is(h3, .servings) {
-    --recipe-row-height: 3.1rem;
-  }
   #catalogue h3 {
     font-size: 1.1rem;
   }
@@ -1524,9 +1495,6 @@ nav button[aria-controls]:hover,
   }
 }
 @container (width < 20rem) {
-  #catalogue li:has(.watercolor) :is(h3, .servings) {
-    --recipe-row-height: 2.75rem;
-  }
   #catalogue details:not([open]) h3 {
     grid-template-columns: 2.8rem 1fr 1rem;
   }
@@ -1536,9 +1504,6 @@ nav button[aria-controls]:hover,
   #catalogue details:not([open]) .watercolor {
     width: 2.6rem;
   }
-}
-#catalogue li:has(details[open]) :is(h3, .servings) {
-  --recipe-row-height: 2.75rem;
 }
 #basket-panel {
   width: min(28rem, 90vw);
