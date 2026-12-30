@@ -32,15 +32,16 @@ the cocktail glass logo.
 
 Before opening the catalogue, visitors confirm that they are at least 18.
 Visitors who check **Remember me** (unchecked by default) get the
-confirmation saved in the `miscelato.ageConfirmed` cookie for six months
+confirmation saved in the `miscelato.ageConfirmed` cookie for 180 days
 (`Path=/`, `SameSite=Lax`). It is used only to remember the confirmation and is
 not used for tracking. Without it, no cookie is saved and the gate returns on
 the next page load. The age gate offers **Polski**, **English** and
 **Italiano** buttons before visitors continue. Visitors who decline remain
 on the gate.
-Expand **About cookies** on the age gate to see what the cookie saves, how
-long it lasts and how to remove it in browser settings. The footer always
-shows the same text, dimmed, below the pictograms and repository link.
+Expand **Terms of use and browser storage** on the age gate or in the footer.
+The same notice explains how to clear the cookie and local data. The language,
+basket, party details and shopping checklist can persist independently of
+**Remember me**. Downloaded JSON files remain separate from browser storage.
 
 The back-to-top link sits below the recipes. The dark footer
 places the warning pictograms on the left and the branding on the right.

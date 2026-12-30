@@ -22,8 +22,6 @@ const ageGateDecline = ageGate.querySelector("#age-gate-decline");
 const ageGateFeedback = ageGate.querySelector("#age-gate-feedback");
 const ageGateRemember = ageGate.querySelector("#age-gate-remember");
 const ageCookie = "miscelato.ageConfirmed";
-const cookiePanel = document.querySelector("#age-gate .cookie-info");
-const cookieNotice = document.querySelector(".cookie-notice");
 
 const menu = document.querySelector("main");
 const guide = document.querySelector("#guide");
@@ -394,10 +392,15 @@ function setLanguage(language) {
   document.querySelector("#feature-request span").textContent = text.requestFeature;
   document.querySelector("#age-gate-title").textContent = text.ageTitle;
   document.querySelector("#age-gate-message").textContent = text.ageMessage;
-  cookiePanel.querySelector("summary").textContent = text.cookieTitle;
-  cookiePanel.querySelector("p").textContent = text.cookieInfo;
-  cookieNotice.textContent = text.cookieInfo;
-  cookieNotice.hidden = false;
+  for (const notice of document.querySelectorAll(".cookie-info")) {
+    notice.replaceChildren(
+      element("summary", text.cookieTitle),
+      element("p", text.cookieInfo),
+      element("p", text.storageInfo),
+      element("p", text.clearDataInfo),
+    );
+    notice.hidden = false;
+  }
   ageGate.querySelector(".age-gate-remember span").textContent = text.ageRemember;
   ageGateConfirm.textContent = text.ageConfirm;
   ageGateDecline.textContent = text.ageDecline;
@@ -697,7 +700,7 @@ function enterCatalogue() {
   loadCatalogue(document.documentElement.lang);
 }
 
-/** Save the age confirmation for six months when cookies are available. */
+/** Save the age confirmation for 180 days when cookies are available. */
 function rememberAgeConfirmation() {
   const secure = location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${ageCookie}=1; Max-Age=15552000; Path=/; SameSite=Lax${secure}`;

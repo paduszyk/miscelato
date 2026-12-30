@@ -10,9 +10,13 @@ export const labels = {
     ageConfirm: "Mam co najmniej 18 lat",
     ageDecline: "Mam mniej niż 18 lat",
     ageDeclined: "Nie możesz przeglądać tej karty. Zamknij tę stronę.",
-    cookieTitle: "O plikach cookie",
+    cookieTitle: "Zasady korzystania i dane w przeglądarce",
     cookieInfo:
-      "Jeśli przy potwierdzaniu wieku zaznaczysz „Zapamiętaj mnie”, zapiszemy w tej przeglądarce plik cookie na 6 miesięcy. Zapisuje on tylko informację o potwierdzeniu, dzięki czemu możesz wrócić do karty bez ponownego pytania o wiek. Bez zaznaczenia tej opcji nie zapisujemy pliku cookie. Możesz usunąć plik cookie w ustawieniach przeglądarki. Przy następnej wizycie ponownie poprosimy o potwierdzenie wieku.",
+      "Karta jest przeznaczona dla osób, które ukończyły 18 lat. Jeśli zaznaczysz „Zapamiętaj mnie”, przez 180 dni plik cookie będzie przechowywać wyłącznie potwierdzenie wieku. Bez tej opcji lub po usunięciu pliku ponownie zapytamy o wiek przy następnej wizycie.",
+    storageInfo:
+      "Niezależnie od tej opcji przeglądarka może zapisać lokalnie wybrany język, zawartość koszyka, nazwy imprez, imiona, zamówienia gości i postępy na liście zakupów. Dane te mogą być widoczne dla innych osób korzystających z tego samego profilu przeglądarki.",
+    clearDataInfo:
+      "Aby usunąć zapisane dane i plik cookie, wyczyść dane tej witryny w ustawieniach przeglądarki. Pobrane pliki JSON mogą zawierać imiona i zamówienia. Usuń je osobno.",
     suggest: "Zaproponuj koktajl",
     reportBug: "Zgłoś błąd",
     requestFeature: "Zaproponuj funkcję",
@@ -59,9 +63,13 @@ export const labels = {
     ageConfirm: "I am at least 18",
     ageDecline: "I am under 18",
     ageDeclined: "You cannot view this menu. Close this page.",
-    cookieTitle: "About cookies",
+    cookieTitle: "Terms of use and browser storage",
     cookieInfo:
-      "If you select “Remember me” when you confirm you’re 18 or older, we save a cookie in this browser for 6 months. It stores only your confirmation so you can return to the menu without being asked again. Without this option, we save no cookie and ask again on your next visit. You can delete a saved cookie in your browser settings; we’ll then ask you to confirm your age again.",
+      "This menu is for adults aged 18 and over. If you select “Remember me”, a cookie stores only your age confirmation for 180 days. If you leave it unchecked or delete the cookie, we’ll ask again on your next visit.",
+    storageInfo:
+      "Regardless of that choice, this browser can save your language, basket, party details, guest orders and shopping checklist progress locally. This includes any names you enter or import. Anyone using the same browser profile may see these details.",
+    clearDataInfo:
+      "To remove the saved data and cookie, clear this site’s data in your browser settings. Downloaded JSON files may contain names and orders. Delete those files separately.",
     suggest: "Suggest a cocktail",
     reportBug: "Report a bug",
     requestFeature: "Request a feature",
@@ -107,9 +115,13 @@ export const labels = {
     ageConfirm: "Ho almeno 18 anni",
     ageDecline: "Ho meno di 18 anni",
     ageDeclined: "Non puoi consultare questa carta. Chiudi questa pagina.",
-    cookieTitle: "Informazioni sui cookie",
+    cookieTitle: "Condizioni d’uso e dati nel browser",
     cookieInfo:
-      "Se selezioni “Ricordami” quando confermi di avere almeno 18 anni, salviamo un cookie in questo browser per 6 mesi. Il cookie conserva solo la conferma, così puoi tornare alla carta senza dover ripetere il passaggio. Senza questa opzione non salviamo alcun cookie e te lo chiederemo di nuovo alla prossima visita. Puoi eliminare il cookie salvato dalle impostazioni del browser; in seguito ti chiederemo di confermare di nuovo la tua età.",
+      "La carta è riservata a chi ha almeno 18 anni. Se selezioni “Ricordami”, un cookie conserva solo la conferma della tua età per 180 giorni. Se lasci la casella vuota o elimini il cookie, ti chiederemo di nuovo conferma alla prossima visita.",
+    storageInfo:
+      "Indipendentemente da questa scelta, il browser può salvare in locale la lingua, il contenuto del carrello, i nomi delle feste, il tuo nome, i nomi e le ordinazioni degli ospiti e le voci spuntate sulla lista della spesa. Chi usa lo stesso profilo del browser potrebbe vedere questi dati.",
+    clearDataInfo:
+      "Per eliminare i dati salvati e il cookie, cancella i dati di questo sito nelle impostazioni del browser. I file JSON scaricati possono contenere nomi e ordinazioni. Eliminali separatamente.",
     suggest: "Proponi un cocktail",
     reportBug: "Segnala un errore",
     requestFeature: "Suggerisci una funzionalità",

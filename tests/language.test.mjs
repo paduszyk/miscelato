@@ -62,6 +62,9 @@ test("cookie explanations quote the remember me option title", () => {
     ["it", "Ricordami"],
   ]) {
     assert.equal(labels[language].ageRemember, title);
+    assert.match(labels[language].cookieInfo, /180/);
+    assert.ok(labels[language].storageInfo.trim());
+    assert.match(labels[language].clearDataInfo, /JSON/);
     assert.ok(
       labels[language].cookieInfo.includes(language === "pl" ? `„${title}”` : `“${title}”`),
     );
