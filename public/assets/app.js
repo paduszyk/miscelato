@@ -218,7 +218,7 @@ function renderRecipe(recipe, text) {
   const summary = document.createElement("summary");
   summary.id = `summary-${number}`;
   const heading = document.createElement("h3");
-  heading.append(element("span", String(number).padStart(2, "0")));
+  heading.append(element("span", String(recipe.displayNumber).padStart(2, "0")));
   if (recipe.image) heading.append(watercolor(watercolorPath(recipe), recipe.seal));
   const title = element("span", recipeName(recipe));
   if (taste) title.append(element("i", taste));
@@ -571,14 +571,13 @@ async function loadCatalogue(language) {
   catalogue.setAttribute("aria-busy", "true");
   if (!catalogue.childElementCount) showCatalogueStatus(language, text.loading);
   try {
-    const [originals, filters, coffee, cola, tropical, mocktails, vodka] = await Promise.all([
+    const [originals, filters, coffee, cola, tropical, mocktails] = await Promise.all([
       loadData(`./data/recipes.${language}.json`, signal),
       loadData("./data/filters.json", signal),
       loadData("./data/coffee.json", signal),
       loadData("./data/cola.json", signal),
       loadData("./data/tropical.json", signal),
       loadData("./data/mocktails.json", signal),
-      loadData("./data/vodka.json", signal),
     ]);
     const recipes = originals.length
       ? withFlavorDescriptions(
@@ -587,13 +586,14 @@ async function loadCatalogue(language) {
             cola[language],
             tropical[language],
             mocktails[language],
-            vodka[language],
           ),
           filters,
           language,
         )
       : originals;
-    for (const recipe of recipes) {
+    // Keep saved order IDs stable when new drinks are inserted into the menu.
+    for (const [index, recipe] of recipes.entries()) {
+      recipe.displayNumber = index + 1;
       recipe.seal = alcoholSeal(
         filters.recipes[recipe.number],
         filters.bases.alcoholFree[language],
