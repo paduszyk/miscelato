@@ -13,7 +13,7 @@ separate modules under [assets](../public/assets/).
 
 ## Catalogue behavior
 
-Miscelato lists 77 drinks in Polish, English and Italian, grouped by category.
+Miscelato lists 78 drinks in Polish, English and Italian, grouped by category.
 
 On wide screens, the navigation bar shows the brand, search field, menu and
 language selector in that order. The menu sits halfway between search and
@@ -60,6 +60,10 @@ the released tag, such as `v1.2.0`, below the repository name; the Vercel previe
 workflow uses an eight-character commit link instead. A branch
 icon appears beside the commit hash. The GitHub logo is centered vertically
 beside both links. Local previews omit this link.
+Menu numbers follow the full catalogue order and stay fixed during filtering.
+Saved orders and filter mappings use stable recipe IDs, so inserting a drink
+does not change existing orders. Pornstar Martini has ID 78 and menu number 68.
+
 Each entry shows its number, name and taste when supplied. Use the flags to
 change languages. Hover over a flag to see the language name. The current catalogue stays visible while the
 translation loads. Miscelato keeps expanded recipes open by number and
@@ -181,31 +185,36 @@ and keeps its serving of one measure of whiskey. Batanga (63) follows
 All four share an AI-generated [highball watercolor](../public/artwork/cola.png)
 and the **Cola** flavor tag. Add **Tequila** to find recipes 61 and 63.
 
-### Pineapple and passion fruit
+### Tropical drinks
 
-The [tropical collection](../public/data/tropical.json) pairs pineapple juice with
-unsweetened passion fruit purée or fresh pulp. Recipes 64–67 contain alcohol.
-Select **Alcohol-free** under alcohol base to find 68–70. All seven have the
-**Tropical** flavor tag and individual [AI-generated watercolors](../public/artwork/tropical/).
+The [tropical collection](../public/data/tropical.json) features passion fruit.
+Recipes 64–68 contain alcohol. Select **Alcohol-free** under alcohol base to
+find 69–71. All eight have the **Tropical** flavor tag and individual
+[AI-generated watercolors](../public/artwork/tropical/).
+
+Pornstar Martini (68) combines vodka and passion fruit with a prosecco chaser.
+Quantities and flavor tags are editorial. Its AI-generated
+[watercolor](../public/artwork/tropical/pornstar-martini.png) shows the
+passion fruit garnish and the prosecco chaser.
 
 ### Non-alcoholic cocktails
 
-The first [four variations](../public/data/mocktails.json) (71–74) reuse the proportions
+The first [four variations](../public/data/mocktails.json) (72–75) reuse the proportions
 of recipes 49–52. Sparkling white grape juice replaces prosecco in the
 Bellini and Mimosa. Still water replaces gin in the Basil Smash, and extra soda
 water replaces rum in the Mojito. Select **Alcohol-free** under alcohol base
 to see all ten alcohol-free drinks, including the three tropical recipes.
 
-Grape Tea Smash (75) replaces the gin in recipe 4 with chilled green tea.
-Virgin Caribbean Sunset (76) replaces the rum and aperitivo in recipe 25 with
-grapefruit juice. Coconut Sunrise (77) uses coconut water in place of Malibu
+Grape Tea Smash (76) replaces the gin in recipe 4 with chilled green tea.
+Virgin Caribbean Sunset (77) replaces the rum and aperitivo in recipe 25 with
+grapefruit juice. Coconut Sunrise (78) uses coconut water in place of Malibu
 and rum in recipe 29.
 
 Each non-alcoholic drink has a distinct AI-generated watercolor, stored as a
 square lossless WebP in [cocktails](../public/artwork/cocktails/). All three
 languages use the same illustration for each recipe number.
 
-Recipes 73 and 74 use localized flavor tags for display and search because
+Recipes 74 and 75 use localized flavor tags for display and search because
 their taste fields are empty.
 
 ### Alcohol base and flavor
@@ -399,7 +408,7 @@ loading, empty and retry states.
 Check the compact filters with all three groups open. Tab to **Gin**, press
 Space and verify that the whole button shows focus and selection without
 a visible checkbox. Select **Citrus** and **Gin and citrus**, switch languages and check all three
-choices. Reset and confirm all 77 recipes return. At phone widths, check
+choices. Reset and confirm all 78 recipes return. At phone widths, check
 that options wrap without scrolling sideways and remain at least 44px tall.
 
 Check short and tall glasses in thumbnails, expanded recipes, the quiz
@@ -413,7 +422,7 @@ The current scope is complete in Polish, English and Italian.
 
 | Area                            | Coverage                                                                                 |
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Catalogue](#content)           | 77 recipes, 44 illustrations, text search and combined base, flavor and category filters |
+| [Catalogue](#content)           | 78 recipes, 45 illustrations, text search and combined base, flavor and category filters |
 | [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters   |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                                |
 

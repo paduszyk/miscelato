@@ -108,6 +108,7 @@
     "74": { "zeroAlcohol": true, "bases": ["alcoholFree"], "flavors": ["herbal", "refreshing", "citrus"] },
     "75": { "zeroAlcohol": true, "bases": ["alcoholFree"], "flavors": ["fruity", "refreshing"] },
     "76": { "zeroAlcohol": true, "bases": ["alcoholFree"], "flavors": ["fruity", "bitter", "citrus"] },
-    "77": { "zeroAlcohol": true, "bases": ["alcoholFree"], "flavors": ["tropical", "sweet"] }
+    "77": { "zeroAlcohol": true, "bases": ["alcoholFree"], "flavors": ["tropical", "sweet"] },
+    "78": { "bases": ["vodka", "liqueur", "prosecco"], "flavors": ["tropical", "fruity", "sweet"] }
   }
 }

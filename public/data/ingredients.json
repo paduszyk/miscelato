@@ -53,7 +53,7 @@
   "lime-or-lemon": {"unit": "ml", "en": "lime or lemon juice", "pl": "soku z limonki lub cytryny", "it": "succo di lime o di limone", "choices": ["lime-juice", "lemon-juice"]},
   "rim-salt": {"unit": null, "en": "salt for the rim", "pl": "sól do ozdobienia brzegu szklanki", "it": "sale per il bordo del bicchiere"},
   "pineapple-juice": {"unit": "ml", "en": "pineapple juice", "pl": "soku ananasowego", "it": "succo di ananas"},
-  "passion-fruit-puree": {"unit": "ml", "en": "unsweetened passion fruit purée", "pl": "niesłodzonego purée z marakui", "it": "purea di frutto della passione senza zuccheri aggiunti"},
+  "passion-fruit-puree": {"unit": "ml", "en": "unsweetened passion fruit purée", "pl": ["niesłodzonego purée z marakui", "niesłodzone purée z marakui"], "it": "purea di frutto della passione senza zuccheri aggiunti"},
   "coconut-rum": {"unit": "ml", "en": "coconut rum", "pl": "rumu kokosowego", "it": "rum al cocco"},
   "cream-of-coconut": {"unit": "ml", "en": "cream of coconut", "pl": "słodzonego kremu kokosowego", "it": "crema di cocco zuccherata"},
   "jalapeno": {"unit": "slice", "en": "jalapeño slices", "pl": "plasterki jalapeño", "it": "fettine di jalapeño"},

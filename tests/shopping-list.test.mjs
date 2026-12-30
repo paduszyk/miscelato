@@ -98,7 +98,7 @@ test("empty and full catalogue inventories round-trip through JSON", () => {
 
 test("invalid inputs and overflowing totals fail without returning partial lists", () => {
   assert.throws(() => calculate(null), TypeError);
-  for (const id of [78, "1", "__proto__"])
+  for (const id of [79, "1", "__proto__"])
     assert.throws(() => calculate([drink(1), drink(id)]), RangeError);
   for (const count of [0, -1, 1.5, "2", Infinity, Number.MAX_SAFE_INTEGER])
     assert.throws(() => calculate([drink(1, count)]), RangeError);

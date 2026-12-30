@@ -218,7 +218,7 @@ function renderRecipe(recipe, text) {
   const summary = document.createElement("summary");
   summary.id = `summary-${number}`;
   const heading = document.createElement("h3");
-  heading.append(element("span", String(number).padStart(2, "0")));
+  heading.append(element("span", String(recipe.displayNumber).padStart(2, "0")));
   if (recipe.image) heading.append(watercolor(watercolorPath(recipe), recipe.seal));
   const title = element("span", recipeName(recipe));
   if (taste) title.append(element("i", taste));
@@ -591,7 +591,9 @@ async function loadCatalogue(language) {
           language,
         )
       : originals;
-    for (const recipe of recipes) {
+    // Keep saved order IDs stable when new drinks are inserted into the menu.
+    for (const [index, recipe] of recipes.entries()) {
+      recipe.displayNumber = index + 1;
       recipe.seal = alcoholSeal(
         filters.recipes[recipe.number],
         filters.bases.alcoholFree[language],

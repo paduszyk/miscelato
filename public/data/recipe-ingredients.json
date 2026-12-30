@@ -75,5 +75,6 @@
   "74": {"lime-juice": 25, "simple-syrup": 15, "mint": 8, "soda-water": 100},
   "75": {"green-tea": 45, "lemon-juice": 20, "agave-syrup": 10, "grapes": 8},
   "76": {"grapefruit-juice": 60, "orange-juice": 60, "lemon-juice": 15},
-  "77": {"coconut-water": 55, "orange-juice": 100, "grenadine": 10}
+  "77": {"coconut-water": 55, "orange-juice": 100, "grenadine": 10},
+  "78": {"vodka": 40, "passoa": 15, "passion-fruit-puree": 30, "lime-juice": 10, "simple-syrup": 10, "prosecco": 30}
 }

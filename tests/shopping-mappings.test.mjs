@@ -13,7 +13,7 @@ import mocktails from "../public/data/mocktails.json" with { type: "json" };
 test("shopping mappings cover the catalogue and use every ingredient", () => {
   assert.deepEqual(
     Object.keys(recipes),
-    Array.from({ length: 77 }, (_, i) => String(i + 1)),
+    Array.from({ length: 78 }, (_, i) => String(i + 1)),
   );
   const ids = new Set(Object.values(recipes).flatMap(row => Object.keys(row)));
   assert.deepEqual(ids, new Set(Object.keys(ingredients)));
