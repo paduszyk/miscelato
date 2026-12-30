@@ -1374,16 +1374,13 @@ nav button[aria-controls]:hover,
 #catalogue .servings {
   position: absolute;
   right: 0;
-  top: 50%;
+  top: 3rem;
   transform: translateY(-50%);
 }
 .servings {
   display: flex;
   align-items: center;
   color: var(--wine);
-}
-details[open] + .servings {
-  top: 3rem;
 }
 .servings output {
   display: grid;
@@ -1472,7 +1469,7 @@ details[open] + .servings {
   #catalogue h3 .watercolor {
     width: 4rem;
   }
-  #catalogue details[open] + .servings {
+  #catalogue .servings {
     top: 2.5rem;
   }
 }
@@ -1486,7 +1483,7 @@ details[open] + .servings {
   #catalogue h3 .watercolor {
     width: 3.1rem;
   }
-  #catalogue details[open] + .servings {
+  #catalogue .servings {
     top: 2.05rem;
   }
   #catalogue h3 i {
@@ -1503,7 +1500,7 @@ details[open] + .servings {
   #catalogue h3 .watercolor {
     width: 2.6rem;
   }
-  #catalogue details[open] + .servings {
+  #catalogue .servings {
     top: 1.8rem;
   }
 }
