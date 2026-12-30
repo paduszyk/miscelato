@@ -37,6 +37,7 @@
       <div id="brand">
         <a href="./">
           <svg
+            id="miscelato-logo"
             viewBox="0 0 100 68"
             width="100"
             height="68"
@@ -166,6 +167,7 @@
               18+
             </text>
           </svg>
+          <span>Mniej niż 18 lat?&#10;Nie pij</span>
           <svg viewBox="0 0 40 40" aria-hidden="true">
             <g fill="currentColor">
               <circle cx="18" cy="9" r="3.5" />
@@ -174,6 +176,7 @@
             <circle class="warning-ring" cx="20" cy="20" r="18" />
             <path class="warning-ring" d="M7.3 7.3l25.4 25.4" />
           </svg>
+          <span>Nie pij&#10;w ciąży</span>
           <svg viewBox="0 0 40 40" aria-hidden="true">
             <g fill="none" stroke="currentColor" stroke-width="2.5">
               <circle cx="20" cy="20" r="11" />
@@ -183,7 +186,33 @@
             <circle class="warning-ring" cx="20" cy="20" r="18" />
             <path class="warning-ring" d="M7.3 7.3l25.4 25.4" />
           </svg>
+          <span>Prowadzisz?&#10;Nie pij</span>
         </div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 100 68" height="1em" aria-hidden="true">
+            <use href="#miscelato-logo" />
+          </svg>
+          <p class="footer-name">Miscelato</p>
+        </div>
+      </div>
+      <div class="footer-details">
+        <small>© 2026 Kamil Paduszyński</small>
+        <a
+          id="suggest"
+          href="https://github.com/paduszyk/miscelato/blob/HEAD/CONTRIBUTING.md#suggest-a-cocktail"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13 4H2l9 10 6-7M11 14v7m-4 0h8M19 2v6m-3-3h6" />
+          </svg>
+          <span>Zaproponuj koktajl</span>
+        </a>
+        <a id="feedback" href="https://github.com/paduszyk/miscelato/issues">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v6m0 4v-.25" />
+          </svg>
+          <span>Zgłoś problem</span>
+        </a>
         <div class="repository">
           <a href="https://github.com/paduszyk/miscelato">
             <svg width="24" height="24" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
@@ -195,8 +224,8 @@
           </a>
           <!-- deployed-commit -->
         </div>
-        <p class="cookie-notice" hidden></p>
       </div>
+      <p class="cookie-notice" hidden></p>
     </footer>
     <script>
       if (location.protocol === "file:") {

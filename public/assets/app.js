@@ -386,7 +386,8 @@ function setLanguage(language) {
   skipFilters.textContent = text.skipFilters;
   reset.textContent = text.reset;
   document.querySelector("#catalogue-notes a").textContent = text.top;
-  document.querySelector(".alcohol-warning").setAttribute("aria-label", text.alcoholWarning);
+  document.querySelector("#suggest span").textContent = text.suggest;
+  document.querySelector("#feedback span").textContent = text.feedback;
   document.querySelector("#age-gate-title").textContent = text.ageTitle;
   document.querySelector("#age-gate-message").textContent = text.ageMessage;
   cookiePanel.querySelector("summary").textContent = text.cookieTitle;
@@ -400,6 +401,12 @@ function setLanguage(language) {
   for (const button of ageGateLanguages.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.lang === language));
   }
+  const warning = document.querySelector(".alcohol-warning");
+  warning.setAttribute("aria-label", text.alcoholWarning);
+  const [age, pregnancy, driving] = warning.querySelectorAll("span");
+  age.textContent = text.adultsOnly;
+  pregnancy.textContent = text.pregnancyWarning;
+  driving.textContent = text.drivingWarning;
 }
 
 /** Return the selected checkbox values in a filter group. */

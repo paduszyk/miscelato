@@ -67,3 +67,13 @@ test("cookie explanations quote the remember me option title", () => {
     );
   }
 });
+
+test("each footer warning caption has two nonempty lines", () => {
+  assert.equal(labels.en.adultsOnly, "Under 18?\nDon’t drink");
+  assert.equal(labels.en.drivingWarning, "Driving?\nDon’t drink");
+  for (const text of Object.values(labels)) {
+    for (const caption of [text.adultsOnly, text.pregnancyWarning, text.drivingWarning]) {
+      assert.match(caption, /^.+\n.+$/);
+    }
+  }
+});
