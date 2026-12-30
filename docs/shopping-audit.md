@@ -36,3 +36,18 @@ cola to top up and rim salt. Only the lemon has a specified quantity.
 - Check a two-guest example with two servings of recipe 1 and one of recipe 2.
   Expect 90 ml gin, 85 ml aperitivo, 60 ml lemon juice, 10 ml agave syrup,
   15 ml lychee liqueur and 15 grapes before garnish.
+
+## Reviewed mappings for recipes 1–50
+
+[Recipe quantities](../public/data/recipe-ingredients.json) use recipe numbers
+as keys. Each row maps ingredient IDs to amounts per serving. Look up the
+unit in the [ingredient dictionary](../public/data/ingredients.json).
+For example, recipe 1 uses 30 ml of gin and 5 grapes.
+
+Language fields record exact source terms for verification. Polish uses both
+`winogron` and `winogrona` for grapes, so that entry accepts both forms.
+Source terms may be abbreviated or inflected. They need review before use
+as standalone shopping labels.
+
+Recipes 51–63 are pending. Treat an absent mapping as unsupported, never as
+an empty list. Mixed units will need a way to specify the unit per amount.
