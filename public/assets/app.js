@@ -387,7 +387,9 @@ function setLanguage(language) {
   skipFilters.textContent = text.skipFilters;
   reset.textContent = text.reset;
   document.querySelector("#catalogue-notes a").textContent = text.top;
-  document.querySelector(".alcohol-warning").setAttribute("aria-label", text.alcoholWarning);
+  document.querySelector("#suggest span").textContent = text.suggest;
+  document.querySelector("#bug-report span").textContent = text.reportBug;
+  document.querySelector("#feature-request span").textContent = text.requestFeature;
   document.querySelector("#age-gate-title").textContent = text.ageTitle;
   document.querySelector("#age-gate-message").textContent = text.ageMessage;
   cookiePanel.querySelector("summary").textContent = text.cookieTitle;
@@ -401,6 +403,12 @@ function setLanguage(language) {
   for (const button of ageGateLanguages.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.lang === language));
   }
+  const warning = document.querySelector(".alcohol-warning");
+  warning.setAttribute("aria-label", text.alcoholWarning);
+  const [age, pregnancy, driving] = warning.querySelectorAll("span");
+  age.textContent = text.adultsOnly;
+  pregnancy.textContent = text.pregnancyWarning;
+  driving.textContent = text.drivingWarning;
 }
 
 /** Return the selected checkbox values in a filter group. */
@@ -552,16 +560,22 @@ async function loadCatalogue(language) {
   catalogue.setAttribute("aria-busy", "true");
   if (!catalogue.childElementCount) showCatalogueStatus(language, text.loading);
   try {
-    const [originals, filters, coffee, cola, mocktails] = await Promise.all([
+    const [originals, filters, coffee, cola, tropical, mocktails] = await Promise.all([
       loadData(`./data/recipes.${language}.json`, signal),
       loadData("./data/filters.json", signal),
       loadData("./data/coffee.json", signal),
       loadData("./data/cola.json", signal),
+      loadData("./data/tropical.json", signal),
       loadData("./data/mocktails.json", signal),
     ]);
     const recipes = originals.length
       ? withFlavorDescriptions(
-          originals.concat(coffee[language], cola[language], mocktails[language]),
+          originals.concat(
+            coffee[language],
+            cola[language],
+            tropical[language],
+            mocktails[language],
+          ),
           filters,
           language,
         )

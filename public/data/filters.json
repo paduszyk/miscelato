@@ -15,7 +15,7 @@
     "prosecco": { "pl": "Prosecco", "en": "Prosecco", "it": "Prosecco" },
     "aperitivo": { "pl": "Aperitivo", "en": "Aperitivo", "it": "Aperitivo" },
     "liqueur": { "pl": "Likier", "en": "Liqueur", "it": "Liquore" },
-    "nonalcoholic": { "pl": "Bezalkoholowe", "en": "Non-alcoholic", "it": "Analcolici" }
+    "alcoholFree": { "pl": "Bez alkoholu", "en": "Alcohol-free", "it": "Analcolico" }
   },
   "flavors": {
     "sweet": { "pl": "Słodki", "en": "Sweet", "it": "Dolce" },
@@ -82,11 +82,11 @@
     "48": { "bases": ["prosecco", "liqueur"], "flavors": ["citrus"] },
     "49": { "bases": ["prosecco"], "flavors": ["fruity"] },
     "50": { "bases": ["prosecco"], "flavors": ["citrus"] },
-    "51": { "bases": ["gin"], "flavors": ["herbal", "sour"] },
-    "52": { "bases": ["rum"], "flavors": ["herbal", "refreshing", "citrus"] },
-    "53": { "bases": ["whiskey"], "flavors": ["herbal", "sweet"] },
-    "54": { "bases": ["whiskey"], "flavors": ["herbal", "citrus"] },
-    "55": { "bases": ["gin"], "flavors": ["herbal", "sour"] },
+    "51": { "bases": ["gin"], "flavors": ["citrus", "herbal"] },
+    "52": { "bases": ["rum"], "flavors": ["citrus", "herbal"] },
+    "53": { "bases": ["whiskey"], "flavors": ["herbal"] },
+    "54": { "bases": ["whiskey"], "flavors": ["citrus", "herbal"] },
+    "55": { "bases": ["gin"], "flavors": ["citrus", "herbal"] },
     "56": { "bases": ["whiskey"], "flavors": ["coffee", "sweet"] },
     "57": { "bases": ["whiskey"], "flavors": ["coffee", "sweet", "bitter"] },
     "58": { "bases": ["vodka"], "flavors": ["coffee", "sweet", "bitter"] },
@@ -95,12 +95,19 @@
     "61": { "bases": ["vodka", "tequila", "rum", "gin", "liqueur"], "flavors": ["cola", "sweet", "sour"] },
     "62": { "bases": ["whiskey"], "flavors": ["cola", "sweet"] },
     "63": { "bases": ["tequila"], "flavors": ["cola", "citrus"] },
-    "64": { "bases": ["nonalcoholic"], "flavors": ["fruity", "sweet"] },
-    "65": { "bases": ["nonalcoholic"], "flavors": ["citrus", "sweet"] },
-    "66": { "bases": ["nonalcoholic"], "flavors": ["herbal", "sour"] },
-    "67": { "bases": ["nonalcoholic"], "flavors": ["herbal", "refreshing", "citrus"] },
-    "68": { "bases": ["nonalcoholic"], "flavors": ["fruity", "refreshing"] },
-    "69": { "bases": ["nonalcoholic"], "flavors": ["fruity", "bitter", "citrus"] },
-    "70": { "bases": ["nonalcoholic"], "flavors": ["tropical", "sweet"] }
+    "64": { "bases": ["rum"], "flavors": ["tropical", "fruity", "refreshing", "citrus"] },
+    "65": { "bases": ["rum"], "flavors": ["tropical", "sweet"] },
+    "66": { "bases": ["tequila"], "flavors": ["tropical", "citrus", "sour"] },
+    "67": { "bases": ["prosecco"], "flavors": ["tropical", "fruity", "refreshing"] },
+    "68": { "bases": ["alcoholFree"], "flavors": ["tropical", "refreshing", "citrus"] },
+    "69": { "bases": ["alcoholFree"], "flavors": ["tropical", "sweet"] },
+    "70": { "bases": ["alcoholFree"], "flavors": ["tropical", "refreshing", "herbal", "citrus"] },
+    "71": { "bases": ["alcoholFree"], "flavors": ["fruity", "sweet"] },
+    "72": { "bases": ["alcoholFree"], "flavors": ["citrus", "sweet"] },
+    "73": { "bases": ["alcoholFree"], "flavors": ["herbal", "sour"] },
+    "74": { "bases": ["alcoholFree"], "flavors": ["herbal", "refreshing", "citrus"] },
+    "75": { "bases": ["alcoholFree"], "flavors": ["fruity", "refreshing"] },
+    "76": { "bases": ["alcoholFree"], "flavors": ["fruity", "bitter", "citrus"] },
+    "77": { "bases": ["alcoholFree"], "flavors": ["tropical", "sweet"] }
   }
 }

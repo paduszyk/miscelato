@@ -13,7 +13,7 @@ separate modules under [assets](../public/assets/).
 
 ## Catalogue behavior
 
-Miscelato lists 70 cocktails in Polish, English and Italian, grouped by category.
+Miscelato lists 77 drinks in Polish, English and Italian, grouped by category.
 
 On wide screens, the navigation bar shows the brand, search field, menu and
 language selector in that order. The menu sits halfway between search and
@@ -41,7 +41,18 @@ long it lasts and how to remove it in browser settings. The footer always
 shows the same text, dimmed, below the pictograms and repository link.
 
 The back-to-top link sits below the recipes. The dark footer
-shows three pictograms on the left with a shared, localized warning against
+places the warning pictograms on the left and the branding on the right.
+The desktop row below contains copyright, three feedback links and the GitHub
+panel. “Suggest a cocktail”, “Report a bug” and “Request a feature” each open
+their matching GitHub issue template. At 44rem and below, the centered pictograms
+and branding stack above three equal-width links, each with its icon centered
+above its label.
+A horizontal rule separates these links from the mobile bottom row, with
+copyright on the left and GitHub on the right.
+The glass and Miscelato name form one homepage link at every screen width.
+The logo height matches the site name’s font size.
+Each pictogram has a two-line localized caption on its right.
+Screen readers announce a shared warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and
 [paduszyk/miscelato](https://github.com/paduszyk/miscelato) link to the repository.
 The Pages and Vercel preview workflows replace the `<!-- deployed-commit -->`
@@ -118,8 +129,9 @@ names, quantities, units and serving guidance. The original export contains
 only Polish and English. Use **Whisky** for the generic Italian base and
 keep **Whiskey** in cocktail names and specific spirit designations.
 
-In all three languages, recipes 51–55 use commas between ingredients and supply
-empty strings for `taste` and `garnish`. Keep both fields present.
+Recipes 51–55 retain comma-separated ingredients and empty `garnish` fields.
+Their editorial taste descriptions reuse the localized wording from recipe 7
+for Mint Julep and recipe 28 for the four herbal and citrus drinks.
 
 Preserve the ingredient text, counts and explicit units. Use the supplied
 serving and variation guidance. Never invent translations, quantities or
@@ -167,22 +179,32 @@ and keeps its serving of one measure of whiskey. Batanga (63) follows
 All four share an AI-generated [highball watercolor](../public/artwork/cola.png)
 and the **Cola** flavor tag. Add **Tequila** to find recipes 61 and 63.
 
+### Pineapple and passion fruit
+
+The [tropical collection](../public/data/tropical.json) pairs pineapple juice with
+unsweetened passion fruit purée or fresh pulp. Recipes 64–67 contain alcohol.
+Select **Alcohol-free** under alcohol base to find 68–70. All seven have the
+**Tropical** flavor tag and individual [AI-generated watercolors](../public/artwork/tropical/).
+
 ### Non-alcoholic cocktails
 
-The first [four variations](../public/data/mocktails.json) (64–67) reuse the proportions
+The first [four variations](../public/data/mocktails.json) (71–74) reuse the proportions
 of recipes 49–52. Sparkling white grape juice replaces prosecco in the
 Bellini and Mimosa. Still water replaces gin in the Basil Smash, and extra soda
-water replaces rum in the Mojito. Select **Non-alcoholic** under alcohol base
-to see all seven.
+water replaces rum in the Mojito. Select **Alcohol-free** under alcohol base
+to see all ten alcohol-free drinks, including the three tropical recipes.
 
-Grape Tea Smash (68) replaces the gin in recipe 4 with chilled green tea.
-Virgin Caribbean Sunset (69) replaces the rum and aperitivo in recipe 25 with
-grapefruit juice. Coconut Sunrise (70) uses coconut water in place of Malibu
+Grape Tea Smash (75) replaces the gin in recipe 4 with chilled green tea.
+Virgin Caribbean Sunset (76) replaces the rum and aperitivo in recipe 25 with
+grapefruit juice. Coconut Sunrise (77) uses coconut water in place of Malibu
 and rum in recipe 29.
 
 Each non-alcoholic drink has a distinct AI-generated watercolor, stored as a
 square lossless WebP in [cocktails](../public/artwork/cocktails/). All three
 languages use the same illustration for each recipe number.
+
+Recipes 73 and 74 use localized flavor tags for display and search because
+their taste fields are empty.
 
 ### Alcohol base and flavor
 
@@ -204,8 +226,6 @@ and orange fall under citrus. The presence of lemon juice alone does not
 give a drink a citrus tag.
 
 An empty flavor list leaves a recipe available when no flavor is selected.
-For recipes 51–55, 66 and 67, the catalogue uses localized flavor tags for
-display and search because the source taste fields are empty.
 The descriptions for 12 (velvety),
 19 (fragrant), 32 (wine), 36 (wine finish) and 39 (almond) remain searchable
 but have no close match among the twelve flavor options.
@@ -365,7 +385,7 @@ loading, empty and retry states.
 Check the compact filters with all three groups open. Tab to **Gin**, press
 Space and verify that the whole button shows focus and selection without
 a visible checkbox. Select **Citrus** and **Gin and citrus**, switch languages and check all three
-choices. Reset and confirm all 70 recipes return. At phone widths, check
+choices. Reset and confirm all 77 recipes return. At phone widths, check
 that options wrap without scrolling sideways and remain at least 44px tall.
 
 Check short and tall glasses in thumbnails, expanded recipes, the quiz
@@ -379,7 +399,7 @@ The current scope is complete in Polish, English and Italian.
 
 | Area                            | Coverage                                                                                 |
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Catalogue](#content)           | 70 recipes, 37 illustrations, text search and combined base, flavor and category filters |
+| [Catalogue](#content)           | 77 recipes, 44 illustrations, text search and combined base, flavor and category filters |
 | [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters   |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                                |
 

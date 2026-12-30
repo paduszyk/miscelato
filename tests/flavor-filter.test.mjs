@@ -26,16 +26,14 @@ for (const [language, recipes] of [
   });
 
   test(`filterRecipes intersects bases, flavors and search (${language})`, () => {
-    assert.deepEqual(numbers(["gin", "vodka"], ["citrus"]), [5, 17, 26, 28, 41, 44]);
+    assert.deepEqual(numbers(["gin", "vodka"], ["citrus"]), [5, 17, 26, 28, 41, 44, 51, 55]);
     assert.deepEqual(numbers(["gin"], ["citrus", "sour"], "gimlet"), [5, 6, 41]);
     assert.deepEqual(numbers(["gin"], ["dry"]), []);
   });
 
-  test(`filterRecipes distinguishes tagged and untagged drinks (${language})`, () => {
-    assert.deepEqual(numbers(["rum"], [], "mojito"), [52]);
-    assert.deepEqual(numbers(["rum"], ["refreshing"], "mojito"), [52]);
-    assert.deepEqual(numbers(["liqueur"], [], "amaretto sour"), [39]);
-    assert.deepEqual(numbers(["liqueur"], Object.keys(filters.flavors), "amaretto sour"), []);
+  test(`filterRecipes includes untagged drinks only without a flavor filter (${language})`, () => {
+    assert.deepEqual(numbers(["whiskey"], [], "new york sour"), [36]);
+    assert.deepEqual(numbers(["whiskey"], Object.keys(filters.flavors), "new york sour"), []);
     assert.deepEqual(numbers(["liqueur"], ["sweet"], "amaretto"), []);
   });
 }

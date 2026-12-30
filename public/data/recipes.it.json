@@ -505,7 +505,7 @@
     "category": "Basilico e menta",
     "ingredients": "60 ml di gin, 25 ml di succo di limone, 15 ml di sciroppo di zucchero, 12 foglie di basilico",
     "method": "Pesta il basilico con il succo. Aggiungi gin, sciroppo e ghiaccio. Shakera e filtra due volte in un bicchiere rocks con ghiaccio.",
-    "taste": "",
+    "taste": "erbe e agrumi",
     "garnish": "",
     "image": "basil-smash"
   },
@@ -515,7 +515,7 @@
     "category": "Basilico e menta",
     "ingredients": "50 ml di rum bianco, 25 ml di succo di lime, 15 ml di sciroppo di zucchero, 8 foglie di menta, 50 ml di soda",
     "method": "Premi delicatamente la menta nello sciroppo in un bicchiere highball. Aggiungi succo di lime, rum e ghiaccio. Completa con la soda e mescola delicatamente.",
-    "taste": "",
+    "taste": "erbe e agrumi",
     "garnish": "",
     "image": "mojito"
   },
@@ -525,7 +525,7 @@
     "category": "Basilico e menta",
     "ingredients": "60 ml di bourbon, 10 ml di sciroppo di zucchero, 8 foglie di menta, ghiaccio tritato",
     "method": "Premi delicatamente la menta nello sciroppo in una tazza da julep o in un bicchiere rocks. Aggiungi bourbon e ghiaccio. Mescola finché il recipiente non è freddo al tatto.",
-    "taste": "",
+    "taste": "erbaceo",
     "garnish": "",
     "image": "mint-julep"
   },
@@ -535,7 +535,7 @@
     "category": "Basilico e menta",
     "ingredients": "50 ml di whisky, mezzo limone a pezzi, 15 ml di sciroppo di zucchero, 6 foglie di menta",
     "method": "Pesta il limone nello shaker. Aggiungi menta, whisky, sciroppo e ghiaccio. Shakera e filtra in un bicchiere rocks con ghiaccio fresco.",
-    "taste": "",
+    "taste": "erbe e agrumi",
     "garnish": "",
     "image": "whiskey-smash"
   },
@@ -545,7 +545,7 @@
     "category": "Basilico e menta",
     "ingredients": "60 ml di gin, 25 ml di succo di lime, 15 ml di sciroppo di zucchero, 6 foglie di menta",
     "method": "Shakera tutti gli ingredienti con ghiaccio. Filtra due volte in una coppa fredda. Guarnisci con una foglia di menta.",
-    "taste": "",
+    "taste": "erbe e agrumi",
     "garnish": "",
     "image": "southside"
   }

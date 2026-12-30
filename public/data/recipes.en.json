@@ -505,7 +505,7 @@
     "category": "Basil and mint",
     "ingredients": "60 ml gin, 25 ml lemon juice, 15 ml simple syrup, 12 basil leaves",
     "method": "Muddle the basil with the juice. Add gin, syrup and ice. Shake and double-strain into a rocks glass over ice.",
-    "taste": "",
+    "taste": "herbs and citrus",
     "garnish": "",
     "image": "basil-smash"
   },
@@ -515,7 +515,7 @@
     "category": "Basil and mint",
     "ingredients": "50 ml white rum, 25 ml lime juice, 15 ml simple syrup, 8 mint leaves, 50 ml soda water",
     "method": "Gently press the mint into the syrup in a highball glass. Add lime juice, rum and ice. Top with soda water and stir gently.",
-    "taste": "",
+    "taste": "herbs and citrus",
     "garnish": "",
     "image": "mojito"
   },
@@ -525,7 +525,7 @@
     "category": "Basil and mint",
     "ingredients": "60 ml bourbon, 10 ml simple syrup, 8 mint leaves, crushed ice",
     "method": "Gently press the mint into the syrup in a julep cup or rocks glass. Add bourbon and ice. Stir until the cup feels cold.",
-    "taste": "",
+    "taste": "herbal",
     "garnish": "",
     "image": "mint-julep"
   },
@@ -535,7 +535,7 @@
     "category": "Basil and mint",
     "ingredients": "50 ml whiskey, half a lemon cut into pieces, 15 ml simple syrup, 6 mint leaves",
     "method": "Muddle the lemon in a shaker. Add mint, whiskey, syrup and ice. Shake and strain into a rocks glass over fresh ice.",
-    "taste": "",
+    "taste": "herbs and citrus",
     "garnish": "",
     "image": "whiskey-smash"
   },
@@ -545,7 +545,7 @@
     "category": "Basil and mint",
     "ingredients": "60 ml gin, 25 ml lime juice, 15 ml simple syrup, 6 mint leaves",
     "method": "Shake all ingredients with ice. Double-strain into a chilled coupe. Garnish with a mint leaf.",
-    "taste": "",
+    "taste": "herbs and citrus",
     "garnish": "",
     "image": "southside"
   }
