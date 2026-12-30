@@ -105,3 +105,22 @@ Validation rejects unknown fields, unsupported versions and invalid selections
 on import and export. A single invalid guest rejects the entire party.
 Inventory is recalculated from the catalogue. Checklist progress is outside
 this version of the file format.
+
+## Merging guest files
+
+Call `mergeShoppingFiles(party, files, resolveConflict)` from
+[shopping-merge.js](../public/assets/shopping-merge.js) with a FileList or
+array. Personal files contribute one guest. Party files contribute their
+guests in order, preserving the destination party's identity and name.
+
+The whole batch is validated before conflict decisions. Matching IDs, names
+and selections count once per batch regardless of timestamps or drink order.
+Different IDs are independent even when names match. For a changed list with
+the same ID, the callback receives copies of `{ current, incoming }` and can
+return or resolve to `keep`, `replace`, `copy` (new ID), or `cancel` (whole
+batch). No version wins automatically. A copy is independent, so future
+imports of the original ID still compare against the original guest.
+
+Use the returned `party` only after the promise resolves. The result also
+includes `cancelled` and ordered `changes` with guest IDs and actions.
+Cancellation and errors leave the original party untouched.
