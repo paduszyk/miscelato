@@ -22,6 +22,8 @@ language without losing your place.
 
 ## Plan servings
 
+Open the **Shopping list guide** from the basket or footer in a new tab.
+
 Use **−** and **+** beside each cocktail to adjust servings directly in the
 menu. Each drink allows up to 99 servings per person. Zero removes the drink.
 The basket icon shows total servings. Select it to review your order.

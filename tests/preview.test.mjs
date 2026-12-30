@@ -122,6 +122,8 @@ test("local preview serves the catalogue under its project path", async t => {
   for (const [file, type] of [
     ["assets/favicon.svg", "image/svg+xml"],
     ["assets/app.js", "text/javascript"],
+    ["manual.html", "text/html"],
+    ["assets/manual.js", "text/javascript"],
     ["assets/quiz.js", "text/javascript"],
     ["assets/restart.svg", "image/svg+xml"],
     ["data/quiz.pl.json", "application/json"],

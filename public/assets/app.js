@@ -392,6 +392,10 @@ function setLanguage(language) {
   document.querySelector("#feature-request span").textContent = text.requestFeature;
   document.querySelector("#age-gate-title").textContent = text.ageTitle;
   document.querySelector("#age-gate-message").textContent = text.ageMessage;
+  for (const link of document.querySelectorAll(".manual-link")) {
+    link.href = `./manual.html?lang=${language}`;
+    link.textContent = text.manual + " ↗";
+  }
   for (const notice of document.querySelectorAll(".cookie-info")) {
     notice.replaceChildren(
       element("summary", text.cookieTitle),
