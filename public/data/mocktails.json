@@ -39,6 +39,36 @@
       "taste": "",
       "garnish": "",
       "image": "mojito"
+    },
+    {
+      "number": 68,
+      "name": "Grape Tea Smash",
+      "category": "Koktajle bezalkoholowe",
+      "ingredients": "45 schłodzona zielona herbata · 20 cytryna · 10 agawa · 8 winogron",
+      "method": "Rozgnieć winogrona w shakerze. Dodaj resztę składników i lód. Wstrząsaj 12 sekund, a potem przecedź przez drobne sitko do niskiej szklanki z lodem.",
+      "taste": "owocowy",
+      "garnish": "Zielone winogrona",
+      "image": "grape-smash"
+    },
+    {
+      "number": 69,
+      "name": "Virgin Caribbean Sunset",
+      "category": "Koktajle bezalkoholowe",
+      "ingredients": "60 sok z grejpfruta · 60 pomarańcza · 15 cytryna",
+      "method": "Wstrząsaj z lodem przez 12 sekund. Podaj w niskiej szklance ze świeżym lodem.",
+      "taste": "owocowy z goryczką",
+      "garnish": "Półplaster pomarańczy",
+      "image": "garibaldi"
+    },
+    {
+      "number": 70,
+      "name": "Coconut Sunrise",
+      "category": "Koktajle bezalkoholowe",
+      "ingredients": "55 woda kokosowa · 100 pomarańcza · 10 grenadina",
+      "method": "Napełnij wysoką szklankę kostkami lodu. Wlej wodę kokosową i sok pomarańczowy. Zamieszaj. Grenadinę dolej powoli na końcu i już nie mieszaj.",
+      "taste": "kokosowy",
+      "garnish": "Półplaster pomarańczy",
+      "image": "sunrise"
     }
   ],
   "en": [
@@ -81,6 +111,36 @@
       "taste": "",
       "garnish": "",
       "image": "mojito"
+    },
+    {
+      "number": 68,
+      "name": "Grape Tea Smash",
+      "category": "Non-alcoholic cocktails",
+      "ingredients": "45 chilled green tea · 20 lemon juice · 10 agave syrup · 8 grapes",
+      "method": "Muddle the grapes in a shaker. Add the remaining ingredients and ice. Shake for 12 seconds, then fine-strain into a rocks glass over ice.",
+      "taste": "fruity",
+      "garnish": "Green grapes",
+      "image": "grape-smash"
+    },
+    {
+      "number": 69,
+      "name": "Virgin Caribbean Sunset",
+      "category": "Non-alcoholic cocktails",
+      "ingredients": "60 grapefruit juice · 60 orange juice · 15 lemon juice",
+      "method": "Shake with ice for 12 seconds. Serve in a rocks glass over fresh ice.",
+      "taste": "fruity with a bitter edge",
+      "garnish": "Lemon wheel",
+      "image": "garibaldi"
+    },
+    {
+      "number": 70,
+      "name": "Coconut Sunrise",
+      "category": "Non-alcoholic cocktails",
+      "ingredients": "55 coconut water · 100 orange juice · 10 grenadine",
+      "method": "Fill a highball glass with ice cubes. Pour in the coconut water and orange juice and stir. Pour the grenadine in slowly at the end and leave the layers undisturbed.",
+      "taste": "coconut",
+      "garnish": "Lemon wheel",
+      "image": "sunrise"
     }
   ],
   "it": [
@@ -123,6 +183,36 @@
       "taste": "",
       "garnish": "",
       "image": "mojito"
+    },
+    {
+      "number": 68,
+      "name": "Grape Tea Smash",
+      "category": "Cocktail analcolici",
+      "ingredients": "45 tè verde freddo · 20 succo di limone · 10 sciroppo d’agave · 8 acini d’uva",
+      "method": "Pesta gli acini d’uva nello shaker. Aggiungi gli altri ingredienti e il ghiaccio. Shakera per 12 secondi, poi filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
+      "taste": "fruttato",
+      "garnish": "Uva bianca",
+      "image": "grape-smash"
+    },
+    {
+      "number": 69,
+      "name": "Virgin Caribbean Sunset",
+      "category": "Cocktail analcolici",
+      "ingredients": "60 succo di pompelmo · 60 succo d’arancia · 15 succo di limone",
+      "method": "Shakera con ghiaccio per 12 secondi. Servi in un bicchiere rocks con ghiaccio fresco.",
+      "taste": "fruttato con una nota amara",
+      "garnish": "Fetta di limone",
+      "image": "garibaldi"
+    },
+    {
+      "number": 70,
+      "name": "Coconut Sunrise",
+      "category": "Cocktail analcolici",
+      "ingredients": "55 acqua di cocco · 100 succo d’arancia · 10 granatina",
+      "method": "Riempi un bicchiere highball di cubetti di ghiaccio. Versa l’acqua di cocco e il succo d’arancia e mescola. Versa la granatina lentamente alla fine senza mescolare gli strati.",
+      "taste": "cocco",
+      "garnish": "Fetta di limone",
+      "image": "sunrise"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 [Browse the cocktail catalogue](https://paduszyk.github.io/miscelato/)
 
-Miscelato brings together 67 illustrated cocktail recipes in Polish, English
+Miscelato brings together 70 illustrated cocktail recipes in Polish, English
 and Italian. Each recipe includes ingredient quantities and preparation steps.
 Use the flags to read the same recipe in another
 language without losing your place.

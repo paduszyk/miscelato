@@ -103,7 +103,7 @@ test("coffee and whiskey select the same three drinks in all languages", () => {
     ["it", italian],
   ]) {
     const recipes = originals.concat(coffee[language], cola[language], mocktails[language]);
-    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 67);
+    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 70);
     const matches = bases =>
       filterRecipes(recipes, filters.recipes, "", new Set(bases), new Set(["coffee"]));
     assert.deepEqual(
@@ -138,7 +138,8 @@ test("cola combines with tequila and whiskey in all three languages", () => {
   }
 });
 
-test("the non-alcoholic base selects only the four variations in each language", () => {
+test("the non-alcoholic base selects only the seven variations in each language", () => {
+  const sourceNumbers = { 64: 49, 65: 50, 66: 51, 67: 52, 68: 4, 69: 25, 70: 29 };
   for (const [language, originals] of Object.entries({ pl: polish, en: english, it: italian })) {
     const recipes = originals.concat(coffee[language], cola[language], mocktails[language]);
     const matches = filterRecipes(
@@ -150,16 +151,16 @@ test("the non-alcoholic base selects only the four variations in each language",
     );
     assert.deepEqual(
       matches.map(recipe => recipe.number),
-      [64, 65, 66, 67],
+      [64, 65, 66, 67, 68, 69, 70],
     );
     for (const recipe of matches) {
       assert.equal(
         recipe.image,
-        originals.find(source => source.number === recipe.number - 15).image,
+        originals.find(source => source.number === sourceNumbers[recipe.number]).image,
       );
       assert.doesNotMatch(
         recipe.ingredients + " " + recipe.method,
-        /\b(prosecco|gin(u)?|rum(u)?)\b/i,
+        /\b(prosecco|gin(u)?|rum(u)?|malibu|aperitivo)\b/i,
       );
     }
   }

@@ -13,7 +13,7 @@ separate modules under [assets](../public/assets/).
 
 ## Catalogue behavior
 
-Miscelato lists 67 cocktails in Polish, English and Italian, grouped by category.
+Miscelato lists 70 cocktails in Polish, English and Italian, grouped by category.
 
 On wide screens, the navigation bar shows the brand, search field, menu and
 language selector in that order. The menu sits halfway between search and
@@ -169,11 +169,16 @@ and the **Cola** flavor tag. Add **Tequila** to find recipes 61 and 63.
 
 ### Non-alcoholic cocktails
 
-The [four variations](../public/data/mocktails.json) (64–67) reuse the proportions and
+The first [four variations](../public/data/mocktails.json) (64–67) reuse the proportions and
 watercolors of recipes 49–52. Sparkling white grape juice replaces prosecco in the
 Bellini and Mimosa. Still water replaces gin in the Basil Smash, and extra soda
 water replaces rum in the Mojito. Select **Non-alcoholic** under alcohol base
-to see all four.
+to see all seven.
+
+Grape Tea Smash (68) replaces the gin in recipe 4 with chilled green tea.
+Virgin Caribbean Sunset (69) replaces the rum and aperitivo in recipe 25 with
+grapefruit juice. Coconut Sunrise (70) uses coconut water in place of Malibu
+and rum in recipe 29. Each uses the original drink’s watercolor.
 
 ### Alcohol base and flavor
 
@@ -354,7 +359,7 @@ loading, empty and retry states.
 Check the compact filters with all three groups open. Tab to **Gin**, press
 Space and verify that the whole button shows focus and selection without
 a visible checkbox. Select **Citrus** and **Gin and citrus**, switch languages and check all three
-choices. Reset and confirm all 67 recipes return. At phone widths, check
+choices. Reset and confirm all 70 recipes return. At phone widths, check
 that options wrap without scrolling sideways and remain at least 44px tall.
 
 Check short and tall glasses in thumbnails, expanded recipes, the quiz
@@ -368,7 +373,7 @@ The current scope is complete in Polish, English and Italian.
 
 | Area                            | Coverage                                                                                 |
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Catalogue](#content)           | 67 recipes, 30 illustrations, text search and combined base, flavor and category filters |
+| [Catalogue](#content)           | 70 recipes, 30 illustrations, text search and combined base, flavor and category filters |
 | [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters   |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                                |
 
