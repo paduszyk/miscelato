@@ -24,6 +24,30 @@
       "Lemon wheel": {
         "image": "lemon-wheel",
         "text": "Slice a lemon thinly and remove the seeds. Lay one slice flat on the ice cubes."
+      },
+      "Three coffee beans": {
+        "image": "coffee-beans",
+        "text": "Let the foam settle, then gently place three roasted coffee beans on top in a triangle."
+      },
+      "Lime wedge": {
+        "image": "lime-wedge",
+        "text": "Cut a lime lengthwise into wedges. Make a slit across the flesh of one wedge and fit it over the rim."
+      },
+      "Lemon or orange wedge": {
+        "image": "citrus-wedges",
+        "text": "Choose lemon for a sharper scent or orange for a sweeter one. Remove the seeds, slit the flesh and slide the wedge onto the rim."
+      },
+      "Pineapple wedge": {
+        "image": "pineapple-wedge",
+        "text": "Cut a triangle from a pineapple slice, leaving the rind on. Notch the tip and perch the wedge on the rim with the rind facing out."
+      },
+      "Chili salt rim": {
+        "image": "chili-salt",
+        "text": "Spread chili salt on a saucer. Before pouring, moisten the outside of the rim with lime and roll it gently in the salt."
+      },
+      "Fresh mint": {
+        "image": "fresh-mint",
+        "text": "Gently tap a sprig of mint against your palm to release its aroma. Tuck the stem between the ice cubes with the leaves just above the rim."
       }
     }
   },

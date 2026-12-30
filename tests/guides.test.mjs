@@ -16,6 +16,12 @@ const sections = [
       "dark-grapes",
       "orange-wedge",
       "lemon-wheel",
+      "coffee-beans",
+      "lime-wedge",
+      "citrus-wedges",
+      "pineapple-wedge",
+      "chili-salt",
+      "fresh-mint",
     ],
   },
   { pl: "Alkohole bazowe", en: "Base spirits", it: "Distillati di base", image: "spirits" },
@@ -39,7 +45,7 @@ for (const [language, guides] of [
   ["en", english],
   ["it", italian],
 ]) {
-  test(`bar guides contain five sections and 24 named entries with text (${language})`, () => {
+  test(`bar guides contain five sections and 30 named entries with text (${language})`, () => {
     assert.deepEqual(
       Object.keys(guides),
       sections.map(section => section[language]),
@@ -56,7 +62,7 @@ for (const [language, guides] of [
       }
       count += entries.length;
     }
-    assert.equal(count, 24);
+    assert.equal(count, 30);
   });
 
   test(`guide artwork is referenced at the correct section or entry (${language})`, () => {

@@ -24,6 +24,30 @@
       "Plaster cytryny": {
         "image": "lemon-wheel",
         "text": "Pokrój cytrynę w cienkie plastry. Usuń pestki i połóż jeden plaster płasko na kostkach lodu."
+      },
+      "Trzy ziarna kawy": {
+        "image": "coffee-beans",
+        "text": "Poczekaj, aż pianka się ustabilizuje. Delikatnie ułóż na niej trzy palone ziarna kawy w trójkąt."
+      },
+      "Cząstka limonki": {
+        "image": "lime-wedge",
+        "text": "Pokrój limonkę wzdłuż na cząstki. Natnij miąższ jednej z nich w poprzek i nasuń ją na brzeg szklanki."
+      },
+      "Cząstka cytryny lub pomarańczy": {
+        "image": "citrus-wedges",
+        "text": "Cytryna nada drinkowi wyrazisty zapach, a pomarańcza słodszą nutę. Usuń pestki, natnij miąższ i nasuń cząstkę na brzeg szklanki."
+      },
+      "Kawałek ananasa": {
+        "image": "pineapple-wedge",
+        "text": "Z plastra ananasa wytnij trójkąt ze skórką. Natnij czubek i osadź trójkąt na brzegu szklanki skórką na zewnątrz."
+      },
+      "Sól z chili na brzegu kieliszka": {
+        "image": "chili-salt",
+        "text": "Rozsyp sól z chili na spodku. Przed nalaniem drinka zwilż zewnętrzną krawędź kieliszka limonką i delikatnie obtocz ją w soli."
+      },
+      "Świeża mięta": {
+        "image": "fresh-mint",
+        "text": "Lekko uderz gałązką mięty o dłoń, aby uwolnić aromat. Wsuń łodyżkę między kostki lodu tak, by listki wystawały tuż nad brzeg szklanki."
       }
     }
   },

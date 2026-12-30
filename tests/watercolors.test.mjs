@@ -11,6 +11,7 @@ import polish from "../public/data/recipes.pl.json" with { type: "json" };
 import english from "../public/data/recipes.en.json" with { type: "json" };
 import guidesPL from "../public/data/guides.pl.json" with { type: "json" };
 import guidesEN from "../public/data/guides.en.json" with { type: "json" };
+import guidesIT from "../public/data/guides.it.json" with { type: "json" };
 
 const site = new URL("../public/", import.meta.url);
 const coffeeDirectory = new URL("artwork/coffee/", site);
@@ -37,10 +38,10 @@ test("all three catalogues reference exactly the published watercolors", () => {
   }
 });
 
-test("both guides reference exactly the 18 published guide watercolors", () => {
+test("all three guides reference exactly the 24 published guide watercolors", () => {
   const files = readdirSync(guidesDirectory).sort();
-  assert.equal(files.length, 18);
-  for (const guides of [guidesPL, guidesEN]) {
+  assert.equal(files.length, 24);
+  for (const guides of [guidesPL, guidesEN, guidesIT]) {
     const referenced = [];
     for (const section of Object.values(guides)) {
       for (const item of [section, ...Object.values(section.entries)]) {

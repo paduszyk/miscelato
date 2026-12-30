@@ -314,21 +314,21 @@ If the basket is open, Escape closes its active dialog first. Press Escape
 again after closing the basket to leave the guide.
 
 The [Polish](../public/data/guides.pl.json) and [English](../public/data/guides.en.json)
-files are unchanged copies of `reference/guides.pl.json` and
+files extend `reference/guides.pl.json` and
 `reference/guides.en.json` from the export. The
 [Italian guide](../public/data/guides.it.json) is translated from English.
 Each file uses localized section
 titles as keys. Within each section, `entries` maps localized names to objects
 with a `text` description. The five sections have the same order in all three
-languages and contain 24 entries in total per language.
+languages and contain 30 entries in total per language.
 
 Base spirits and Liqueurs and wines each share one section illustration.
 Garnishes, Bar tools and Glassware and ice have one illustration per entry.
-Each `image` value names a file under `reference/artwork/guides/` without
-the `.webp` extension. The [18 guide watercolors](../public/artwork/guides/)
-use square display copies of the export images. They appear above a section
-or beside an entry with the same framing as the cocktail illustrations.
-The six garnish files have opaque cream backgrounds. An SVG filter makes
+Each `image` value names one of the [24 guide watercolors](../public/artwork/guides/)
+without the `.webp` extension. Eighteen are square display copies from the export.
+Six new entries pair original descriptions in all three languages with AI-generated
+watercolors for coffee beans, lime wedges, lemon or orange wedges, pineapple,
+chili salt and mint. The 12 garnish files have cream backgrounds. An SVG filter makes
 the pale paper transparent in the guide.
 When checking **Garnishes** at both widths, look for a continuous page
 background around each glass and check that stems and picks remain visible.
@@ -425,7 +425,7 @@ The current scope is complete in Polish, English and Italian.
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
 | [Catalogue](#content)           | 78 recipes, 45 illustrations, text search and combined base, flavor and category filters |
 | [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters   |
-| [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                                |
+| [Bar guide](#bar-guide-content) | Five sections, 30 entries per language and 24 watercolors                                |
 
 Personal recipes remain deferred.
 

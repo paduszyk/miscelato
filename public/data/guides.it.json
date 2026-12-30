@@ -24,6 +24,30 @@
       "Fetta di limone": {
         "image": "lemon-wheel",
         "text": "Taglia il limone a fette sottili ed elimina i semi. Adagia una fetta sui cubetti di ghiaccio."
+      },
+      "Tre chicchi di caffè": {
+        "image": "coffee-beans",
+        "text": "Lascia assestare la schiuma, poi adagia sulla superficie tre chicchi di caffè tostati formando un triangolo."
+      },
+      "Spicchio di lime": {
+        "image": "lime-wedge",
+        "text": "Taglia il lime a spicchi nel senso della lunghezza. Incidi la polpa di uno spicchio di traverso e infilalo sul bordo del bicchiere."
+      },
+      "Spicchio di limone o di arancia": {
+        "image": "citrus-wedges",
+        "text": "Scegli il limone per un profumo più pungente o l’arancia per una nota più dolce. Togli i semi, incidi la polpa e infila lo spicchio sul bordo."
+      },
+      "Spicchio di ananas": {
+        "image": "pineapple-wedge",
+        "text": "Ricava un triangolo da una fetta di ananas senza togliere la buccia. Incidi la punta e sistemalo sul bordo con la buccia verso l’esterno."
+      },
+      "Bordo di sale al peperoncino": {
+        "image": "chili-salt",
+        "text": "Distribuisci il sale al peperoncino su un piattino. Prima di versare il cocktail, inumidisci il bordo esterno del bicchiere con il lime e passalo nel sale."
+      },
+      "Menta fresca": {
+        "image": "fresh-mint",
+        "text": "Batti delicatamente un rametto di menta sul palmo della mano per liberarne il profumo. Infila il gambo tra i cubetti di ghiaccio lasciando le foglie appena sopra il bordo."
       }
     }
   },
