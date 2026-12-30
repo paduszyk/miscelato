@@ -83,7 +83,13 @@ test("local preview serves the catalogue under its project path", async t => {
     footer,
     /<a href="https:\/\/github\.com\/paduszyk\/miscelato">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*paduszyk\/miscelato\s*<\/a>\s*<!-- deployed-commit -->/s,
   );
+  assert.match(html, /id="quiz-toggle"\s+aria-haspopup="dialog"\s+aria-controls="quiz"/);
+  assert.match(
+    html,
+    /<dialog id="quiz" aria-labelledby="quiz-title"[^>]*>\s*<form method="dialog">/,
+  );
   const css = await (await fetch(page.url + "assets/style.css")).text();
+  assert.match(css, /\.choices\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*6\.75rem;/);
   assert.match(
     css,

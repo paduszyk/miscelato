@@ -261,7 +261,8 @@ but have no close match among the twelve flavor options.
 
 ### Quiz content
 
-Open **Quiz** in the catalogue navigation bar. Choose one answer to advance, or use
+Open **Quiz** in the catalogue navigation bar. The dialog shows four answers
+in a two-by-two grid. Choose one answer to advance, or use
 **Previous question** to change your last choice. Tab moves between
 buttons and Enter or Space selects an answer.
 Answer hover styling is shown only on devices that support hover; keyboard
@@ -269,13 +270,13 @@ focus remains visible on all devices.
 Each attempt draws 12 distinct questions from a pool of 20. The quiz shuffles
 each question’s four answers independently. Going back, closing the quiz
 or switching languages preserves both orders and your progress.
-Reloading or choosing **Try again** starts a fresh draw.
+Choose **Reset quiz** during a round or **Try again** after the result to
+start a fresh draw. Reloading also starts a new round.
 After question twelve, a loading indicator appears briefly before the result
 shows your cocktail and its watercolor.
 Choose **View recipe** to read the full recipe inside the quiz, even if
 your filters exclude it. Escape closes the recipe first, then the quiz.
-**Back to menu** returns focus to search with your query and selections
-intact. Choose **Try again** to start over.
+The close button returns focus to **Quiz** with your search and selections intact.
 
 The [Polish](../public/data/quiz.pl.json) and [English](../public/data/quiz.en.json)
 files contain twenty questions each. The title, recipe and retry button labels,
@@ -455,13 +456,14 @@ the beginning. Return to Polish for the following checks.
 1. Search for `Enzoni`. Confirm that four recipes match. Open the quiz and
    choose the first answer to reach question 2. Check that the progress bar
    advances from 1/12 to 2/12 alongside the question count.
-2. Open **Przewodnik**, select **Akcesoria barmańskie** and switch to
+2. Close the quiz. Open **Przewodnik**, select **Akcesoria barmańskie** and switch to
    **English**. Confirm that **Bar tools** remains selected.
-3. Press Escape. Check that the quiz is on question 2 and the search still
-   shows `Enzoni` with four matches.
+3. Press Escape. Check that the search still shows `Enzoni` with four matches.
+   Reopen the quiz, verify question 2 is shown and close it again.
 4. Reopen **Bar guide**, check that **Bar tools** is selected and switch
-   to **Polish**. Return to the menu and check the same question and search.
+   to **Polish**. Return to the menu and reopen the quiz.
 5. Check that the bar still shows 2/12. Go back one question and confirm
-   it returns to 1/12. Finish the quiz and check that the bar fills on
+   it returns to 1/12. Answer again, then reset and verify 1/12. Finish
+   the quiz and check that the bar fills on
    question 12, gives way to a loading indicator before the result and resets
    to 1/12 on retry.

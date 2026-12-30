@@ -47,7 +47,7 @@ const reset = search.querySelector("button");
 const status = document.querySelector('[role="status"]');
 
 const catalogue = document.querySelector("#catalogue");
-const quizSection = document.querySelector("#quiz");
+const quizDialog = document.querySelector("#quiz");
 const quizToggle = navigation.querySelector("#quiz-toggle");
 const panel = document.querySelector("#quiz-panel");
 const answers = [];
@@ -69,11 +69,23 @@ function configureQuiz(recipes, language, signal) {
   let quiz;
   quizToggle.setAttribute("aria-label", text.quiz);
   searchBar.hidden = quizToggle.hidden = menu.hidden;
-  quizSection.hidden = false;
+  quizDialog.hidden = false;
+  const title = quizDialog.querySelector("h2");
+  title.textContent = text.quiz;
+  quizDialog.querySelector("form button").setAttribute("aria-label", text.close);
+
+  function restart() {
+    quizRecipeOpen = false;
+    quizFinishedAt = undefined;
+    answers.length = 0;
+    questionOrder = drawQuestions(quiz.questions);
+    render();
+  }
 
   /** Render the current question or result and optionally move focus to it. */
   function render(focus = true) {
-    const title = element("h2", quiz.quizTitle);
+    title.textContent = quiz.quizTitle;
+    quizDialog.scrollTop = 0;
     clearTimeout(quizResultTimer);
     const wait = answers.length === roundLength ? resultWait(quizFinishedAt) : 0;
     if (wait) {
@@ -81,17 +93,21 @@ function configureQuiz(recipes, language, signal) {
       loading.className = "quiz-loading";
       loading.setAttribute("role", "status");
       loading.tabIndex = -1;
-      panel.replaceChildren(title, loading);
+      panel.replaceChildren(loading);
       if (focus) loading.focus();
       quizResultTimer = setTimeout(() => {
-        if (!signal.aborted) render(!panel.hidden && panel.contains(document.activeElement));
+        if (!signal.aborted) render(quizDialog.open && panel.contains(document.activeElement));
       }, wait);
       return;
     }
     const step = quizStep(quiz, answers, recipes, questionOrder);
     const heading = element("h3", step.recipe ? recipeName(step.recipe) : step.prompt);
     heading.tabIndex = -1;
-    panel.replaceChildren(title);
+    panel.replaceChildren();
+    const actions = document.createElement("div");
+    actions.className = "quiz-actions";
+    const reset = element("button", step.recipe ? quiz.retry : text.resetQuiz);
+    reset.onclick = restart;
     if (step.recipe) {
       const image = watercolor(watercolorPath(step.recipe), step.recipe.seal);
       const description = element("p", step.description);
@@ -113,27 +129,9 @@ function configureQuiz(recipes, language, signal) {
       /** Toggle the result recipe and bring its heading into view. */
       show.onclick = () => {
         setOpen(!quizRecipeOpen);
-        heading.scrollIntoView({ block: "start" });
+        quizDialog.scrollTop = 0;
       };
-      const back = element("button", text.backToMenu);
-      /** Close the quiz and return focus to catalogue search. */
-      back.onclick = () => {
-        quizToggle.click();
-        query.focus();
-      };
-      const restart = element("button", quiz.retry);
-      /** Draw a new round and clear previous answers. */
-      restart.onclick = () => {
-        quizRecipeOpen = false;
-        quizFinishedAt = undefined;
-        answers.length = 0;
-        questionOrder = drawQuestions(quiz.questions);
-        render();
-      };
-      const actions = document.createElement("div");
-      actions.className = "quiz-actions";
-      actions.append(back, restart);
-      panel.append(heading, image, description, show, body, actions);
+      panel.append(heading, image, description, show, body);
     } else {
       const progress = element("small", `${text.question} ${step.number} / ${roundLength}`);
       const bar = document.createElement("progress");
@@ -163,10 +161,12 @@ function configureQuiz(recipes, language, signal) {
           answers.pop();
           render();
         };
-        panel.append(previous);
+        actions.append(previous);
       }
     }
-    if (focus) heading.focus();
+    actions.append(reset);
+    panel.append(actions);
+    if (focus) heading.focus({ preventScroll: true });
   }
 
   /** Fetch the localized quiz and show its loading or error state. */
@@ -183,31 +183,24 @@ function configureQuiz(recipes, language, signal) {
     }
     if (signal.aborted) return;
     questionOrder ??= drawQuestions(quiz.questions);
-    render(document.activeElement === quizToggle && !panel.hidden);
+    render(quizDialog.open);
   }
 
-  /** Toggle the quiz panel and load its content when first opened. */
-  quizToggle.onclick = () => {
-    panel.hidden = !panel.hidden;
-    quizToggle.setAttribute("aria-expanded", String(!panel.hidden));
-    if (!panel.hidden && !panel.childElementCount) load();
-    else if (!panel.hidden) panel.querySelector("h3, [role=status], button")?.focus();
-  };
   panel.replaceChildren();
-  if (!panel.hidden) return load();
+  quizToggle.onclick = () => {
+    quizDialog.showModal();
+    if (!panel.childElementCount) load();
+    else panel.querySelector("h3, [role=status], button")?.focus();
+  };
 }
 
-/** Handle Escape by closing an open result recipe or the quiz panel. */
-quizSection.onkeydown = quizToggle.onkeydown = event => {
-  if (event.key === "Escape" && !panel.hidden) {
-    const show = panel.querySelector(".show-recipe[aria-expanded=true]");
-    if (show) {
-      show.click();
-      show.focus();
-      return;
-    }
-    quizToggle.click();
-    quizToggle.focus();
+quizDialog.onclose = () => quizToggle.focus({ preventScroll: true });
+quizDialog.oncancel = event => {
+  const show = panel.querySelector(".show-recipe[aria-expanded=true]");
+  if (show) {
+    event.preventDefault();
+    show.click();
+    show.focus();
   }
 };
 
@@ -365,7 +358,7 @@ function toggleGuide() {
   if (opening) menuScroll = window.scrollY;
   guide.hidden = !opening;
   menu.hidden = opening;
-  searchBar.hidden = quizToggle.hidden = opening || quizSection.hidden;
+  searchBar.hidden = quizToggle.hidden = opening || quizDialog.hidden;
   updateViewLabels(labels[language]);
   if (opening) loadGuide(requestedLanguage);
   else guideRequest?.abort();
@@ -529,8 +522,7 @@ function rememberCataloguePosition() {
   for (const details of catalogue.querySelectorAll("details[open]")) {
     expanded.add(details.parentElement.id);
   }
-  const quizVisible = !panel.hidden && panel.getBoundingClientRect().bottom > 0;
-  position = quizVisible ? undefined : visibleRecipe();
+  position = visibleRecipe();
 }
 
 /** Restore the saved recipe position after the catalogue is rendered. */
@@ -545,7 +537,7 @@ function showCatalogueStatus(language, message) {
   rememberCataloguePosition();
   catalogue.replaceChildren();
   search.hidden = true;
-  quizSection.hidden = true;
+  quizDialog.hidden = true;
   searchBar.hidden = quizToggle.hidden = true;
   setLanguage(language);
   status.textContent = message;
@@ -617,13 +609,8 @@ async function loadCatalogue(language) {
     configureBasket(recipes, language, text.close);
     configureFilters(recipes, filters, language);
     search.hidden = false;
-    const quizLoad = configureQuiz(recipes, language, signal);
+    configureQuiz(recipes, language, signal);
     restoreCataloguePosition();
-    if (quizLoad) {
-      await quizLoad;
-      if (signal.aborted) return;
-      restoreCataloguePosition();
-    }
     position = undefined;
   } catch {
     if (signal.aborted) return;

@@ -91,7 +91,7 @@
         <a id="skip-filters" hidden></a>
       </div>
       <button id="guide-toggle" aria-controls="guide" aria-expanded="false"></button>
-      <button id="quiz-toggle" aria-expanded="false" aria-controls="quiz-panel" hidden>Quiz</button>
+      <button id="quiz-toggle" aria-haspopup="dialog" aria-controls="quiz" hidden>Quiz</button>
       <button id="basket" aria-haspopup="dialog" hidden>
         <svg
           width="23"
@@ -170,9 +170,25 @@
         </p>
         <a href="http://127.0.0.1:8000/miscelato/">http://127.0.0.1:8000/miscelato/</a>
       </div>
-      <section id="quiz" hidden>
-        <div id="quiz-panel" hidden></div>
-      </section>
+      <dialog id="quiz" aria-labelledby="quiz-title" hidden>
+        <form method="dialog">
+          <h2 id="quiz-title"></h2>
+          <button autofocus>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M3 3l12 12M15 3 3 15" />
+            </svg>
+          </button>
+        </form>
+        <div id="quiz-panel"></div>
+      </dialog>
       <search aria-labelledby="filters-heading" hidden>
         <h2 id="filters-heading"></h2>
         <details>
