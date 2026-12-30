@@ -124,3 +124,18 @@ imports of the original ID still compare against the original guest.
 Use the returned `party` only after the promise resolves. The result also
 includes `cancelled` and ordered `changes` with guest IDs and actions.
 Cancellation and errors leave the original party untouched.
+
+## Browser storage
+
+Open [shopping-storage.js](../public/assets/shopping-storage.js) once per page
+with `openShoppingStorage()`. Its `list` and `party` use separate local storage
+keys `miscelato.shopping.list` and `miscelato.shopping.party`. Each holds one
+versioned JSON record, including names. Inventory is derived on demand.
+
+Use `read()` for a snapshot and `save(record)` after an edit or successful
+import. Invalid edits throw. A false result means the edit is in memory only.
+Check `status` for the reason. Retry `unsaved` writes with `save(read())`.
+An initial read failure (`unavailable`) or invalid record (`invalid`) blocks
+writes for that session to avoid overwriting existing data. Reopen after
+restoring access. Explicit `clear()` removes only that record and starts a
+new identity. If removal fails it returns false and retains the current state.
