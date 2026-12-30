@@ -1464,26 +1464,32 @@ nav button[aria-controls]:hover,
   outline-offset: -5px;
 }
 .servings button::before,
-.servings button::after {
+.servings button::after,
+.basket-hint strong::before,
+.basket-hint strong::after {
   grid-area: 1/1;
   content: "";
 }
-.servings button::before {
+.servings button::before,
+.basket-hint strong::before {
   width: 1.6875rem;
   height: 1.6875rem;
   border-radius: 7px;
   box-shadow: inset 0 0 0 1px #cda699;
 }
-.servings button::after {
+.servings button::after,
+.basket-hint strong::after {
   width: 11px;
   height: 2px;
   background: currentColor;
 }
-.servings button:last-child::before {
+.servings button:last-child::before,
+.basket-hint strong::before {
   background: var(--wine);
   box-shadow: none;
 }
-.servings button:last-child::after {
+.servings button:last-child::after,
+.basket-hint strong::after {
   height: 11px;
   background:
     linear-gradient(white, white) center/100% 2px no-repeat,
@@ -1509,14 +1515,17 @@ nav button[aria-controls]:hover,
   }
 }
 @media (forced-colors: active) {
-  .servings button::before {
+  .servings button::before,
+  .basket-hint strong::before {
     border: 1px solid ButtonText;
   }
-  .servings button::after {
+  .servings button::after,
+  .basket-hint strong::after {
     forced-color-adjust: none;
     background: ButtonText;
   }
-  .servings button:last-child::after {
+  .servings button:last-child::after,
+  .basket-hint strong::after {
     background:
       linear-gradient(ButtonText, ButtonText) center/100% 2px no-repeat,
       linear-gradient(ButtonText, ButtonText) center/2px 100% no-repeat;
@@ -1624,18 +1633,17 @@ nav button[aria-controls]:hover,
   background: #f6e8df;
   text-align: center;
   text-wrap: balance;
-  line-height: 1.65;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 .basket-hint strong {
-  display: inline-block;
+  display: inline-grid;
+  place-items: center;
   vertical-align: middle;
-  width: 1.4rem;
-  border-radius: 50%;
-  background: var(--wine);
-  color: white;
-  font:
-    600 1rem/1.4rem system-ui,
-    sans-serif;
+  /* Keep the spoken plus in the message while drawing the catalogue icon. */
+  font-size: 0;
 }
 
 @media (max-width: 22rem) {

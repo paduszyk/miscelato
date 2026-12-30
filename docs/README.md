@@ -100,6 +100,10 @@ to close it and return focus to its heading. Closed groups list your active
 choices. When there are results, press Tab from search and then Enter to
 skip the filters and focus the first matching recipe.
 
+With no drinks selected, open the basket. Check that the smaller hint shows
+the same rounded square plus as the catalogue. Add a drink and confirm that
+the total replaces the hint. Remove the last serving to restore the hint.
+
 On a phone, open Enzoni and rotate to landscape and back. Check that the
 recipe labels and instructions stay smaller than the drink title and that
 pinch zoom still works. In both orientations, filter group headings should
