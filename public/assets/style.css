@@ -1375,6 +1375,26 @@ details[open] + .servings {
   margin-top: 1rem;
 }
 
+#personal-orders .basket-hint {
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: #f6e8df;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.65;
+}
+.basket-hint strong {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.4rem;
+  border-radius: 50%;
+  background: var(--wine);
+  color: white;
+  font:
+    600 1rem/1.4rem system-ui,
+    sans-serif;
+}
+
 @media (max-width: 22rem) {
   nav > #guide-toggle {
     margin-left: -0.625rem;
@@ -1518,7 +1538,7 @@ details[open] + .servings {
   justify-content: center;
   gap: 0.5rem;
   width: 9.25rem;
-  margin: 0.8rem auto 0;
+  margin: 1.5rem auto;
   border: 1px solid var(--rule);
   border-radius: 2rem;
   font:
@@ -1538,9 +1558,6 @@ details[open] + .servings {
 .copy-list:not(.copied) svg > path,
 .copy-list.copied svg > g {
   display: none;
-}
-.shopping h2:first-of-type {
-  margin-top: 0.85rem;
 }
 .copy-list + span:not(:empty) {
   display: block;

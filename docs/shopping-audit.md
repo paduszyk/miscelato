@@ -148,6 +148,8 @@ The icon should stay centered in its button with the badge clear of the
 basket handle. On mobile, verify the basket sits immediately left of the
 language buttons, with any spare space between the quiz and basket.
 The number beside a selected recipe counts servings. The basket opens on the personal list.
+Open the empty basket and check that the highlighted plus sign appears
+in the hint. Add a drink and verify the serving total replaces the hint.
 
 Repeat these checks on narrow and wide layouts in Polish, English and Italian.
 
@@ -201,6 +203,7 @@ order. Add the order to a party and verify the party starts unchecked.
 Check it there too and reload. Increase the personal order and verify only
 its gin reopens. Replace the party order and verify its gin reopens as well.
 
+Check for equal space above and below the **Copy list** button.
 In both modes, press Enter on **Copy list**. Verify that a checkmark and
 **Copied** appear inside the button without shifting the list. The original
 label should return after two seconds or when a checkbox changes. With

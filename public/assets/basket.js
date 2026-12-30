@@ -104,7 +104,16 @@ export function configureBasket(recipes, language, close) {
       minus.disabled = value === 0;
       if (count.value !== String(value)) count.value = String(value);
     }
-    panel.querySelector("p").textContent = total ? text.total + " · " + total : text.empty;
+    const status = panel.querySelector("p");
+    status.classList.toggle("basket-hint", !total);
+    if (total) {
+      status.textContent = text.total + " · " + total;
+    } else {
+      const [before, after] = text.empty.split("+");
+      const plus = document.createElement("strong");
+      plus.textContent = "+";
+      status.replaceChildren(before, plus, after);
+    }
     rows.replaceChildren();
     drinks.forEach(({ recipeId, servings }, index) => {
       const row = document.createElement("li");
