@@ -1388,6 +1388,9 @@ nav button[aria-controls]:hover,
   align-items: start;
   grid-template-rows: minmax(var(--recipe-row-height), auto);
 }
+#catalogue details:not([open]) .watercolor {
+  align-self: center;
+}
 #catalogue h3 > span:first-child {
   margin-top: calc((var(--recipe-row-height) - 1.2rem) / 2);
 }

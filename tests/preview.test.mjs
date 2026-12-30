@@ -67,6 +67,7 @@ test("local preview serves the catalogue under its project path", async t => {
   );
   const css = await (await fetch(page.url + "assets/style.css")).text();
   assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*8rem;/);
+  assert.match(css, /#catalogue details:not\(\[open\]\) \.watercolor\s*\{\s*align-self:\s*center;/);
   assert.match(
     css,
     /#catalogue \.servings\s*\{[^}]*top:\s*calc\(0\.5rem \+ var\(--recipe-row-height\) \/ 2\);/,
