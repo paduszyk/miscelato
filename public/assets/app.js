@@ -10,6 +10,7 @@ import {
   withFlavorDescriptions,
 } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
+import { configureBasket } from "./basket.js";
 import { drawQuestions, quizStep, resultWait, roundLength } from "./quiz.js";
 
 const navigation = document.querySelector("nav");
@@ -378,7 +379,8 @@ function toggleGuide() {
 guideToggle.onclick = guideBack.onclick = toggleGuide;
 /** Return from the guide to the catalogue when Escape is pressed. */
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && !guide.hidden) toggleGuide();
+  if (event.key === "Escape" && !guide.hidden && !document.querySelector("dialog[open]"))
+    toggleGuide();
 });
 
 /** Update visible interface labels and language metadata. */
@@ -613,6 +615,7 @@ async function loadCatalogue(language) {
     }
     setLanguage(language);
     catalogue.replaceChildren(sections);
+    configureBasket(recipes, language, text.close);
     configureFilters(recipes, filters, language);
     search.hidden = false;
     const quizLoad = configureQuiz(recipes, language, signal);

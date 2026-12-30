@@ -1,0 +1,72 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  createList,
+  createParty,
+  setServings,
+  partyInventory,
+} from "../public/assets/shopping-state.js";
+import {
+  createShoppingFile,
+  readShoppingFile,
+  parseShoppingJSON,
+  serializeShoppingJSON,
+} from "../public/assets/shopping-files.js";
+
+const guest = () => setServings(createList("Łucja 🍋"), 59, 3);
+test("files preserve identities, timestamps, names and inventory", async () => {
+  const party = createParty("Festa", [guest(), guest()]);
+  for (const record of [createList(), guest(), createParty(), party]) {
+    const file = createShoppingFile(record);
+    assert.equal(file.type, "application/json");
+    assert.equal(file.name, `${record.format}-${record.id}.json`);
+    const restored = await readShoppingFile(file);
+    assert.deepEqual(restored, record);
+    assert.notEqual(restored, record);
+  }
+  assert.deepEqual(
+    partyInventory(parseShoppingJSON(serializeShoppingJSON(party))),
+    partyInventory(party),
+  );
+});
+
+test("reject malformed files, unsupported versions and invalid metadata", async () => {
+  await assert.rejects(readShoppingFile(new File(["{"], "broken.json")), SyntaxError);
+  const list = guest();
+  for (const patch of [
+    { version: 2 },
+    { format: "unknown" },
+    { id: "" },
+    { name: null },
+    { createdAt: "2026-02-30T00:00:00.000Z" },
+    { updatedAt: 123 },
+    { extra: true },
+    { drinks: null },
+  ]) {
+    const invalid = { ...list, ...patch };
+    assert.throws(() => serializeShoppingJSON(invalid), TypeError);
+    assert.throws(() => parseShoppingJSON(JSON.stringify(invalid)), TypeError);
+  }
+});
+
+test("one invalid guest rejects the entire party", () => {
+  const list = guest();
+  const party = createParty("Party", [list]);
+  const invalid = guest();
+  const reject = other =>
+    assert.throws(() => parseShoppingJSON(JSON.stringify({ ...party, guests: [list, other] })));
+  reject(list);
+  reject(party);
+  reject({ ...invalid, version: 2 });
+  reject({ ...invalid, drinks: [...invalid.drinks, ...invalid.drinks] });
+  for (const drink of [
+    { recipeId: 64, servings: 1 },
+    { recipeId: 1, servings: 0 },
+    { recipeId: 1, servings: "2" },
+    null,
+  ]) {
+    reject({ ...invalid, drinks: [drink] });
+  }
+  const large = () => setServings(createList(), 1, 200_000_000_000_000);
+  assert.throws(() => serializeShoppingJSON({ ...party, guests: [large(), large()] }), RangeError);
+});

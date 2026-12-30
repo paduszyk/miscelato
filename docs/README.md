@@ -103,6 +103,8 @@ recipe returns focus to its summary.
 
 ## Content
 
+See the [shopping list audit](shopping-audit.md) for quantity and unit exceptions.
+
 The read-only source is `Miscelato-recipes.zip`. Read its README before
 importing. Keep the archive and any extracted source outside this repository.
 
@@ -298,6 +300,8 @@ Choose **Bar guide** in the top navigation, then select a topic to read
 its entries. Switching languages keeps the same topic. Press Escape or
 choose **Back to menu** at the top or bottom to return to the catalogue.
 Your search, filter selections and quiz progress stay in place.
+If the basket is open, Escape closes its active dialog first. Press Escape
+again after closing the basket to leave the guide.
 
 The [Polish](../public/data/guides.pl.json) and [English](../public/data/guides.en.json)
 files are unchanged copies of `reference/guides.pl.json` and

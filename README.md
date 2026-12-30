@@ -20,6 +20,34 @@ language without losing your place.
 - **Curious about a bar tool or glass?** The **Bar guide** covers spirits,
   liqueurs, garnishes, bar tools, glassware and ice.
 
+## Plan servings
+
+Use **−** and **+** beside each cocktail to adjust servings directly in the
+menu. Zero removes the drink. The basket icon shows total servings.
+Select it to review your order. Selections stay in this browser when local
+storage is available.
+
+In the basket, enter your name under **My drinks** and choose **Export JSON**
+to share your order. Under **Party**, use **Add my drinks** to include your
+own selections and **Import guest files** to merge one or more orders.
+Repeat these steps after changes to update an order.
+
+**Export JSON** in Party saves all guest names and orders. Share this file
+only with people who should see those details. **Load JSON** replaces the
+current list or party after confirmation.
+
+Expand **Shopping list** below your drinks or party roster. Tick ingredients
+as you shop. Checkmarks stay in this browser and are separate for each mode.
+Increasing a required amount reopens that item. JSON exports contain orders
+only. Check recipes separately for garnishes.
+Use **Copy list** to share grouped ingredients, quantities and checkmarks
+as plain text without guest names. If clipboard access is blocked, copy
+the selected text manually.
+
+Choose **Clear list** or **Clear party** to start over with a new ID. After
+confirmation this removes the active record and its checkmarks from this
+browser. The other mode and any downloaded files stay unchanged.
+
 ## Contribute
 
 Missing a favorite cocktail? [Suggest a recipe](CONTRIBUTING.md#suggest-a-cocktail)
