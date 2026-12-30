@@ -1376,7 +1376,7 @@ nav button[aria-controls]:hover,
   container-type: inline-size;
 }
 #catalogue li:has(.servings) summary {
-  margin-right: 7rem;
+  margin-right: 8rem;
 }
 #catalogue .servings {
   position: absolute;
@@ -1389,7 +1389,7 @@ nav button[aria-controls]:hover,
   align-items: center;
   color: var(--wine);
 }
-details[open] + .servings {
+#catalogue details[open] + .servings {
   top: 1.75rem;
 }
 .servings output {
