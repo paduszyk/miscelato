@@ -101,7 +101,8 @@ skip the filters and focus the first matching recipe.
 
 On a phone, open Enzoni and rotate to landscape and back. Check that the
 recipe labels and instructions stay smaller than the drink title and that
-pinch zoom still works.
+pinch zoom still works. In both orientations, filter group headings should
+be slightly smaller than drink section headings.
 
 Select a recipe row or focus it and press Enter or Space to show quantities,
 method, garnish when supplied, serving guidance and any variant note.
