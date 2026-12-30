@@ -1346,3 +1346,13 @@ details[open] + .basket-add {
   color: #705b50;
   text-decoration: line-through;
 }
+
+.shopping button {
+  margin-right: 0.8rem;
+}
+.shopping textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 9rem;
+  font: inherit;
+}

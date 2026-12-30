@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { describeItem, groups, remainingChecks } from "../public/assets/checklist.js";
+import {
+  checklistText,
+  describeItem,
+  groups,
+  remainingChecks,
+} from "../public/assets/checklist.js";
 import { calculateShoppingList } from "../public/assets/shopping-list.js";
 import ingredients from "../public/data/ingredients.json" with { type: "json" };
 import recipes from "../public/data/recipe-ingredients.json" with { type: "json" };
@@ -54,4 +59,18 @@ test("retain only requirements covered by prior checks, including exact fraction
 test("counted units follow the serving total", () => {
   const measure = amount => describeItem({ id: "jameson", amount, unit: "measure" }, "pl")[1];
   assert.deepEqual([1, 2, 5].map(measure), ["1 miarka", "2 miarki", "5 miarek"]);
+});
+
+test("plain text keeps checked and unmeasured items separate in each language", () => {
+  const rows = [
+    { id: "cola", amount: 240, unit: "ml" },
+    { id: "cola", amount: null, unit: null },
+  ];
+  const checked = new Map([[JSON.stringify(["cola", "ml"]), 240]]);
+  assert.equal(
+    checklistText(rows, "en", checked),
+    "Shopping list\n\nMixers & coffee\n☑ cola 240 ml\n☐ cola to top up",
+  );
+  assert.match(checklistText(rows, "it", checked), /☐ cola per completare$/);
+  assert.match(checklistText(rows, "pl", checked), /☐ cola do uzupełnienia$/);
 });

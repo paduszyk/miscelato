@@ -161,6 +161,33 @@ function progress(record, rows) {
   return { checks, save };
 }
 
+const sharing = {
+  pl: { copy: "Kopiuj listę", copied: "Skopiowano", manual: "Skopiuj zaznaczony tekst." },
+  en: { copy: "Copy list", copied: "Copied", manual: "Copy the selected text." },
+  it: { copy: "Copia lista", copied: "Lista copiata", manual: "Copia il testo selezionato." },
+};
+
+function groupRows(rows, language) {
+  return groups
+    .map(group => {
+      const ids = group.ids.split(" ");
+      return { title: group[language], items: rows.filter(row => ids.includes(row.id)) };
+    })
+    .filter(section => section.items.length);
+}
+
+export function checklistText(rows, language, checks) {
+  const lines = [titles[language]];
+  for (const { title, items } of groupRows(rows, language)) {
+    lines.push("", title);
+    for (const row of items) {
+      const [name, quantity] = describeItem(row, language);
+      lines.push([checks.has(key(row)) ? "☑" : "☐", name, quantity].filter(Boolean).join(" "));
+    }
+  }
+  return lines.join("\n");
+}
+
 export function renderChecklist(panel, record, language, warning) {
   const rows = record.guests ? partyInventory(record) : calculateShoppingList(record.drinks);
   const { checks, save } = progress(record, rows);
@@ -175,12 +202,34 @@ export function renderChecklist(panel, record, language, warning) {
   const message = document.createElement("span");
   message.setAttribute("role", "status");
   body.append(message);
-  for (const group of groups) {
-    const ids = group.ids.split(" ");
-    const items = rows.filter(row => ids.includes(row.id));
-    if (!items.length) continue;
+  const sections = groupRows(rows, language);
+  const copy = document.createElement("button");
+  const feedback = document.createElement("span");
+  feedback.setAttribute("role", "status");
+  const manual = document.createElement("textarea");
+  manual.hidden = true;
+  manual.readOnly = true;
+  manual.setAttribute("aria-label", titles[language]);
+  const words = sharing[language];
+  copy.textContent = words.copy;
+  body.append(copy, feedback, manual);
+  copy.onclick = async () => {
+    const text = checklistText(rows, language, checks);
+    try {
+      await navigator.clipboard.writeText(text);
+      feedback.textContent = words.copied;
+      manual.hidden = true;
+    } catch {
+      feedback.textContent = words.manual;
+      manual.value = text;
+      manual.hidden = false;
+      manual.focus();
+      manual.select();
+    }
+  };
+  for (const { title, items } of sections) {
     const heading = document.createElement("h2");
-    heading.textContent = group[language];
+    heading.textContent = title;
     body.append(heading);
     for (const row of items) {
       const label = document.createElement("label");
@@ -194,6 +243,8 @@ export function renderChecklist(panel, record, language, warning) {
       box.onchange = () => {
         if (box.checked) checks.set(key(row), row.amount);
         else checks.delete(key(row));
+        manual.hidden = true;
+        feedback.textContent = "";
         message.textContent = save() ? "" : warning;
         update();
       };

@@ -40,6 +40,9 @@ Expand **Shopping list** below your drinks or party roster. Tick ingredients
 as you shop. Checkmarks stay in this browser and are separate for each mode.
 Increasing a required amount reopens that item. JSON exports contain orders
 only. Check recipes separately for garnishes.
+Use **Copy list** to share grouped ingredients, quantities and checkmarks
+as plain text without guest names. If clipboard access is blocked, copy
+the selected text manually.
 
 ## Contribute
 
