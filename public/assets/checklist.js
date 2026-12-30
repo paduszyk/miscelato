@@ -7,7 +7,7 @@ export const groups = [
     en: "Spirits",
     pl: "Alkohole mocne",
     it: "Distillati",
-    ids: "gin cognac whiskey vodka rum pisco white-rum bourbon irish-whiskey straight-rye-50 tequila jameson olmeca-silver",
+    ids: "gin cognac whiskey vodka rum pisco white-rum bourbon irish-whiskey straight-rye-50 tequila jameson olmeca-silver coconut-rum",
   },
   {
     en: "Liqueurs & aperitifs",
@@ -20,21 +20,26 @@ export const groups = [
     en: "Juices & syrups",
     pl: "Soki i syropy",
     it: "Succhi e sciroppi",
-    ids: "lemon-juice agave-syrup grenadine orange-juice simple-syrup lime-juice white-peach-puree fresh-lime-juice lime-or-lemon",
+    ids: "lemon-juice agave-syrup grenadine orange-juice simple-syrup lime-juice white-peach-puree fresh-lime-juice lime-or-lemon pineapple-juice passion-fruit-puree honey grapefruit-juice",
   },
   {
     en: "Mixers & coffee",
     pl: "Napoje i kawa",
     it: "Bevande e caffè",
-    ids: "soda-water cola black-coffee espresso strong-espresso",
+    ids: "soda-water cola black-coffee espresso strong-espresso non-alcoholic-ginger-beer sparkling-white-grape-juice still-water green-tea coconut-water",
   },
   {
     en: "Fresh ingredients",
     pl: "Świeże składniki",
     it: "Ingredienti freschi",
-    ids: "grapes egg-white basil mint lemon thick-cream",
+    ids: "grapes egg-white basil mint lemon thick-cream jalapeno fresh-mint passion-fruit-pulp",
   },
-  { en: "Other", pl: "Pozostałe", it: "Altro", ids: "crushed-ice sugar angostura-orange rim-salt" },
+  {
+    en: "Other",
+    pl: "Pozostałe",
+    it: "Altro",
+    ids: "crushed-ice sugar angostura-orange rim-salt cream-of-coconut coconut-milk",
+  },
 ];
 
 const titles = { en: "Shopping list", pl: "Lista zakupów", it: "Lista della spesa" };
@@ -74,6 +79,19 @@ const labels = {
     pl: "Irlandzka whiskey Jameson Original",
     it: "Whiskey irlandese Jameson Original",
   },
+  "pineapple-juice": { pl: "Sok ananasowy" },
+  "passion-fruit-puree": { pl: "Niesłodzone purée z marakui" },
+  "coconut-rum": { pl: "Rum kokosowy" },
+  "cream-of-coconut": { pl: "Słodzony krem kokosowy" },
+  "non-alcoholic-ginger-beer": { pl: "Bezalkoholowe piwo imbirowe" },
+  "coconut-milk": { pl: "Mleczko kokosowe" },
+  honey: { pl: "Miód" },
+  "passion-fruit-pulp": {
+    en: "Passion fruit pulp",
+    pl: "Miąższ z marakui",
+    it: "Polpa di frutto della passione",
+  },
+  "still-water": { pl: "Woda niegazowana" },
 };
 
 const singular = {

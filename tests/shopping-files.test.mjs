@@ -30,6 +30,21 @@ test("files preserve identities, timestamps, names and inventory", async () => {
   );
 });
 
+test("new catalogue drinks survive personal and party JSON round trips", () => {
+  const list = Array.from({ length: 14 }, (_, i) => i + 64).reduce(
+    (record, id) => setServings(record, id, 2),
+    createList("Guest"),
+  );
+  const party = createParty("Party", [list]);
+  for (const record of [list, party]) {
+    assert.deepEqual(parseShoppingJSON(serializeShoppingJSON(record)), record);
+  }
+  assert.deepEqual(
+    partyInventory(party),
+    partyInventory(parseShoppingJSON(serializeShoppingJSON(party))),
+  );
+});
+
 test("reject malformed files, unsupported versions and invalid metadata", async () => {
   await assert.rejects(readShoppingFile(new File(["{"], "broken.json")), SyntaxError);
   const list = guest();
@@ -60,7 +75,7 @@ test("one invalid guest rejects the entire party", () => {
   reject({ ...invalid, version: 2 });
   reject({ ...invalid, drinks: [...invalid.drinks, ...invalid.drinks] });
   for (const drink of [
-    { recipeId: 64, servings: 1 },
+    { recipeId: 78, servings: 1 },
     { recipeId: 1, servings: 0 },
     { recipeId: 1, servings: "2" },
     null,

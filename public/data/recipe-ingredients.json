@@ -61,5 +61,19 @@
   "60": {"white-rum": 50, "cola": 120, "fresh-lime-juice": 10},
   "61": {"vodka": 15, "tequila": 15, "white-rum": 15, "gin": 15, "cointreau": 15, "lemon-juice": 25, "simple-syrup": 30, "cola": null},
   "62": {"jameson": 1, "cola": 150},
-  "63": {"olmeca-silver": 60, "cola": 150, "lime-or-lemon": 15, "rim-salt": null}
+  "63": {"olmeca-silver": 60, "cola": 150, "lime-or-lemon": 15, "rim-salt": null},
+  "64": {"pineapple-juice": 100, "passion-fruit-puree": 30, "white-rum": 50, "lime-juice": 15, "grenadine": 10},
+  "65": {"pineapple-juice": 100, "passion-fruit-puree": 30, "coconut-rum": 50, "cream-of-coconut": 40, "crushed-ice": null},
+  "66": {"pineapple-juice": 80, "passion-fruit-puree": 30, "tequila": 50, "lime-juice": 20, "agave-syrup": 10, "jalapeno": 2},
+  "67": {"pineapple-juice": 60, "passion-fruit-puree": 25, "prosecco": 90, "soda-water": 30, "fresh-mint": null},
+  "68": {"pineapple-juice": 100, "passion-fruit-puree": 30, "lime-juice": 15, "non-alcoholic-ginger-beer": 100, "fresh-mint": null},
+  "69": {"pineapple-juice": 120, "passion-fruit-puree": 40, "coconut-milk": 80, "honey": 10, "crushed-ice": null},
+  "70": {"pineapple-juice": 100, "passion-fruit-pulp": 1, "lime-juice": 20, "mint": 8, "simple-syrup": 10, "soda-water": 80, "crushed-ice": null},
+  "71": {"sparkling-white-grape-juice": 100, "white-peach-puree": 50},
+  "72": {"sparkling-white-grape-juice": 75, "orange-juice": 75},
+  "73": {"still-water": 60, "lemon-juice": 25, "simple-syrup": 15, "basil": 12},
+  "74": {"lime-juice": 25, "simple-syrup": 15, "mint": 8, "soda-water": 100},
+  "75": {"green-tea": 45, "lemon-juice": 20, "agave-syrup": 10, "grapes": 8},
+  "76": {"grapefruit-juice": 60, "orange-juice": 60, "lemon-juice": 15},
+  "77": {"coconut-water": 55, "orange-juice": 100, "grenadine": 10}
 }
