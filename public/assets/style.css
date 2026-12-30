@@ -1140,3 +1140,90 @@ nav button[aria-controls]:hover,
   justify-content: center;
   gap: 0 1rem;
 }
+
+#basket:not([hidden]),
+#basket-panel li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+#basket span {
+  background: #fcf7ed;
+  color: var(--wine);
+  border-radius: 2rem;
+  padding: 0.15rem 0.45rem;
+  font-weight: bold;
+}
+#catalogue li {
+  position: relative;
+}
+#catalogue li:has(.basket-add) summary {
+  margin-right: 3.25rem;
+}
+.basket-add,
+#basket-panel li button {
+  width: 2.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  font-size: 1.35rem;
+  text-decoration: none;
+}
+.basket-add {
+  position: absolute;
+  right: 0;
+  top: 1.625rem;
+}
+details[open] + .basket-add {
+  top: 0.6rem;
+}
+.basket-add:not([data-selected=""]),
+.basket-add:hover,
+#basket-panel li button:hover {
+  background: var(--wine);
+  color: #fcf7ed;
+}
+#basket-panel {
+  width: min(28rem, 90vw);
+  box-sizing: border-box;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: #fcf7ed;
+  color: inherit;
+  padding: 1.25rem;
+}
+#basket-panel::backdrop {
+  background: #211719bf;
+}
+#basket-panel h2 {
+  margin: 0;
+  color: var(--wine);
+}
+#basket-panel li {
+  padding: 0.6rem 0;
+}
+#basket-panel li span:first-child {
+  flex: 1;
+  font-weight: bold;
+}
+#basket-panel li span:last-of-type {
+  min-width: 1.5rem;
+  text-align: center;
+}
+#basket-panel form {
+  text-align: right;
+}
+
+#basket-panel p {
+  margin-top: 1rem;
+}
+
+@media (max-width: 25rem) {
+  nav > button {
+    letter-spacing: normal;
+    padding-inline: 0.2rem;
+  }
+
+  #basket:not([hidden]) {
+    gap: 0.15rem;
+  }
+}

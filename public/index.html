@@ -91,12 +91,34 @@
       </div>
       <button id="guide-toggle" aria-controls="guide" aria-expanded="false"></button>
       <button id="quiz-toggle" aria-expanded="false" aria-controls="quiz-panel" hidden>Quiz</button>
+      <button id="basket" aria-haspopup="dialog" hidden>
+        <svg
+          width="23"
+          height="23"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2 9h20l-3 11H5L2 9Zm4 0 4-6m8 6-4-6M9 13v3m6-3v3" />
+        </svg>
+        <span></span>
+      </button>
       <div role="group" aria-label="Język">
         <button lang="pl" aria-label="Polski" title="Polski" aria-pressed="true">🇵🇱</button>
         <button lang="en" aria-label="English" title="English" aria-pressed="false">🇬🇧</button>
         <button lang="it" aria-label="Italiano" title="Italiano" aria-pressed="false">🇮🇹</button>
       </div>
     </nav>
+    <dialog id="basket-panel" aria-labelledby="basket-title">
+      <h2 id="basket-title"></h2>
+      <p role="status"></p>
+      <ul></ul>
+      <form method="dialog"><button autofocus></button></form>
+    </dialog>
     <main>
       <div id="preview-help" hidden>
         <p>W folderze projektu uruchom <code>npm start</code> i otwórz adres z terminala.</p>

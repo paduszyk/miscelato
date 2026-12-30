@@ -8,6 +8,7 @@ import {
   watercolorPath,
 } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
+import { configureBasket } from "./basket.js";
 import { drawQuestions, quizStep, resultWait, roundLength } from "./quiz.js";
 
 const navigation = document.querySelector("nav");
@@ -578,6 +579,7 @@ async function loadCatalogue(language) {
     }
     setLanguage(language);
     catalogue.replaceChildren(sections);
+    configureBasket(recipes, language, text.close);
     configureFilters(recipes, filters, language);
     search.hidden = false;
     const quizLoad = configureQuiz(recipes, language, signal);

@@ -20,6 +20,13 @@ language without losing your place.
 - **Curious about a bar tool or glass?** The **Bar guide** covers spirits,
   liqueurs, garnishes, bar tools, glassware and ice.
 
+## Plan servings
+
+Use **+** beside a cocktail to add it to your basket. Select its serving count
+or open the basket in the navigation to adjust portions. Reducing the count
+to zero removes the cocktail. Selections stay in this browser when local
+storage is available.
+
 ## Contribute
 
 Missing a favorite cocktail? [Suggest a recipe](CONTRIBUTING.md#suggest-a-cocktail)

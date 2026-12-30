@@ -139,3 +139,19 @@ An initial read failure (`unavailable`) or invalid record (`invalid`) blocks
 writes for that session to avoid overwriting existing data. Reopen after
 restoring access. Explicit `clear()` removes only that record and starts a
 new identity. If removal fails it returns false and retains the current state.
+
+## Catalogue basket checks
+
+The navigation basket counts distinct recipes. The number beside a selected
+recipe counts servings. The basket currently edits the personal list only.
+
+Repeat these checks on narrow and wide layouts in Polish, English and Italian.
+
+1. Activate + beside Enzoni with Enter. Confirm the recipe stays collapsed.
+   Activate its new count to open the basket and use Space on + to reach two.
+2. Press Escape and verify focus returns to the recipe count. Reload and
+   check that two servings remain when local storage is available.
+3. Search for vodka and switch languages. Open the navigation basket and
+   verify Enzoni still has two servings despite being filtered out.
+4. Subtract twice. Check the empty message and focus on the close button.
+   Clear the search and verify Enzoni shows + again.
