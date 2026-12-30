@@ -13,7 +13,7 @@ separate modules under [assets](../public/assets/).
 
 ## Catalogue behavior
 
-Miscelato lists 63 cocktails in Polish, English and Italian, grouped by category.
+Miscelato lists 70 drinks in Polish, English and Italian, grouped by category.
 
 On wide screens, the navigation bar shows the brand, search field, menu and
 language selector in that order. The menu sits halfway between search and
@@ -178,6 +178,13 @@ and keeps its serving of one measure of whiskey. Batanga (63) follows
 
 All four share an AI-generated [highball watercolor](../public/artwork/cola.png)
 and the **Cola** flavor tag. Add **Tequila** to find recipes 61 and 63.
+
+### Pineapple and passion fruit
+
+The [tropical collection](../public/data/tropical.json) pairs pineapple juice with
+unsweetened passion fruit purée or fresh pulp. Recipes 64–67 contain alcohol.
+Select **Alcohol-free** under alcohol base to find 68–70. All seven have the
+**Tropical** flavor tag and individual [AI-generated watercolors](../public/artwork/tropical/).
 
 ### Alcohol base and flavor
 
@@ -358,7 +365,7 @@ loading, empty and retry states.
 Check the compact filters with all three groups open. Tab to **Gin**, press
 Space and verify that the whole button shows focus and selection without
 a visible checkbox. Select **Citrus** and **Gin and citrus**, switch languages and check all three
-choices. Reset and confirm all 63 recipes return. At phone widths, check
+choices. Reset and confirm all 70 recipes return. At phone widths, check
 that options wrap without scrolling sideways and remain at least 44px tall.
 
 Check short and tall glasses in thumbnails, expanded recipes, the quiz
@@ -372,7 +379,7 @@ The current scope is complete in Polish, English and Italian.
 
 | Area                            | Coverage                                                                                 |
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Catalogue](#content)           | 63 recipes, 30 illustrations, text search and combined base, flavor and category filters |
+| [Catalogue](#content)           | 70 recipes, 37 illustrations, text search and combined base, flavor and category filters |
 | [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters   |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                                |
 

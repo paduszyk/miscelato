@@ -12,7 +12,7 @@
  * @property {string} taste - Flavor description, which may be empty.
  * @property {string} garnish - Garnish description, which may be empty.
  * @property {string} image - Artwork filename stem.
- * @property {"coffee"} [artwork] - Selects the coffee illustration directory.
+ * @property {"coffee" | "tropical"} [artwork] - Selects the illustration directory.
  * @property {string} [portion] - Recipe-specific serving guidance.
  */
 
@@ -110,8 +110,8 @@ export function groupRecipes(recipes) {
  */
 export function watercolorPath(recipe) {
   if (recipe.image === "cola") return "./artwork/cola.png";
-  if (recipe.artwork === "coffee") {
-    return `./artwork/coffee/${recipe.image}.png`;
+  if (recipe.artwork === "coffee" || recipe.artwork === "tropical") {
+    return `./artwork/${recipe.artwork}/${recipe.image}.png`;
   }
   return `./artwork/cocktails/${recipe.image}.webp`;
 }

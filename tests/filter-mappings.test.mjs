@@ -6,6 +6,7 @@ import english from "../public/data/recipes.en.json" with { type: "json" };
 import italian from "../public/data/recipes.it.json" with { type: "json" };
 
 import cola from "../public/data/cola.json" with { type: "json" };
+import tropical from "../public/data/tropical.json" with { type: "json" };
 import coffee from "../public/data/coffee.json" with { type: "json" };
 import { filterRecipes } from "../public/assets/catalogue.js";
 
@@ -21,6 +22,7 @@ const options = {
     "prosecco",
     "aperitivo",
     "liqueur",
+    "alcoholFree",
   ],
   flavors: [
     "sweet",
@@ -41,9 +43,9 @@ const options = {
 test("filter mappings cover exactly the recipe numbers in all catalogues", () => {
   const mapped = new Set(Object.keys(filters.recipes));
   for (const recipes of [
-    polish.concat(coffee.pl, cola.pl),
-    english.concat(coffee.en, cola.en),
-    italian.concat(coffee.it, cola.it),
+    polish.concat(coffee.pl, cola.pl, tropical.pl),
+    english.concat(coffee.en, cola.en, tropical.en),
+    italian.concat(coffee.it, cola.it, tropical.it),
   ]) {
     assert.equal(recipes.length, mapped.size);
     assert.deepEqual(mapped, new Set(recipes.map(recipe => String(recipe.number))));
@@ -100,8 +102,8 @@ test("coffee and whiskey select the same three drinks in all languages", () => {
     ["en", english],
     ["it", italian],
   ]) {
-    const recipes = originals.concat(coffee[language], cola[language]);
-    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 63);
+    const recipes = originals.concat(coffee[language], cola[language], tropical[language]);
+    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 70);
     const matches = bases =>
       filterRecipes(recipes, filters.recipes, "", new Set(bases), new Set(["coffee"]));
     assert.deepEqual(
@@ -132,6 +134,31 @@ test("cola combines with tequila and whiskey in all three languages", () => {
       assert.equal(recipe.name, source.name);
       assert.deepEqual(recipe.ingredients.match(/\d+ ml/g), source.ingredients.match(/\d+ ml/g));
       assert.ok(recipe.method && typeof recipe.garnish === "string" && recipe.taste);
+    }
+  }
+});
+
+test("tropical recipes preserve measures and identify alcohol-free drinks in every language", () => {
+  for (const recipes of Object.values(tropical)) {
+    const matches = filterRecipes(
+      recipes,
+      filters.recipes,
+      "",
+      new Set(["alcoholFree"]),
+      new Set(["tropical"]),
+    );
+    assert.deepEqual(
+      matches.map(recipe => recipe.number),
+      [68, 69, 70],
+    );
+    for (const recipe of recipes) {
+      const source = tropical.en.find(entry => entry.number === recipe.number);
+      assert.equal(recipe.name, source.name);
+      assert.deepEqual(
+        recipe.ingredients.match(/\d+(?: ml)?/g),
+        source.ingredients.match(/\d+(?: ml)?/g),
+      );
+      assert.ok(recipe.category && recipe.method && recipe.taste);
     }
   }
 });

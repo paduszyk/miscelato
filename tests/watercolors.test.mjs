@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { watercolorPath } from "../public/assets/catalogue.js";
 import cola from "../public/data/cola.json" with { type: "json" };
+import tropical from "../public/data/tropical.json" with { type: "json" };
 import coffee from "../public/data/coffee.json" with { type: "json" };
 import polish from "../public/data/recipes.pl.json" with { type: "json" };
 import english from "../public/data/recipes.en.json" with { type: "json" };
@@ -89,4 +90,21 @@ test("all cola recipes share one square RGBA watercolor", () => {
   assert.equal(bytes.toString("ascii", 1, 4), "PNG");
   assert.equal(bytes[25], 6);
   assert.equal(bytes.readUInt32BE(16), bytes.readUInt32BE(20));
+});
+
+test("each tropical recipe has a matching square watercolor in all languages", () => {
+  for (const recipes of Object.values(tropical)) {
+    assert.equal(new Set(recipes.map(watercolorPath)).size, 7);
+    for (const recipe of recipes) {
+      const path = watercolorPath(recipe);
+      assert.equal(
+        path,
+        `./artwork/tropical/${recipe.name.toLowerCase().replaceAll(" ", "-")}.png`,
+      );
+      const bytes = readFileSync(new URL(path, site));
+      assert.equal(bytes.toString("ascii", 1, 4), "PNG");
+      assert.equal(bytes[25], 6);
+      assert.equal(bytes.readUInt32BE(16), bytes.readUInt32BE(20));
+    }
+  }
 });
