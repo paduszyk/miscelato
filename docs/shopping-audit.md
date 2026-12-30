@@ -85,3 +85,23 @@ for each edit. Zero removes a selection. The list keeps its ID across edits.
 Names can repeat. Duplicate list IDs must be resolved before saving a roster.
 `partyInventory(party)` derives totals from the current selections. These
 in-memory operations expect model records. Validate external files separately.
+
+## Version 1 JSON files
+
+[shopping-files.js](../public/assets/shopping-files.js) provides
+`createShoppingFile(record)` and asynchronous `readShoppingFile(file)`.
+Use `serializeShoppingJSON` and `parseShoppingJSON` for JSON text.
+Files are named by format and ID. Party files include guest names and orders.
+
+Both formats require `format`, `version` (1), `id` (lowercase UUID v4),
+`name`, `createdAt` and `updatedAt` (UTC timestamps from `toISOString()`).
+
+- `miscelato-shopping-list` adds `drinks`, an array of unique recipe selections
+  such as `{"recipeId": 1, "servings": 2}`.
+- `miscelato-party` adds `guests`, an array of complete personal lists with
+  distinct IDs. Different guests can select the same recipe.
+
+Validation rejects unknown fields, unsupported versions and invalid selections
+on import and export. A single invalid guest rejects the entire party.
+Inventory is recalculated from the catalogue. Checklist progress is outside
+this version of the file format.
