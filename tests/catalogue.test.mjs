@@ -23,7 +23,7 @@ function indexRecipes(recipes, language) {
     for (const field of textFields) {
       const value = recipe[field];
       assert.equal(typeof value, "string", `${label} needs a string for ${field}`);
-      if (number >= 51 && number <= 55 && ["taste", "garnish"].includes(field)) {
+      if (number >= 51 && number <= 55 && field === "garnish") {
         assert.equal(value, "", `${label} has an empty ${field} in the export`);
       } else {
         assert.ok(value.trim(), `${label} has a blank ${field}`);

@@ -118,8 +118,9 @@ names, quantities, units and serving guidance. The original export contains
 only Polish and English. Use **Whisky** for the generic Italian base and
 keep **Whiskey** in cocktail names and specific spirit designations.
 
-In all three languages, recipes 51–55 use commas between ingredients and supply
-empty strings for `taste` and `garnish`. Keep both fields present.
+Recipes 51–55 retain comma-separated ingredients and empty `garnish` fields.
+Their editorial taste descriptions reuse the localized wording from recipe 7
+for Mint Julep and recipe 28 for the four herbal and citrus drinks.
 
 Preserve the ingredient text, counts and explicit units. Use the supplied
 serving and variation guidance. Never invent translations, quantities or
@@ -187,7 +188,7 @@ and orange fall under citrus. The presence of lemon juice alone does not
 give a drink a citrus tag.
 
 An empty flavor list leaves a recipe available when no flavor is selected.
-Recipes 51–55 lack taste descriptions. The descriptions for 12 (velvety),
+The descriptions for 12 (velvety),
 19 (fragrant), 32 (wine), 36 (wine finish) and 39 (almond) remain searchable
 but have no close match among the twelve flavor options.
 

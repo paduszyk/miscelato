@@ -505,7 +505,7 @@
     "category": "Bazylia i mięta",
     "ingredients": "60 ml ginu, 25 ml soku z cytryny, 15 ml syropu cukrowego, 12 liści bazylii",
     "method": "Ugnieć bazylię z sokiem. Dodaj gin, syrop i lód. Wstrząśnij i podwójnie przecedź na lód do niskiej szklanki.",
-    "taste": "",
+    "taste": "ziołowo-cytrusowy",
     "garnish": "",
     "image": "basil-smash"
   },
@@ -515,7 +515,7 @@
     "category": "Bazylia i mięta",
     "ingredients": "50 ml białego rumu, 25 ml soku z limonki, 15 ml syropu cukrowego, 8 liści mięty, 50 ml wody gazowanej",
     "method": "W wysokiej szklance ugnieć miętę z syropem. Dodaj sok, rum i lód. Dolej wodę i delikatnie zamieszaj.",
-    "taste": "",
+    "taste": "ziołowo-cytrusowy",
     "garnish": "",
     "image": "mojito"
   },
@@ -525,7 +525,7 @@
     "category": "Bazylia i mięta",
     "ingredients": "60 ml bourbonu, 10 ml syropu cukrowego, 8 liści mięty, kruszony lód",
     "method": "W kubku lub niskiej szklance przyciśnij miętę do dna z syropem. Dodaj bourbon i lód. Mieszaj, aż szkło się schłodzi.",
-    "taste": "",
+    "taste": "ziołowy",
     "garnish": "",
     "image": "mint-julep"
   },
@@ -535,7 +535,7 @@
     "category": "Bazylia i mięta",
     "ingredients": "50 ml whiskey, pół cytryny w kawałkach, 15 ml syropu cukrowego, 6 liści mięty",
     "method": "Ugnieć cytrynę w shakerze. Dodaj miętę, whiskey, syrop i lód. Wstrząśnij i przecedź do niskiej szklanki na świeży lód.",
-    "taste": "",
+    "taste": "ziołowo-cytrusowy",
     "garnish": "",
     "image": "whiskey-smash"
   },
@@ -545,7 +545,7 @@
     "category": "Bazylia i mięta",
     "ingredients": "60 ml ginu, 25 ml soku z limonki, 15 ml syropu cukrowego, 6 liści mięty",
     "method": "Wstrząśnij wszystkie składniki z lodem. Podwójnie przecedź do schłodzonego kieliszka coupe. Udekoruj listkiem mięty.",
-    "taste": "",
+    "taste": "ziołowo-cytrusowy",
     "garnish": "",
     "image": "southside"
   }
