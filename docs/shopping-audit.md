@@ -143,7 +143,7 @@ new identity. If removal fails it returns false and retains the current state.
 ## Catalogue basket checks
 
 The navigation basket counts distinct recipes. The number beside a selected
-recipe counts servings. The basket currently edits the personal list only.
+recipe counts servings. The basket opens on the personal list.
 
 Repeat these checks on narrow and wide layouts in Polish, English and Italian.
 
@@ -155,3 +155,17 @@ Repeat these checks on narrow and wide layouts in Polish, English and Italian.
    verify Enzoni still has two servings despite being filtered out.
 4. Subtract twice. Check the empty message and focus on the close button.
    Clear the search and verify Enzoni shows + again.
+
+## Party planner checks
+
+Repeat with keyboard controls on narrow and wide layouts in all three languages.
+
+1. Name a personal order, download it and verify the name and servings in JSON.
+2. Name a party, add your own drinks, then import the downloaded file together
+   with another guest's list. Expect two guests and one skipped duplicate.
+3. Change the servings in the first file. Import it again and compare both
+   orders. Cancel with Escape and verify the totals stay unchanged. Repeat
+   with replacement and check that only the new quantities count.
+4. Export the party and reload. Check the roster, remove a guest and restore
+   the exported party using Load JSON. Compare the two exports.
+5. Try loading a personal order as a party. Expect an error and no roster changes.

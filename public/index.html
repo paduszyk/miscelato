@@ -115,8 +115,26 @@
     </nav>
     <dialog id="basket-panel" aria-labelledby="basket-title">
       <h2 id="basket-title"></h2>
-      <p role="status"></p>
-      <ul></ul>
+      <div class="planner-modes">
+        <button id="personal-mode"></button><button id="party-mode"></button>
+      </div>
+      <label id="planner-label"><span></span><input id="planner-name" /></label>
+      <div id="personal-orders">
+        <p role="status"></p>
+        <ul></ul>
+      </div>
+      <div id="party-orders" hidden>
+        <div class="planner-actions">
+          <button id="add-files"></button><button id="add-own"></button>
+        </div>
+        <div id="party-total"></div>
+        <div id="guests"></div>
+      </div>
+      <div class="planner-actions">
+        <button id="save-json"></button><button id="open-json"></button>
+      </div>
+      <input type="file" id="planner-files" accept=".json,application/json" hidden />
+      <div role="status" id="planner-status"></div>
       <form method="dialog"><button autofocus></button></form>
     </dialog>
     <main>

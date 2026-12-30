@@ -1227,3 +1227,77 @@ details[open] + .basket-add {
     gap: 0.15rem;
   }
 }
+
+.planner-modes,
+.planner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.8rem 0;
+}
+.planner-modes button,
+.planner-actions button,
+.planner-question button {
+  flex: 1 1 auto;
+  padding: 0.4rem 0.65rem;
+  font-size: 1rem;
+  border: 1px solid var(--rule);
+  text-decoration: none;
+}
+.planner-modes [aria-pressed="true"],
+#add-files {
+  background: var(--wine);
+  color: #fcf7ed;
+}
+#planner-label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 1rem;
+}
+#planner-name {
+  min-width: 0;
+  padding: 0.65rem;
+  font: inherit;
+  border: 1px solid var(--rule);
+  background: #fffdf9;
+  color: inherit;
+}
+#basket-panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#party-total {
+  color: var(--wine);
+  font-weight: bold;
+}
+#guests > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px dotted var(--rule);
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+#guests button {
+  flex: none;
+}
+.planner-question {
+  width: min(25rem, 80vw);
+  background: #fcf7ed;
+  color: inherit;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+.planner-question::backdrop {
+  background: #211719bf;
+}
+.planner-question p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 1rem 0;
+}
+.planner-question button {
+  margin: 0.2rem;
+}

@@ -1,3 +1,4 @@
+import { configurePlanner } from "./planner.js";
 import { recipeName } from "./catalogue.js";
 import { setServings } from "./shopping-state.js";
 import { openShoppingStorage } from "./shopping-storage.js";
@@ -53,6 +54,7 @@ export function configureBasket(recipes, language, close) {
   const names = new Map(recipes.map(recipe => [recipe.number, recipeName(recipe)]));
   const buttons = new Map();
   function show() {
+    planner.showList();
     panel.showModal();
   }
   toggle.onclick = show;
@@ -60,6 +62,7 @@ export function configureBasket(recipes, language, close) {
 
   function change(id, count) {
     list.save(setServings(list.read(), id, count));
+    planner.notice();
     refresh();
   }
 
@@ -91,9 +94,7 @@ export function configureBasket(recipes, language, close) {
       button.setAttribute("aria-label", button.title + (count ? " · " + count : ""));
     }
     const total = drinks.reduce((sum, d) => sum + d.servings, 0);
-    const warning = ["empty", "saved"].includes(list.status) ? "" : " " + text.warning;
-    panel.querySelector("p").textContent =
-      (total ? text.total + " · " + total : text.empty) + warning;
+    panel.querySelector("p").textContent = total ? text.total + " · " + total : text.empty;
     rows.replaceChildren();
     drinks.forEach(({ recipeId, servings }, index) => {
       const row = document.createElement("li");
@@ -122,5 +123,6 @@ export function configureBasket(recipes, language, close) {
       rows.append(row);
     });
   }
+  const planner = configurePlanner(panel, storage, names, language, text, refresh);
   refresh();
 }

@@ -27,6 +27,15 @@ or open the basket in the navigation to adjust portions. Reducing the count
 to zero removes the cocktail. Selections stay in this browser when local
 storage is available.
 
+In the basket, enter your name under **My drinks** and choose **Export JSON**
+to share your order. Under **Party**, use **Add my drinks** to include your
+own selections and **Import guest files** to merge one or more orders.
+Repeat these steps after changes to update an order.
+
+**Export JSON** in Party saves all guest names and orders. Share this file
+only with people who should see those details. **Load JSON** replaces the
+current list or party after confirmation.
+
 ## Contribute
 
 Missing a favorite cocktail? [Suggest a recipe](CONTRIBUTING.md#suggest-a-cocktail)
