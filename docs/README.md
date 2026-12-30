@@ -212,8 +212,9 @@ their taste fields are empty.
 
 [Pornstar Martini](../public/data/vodka.json) (78) is a vodka and passion fruit
 drink in the **Vodka and liqueurs** category, served with a prosecco chaser.
-Quantities and flavor tags are editorial. It reuses the Lychee Martini
-watercolor until a dedicated illustration exists.
+Quantities and flavor tags are editorial. Its AI-generated
+[watercolor](../public/artwork/tropical/pornstar-martini.png) shows the
+passion fruit garnish and the prosecco chaser.
 
 ### Alcohol base and flavor
 
@@ -420,7 +421,7 @@ The current scope is complete in Polish, English and Italian.
 
 | Area                            | Coverage                                                                                 |
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Catalogue](#content)           | 78 recipes, 44 illustrations, text search and combined base, flavor and category filters |
+| [Catalogue](#content)           | 78 recipes, 45 illustrations, text search and combined base, flavor and category filters |
 | [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters   |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                                |
 
