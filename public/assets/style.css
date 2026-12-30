@@ -477,6 +477,8 @@ details[open] summary {
 :where(#catalogue) h3::after {
   grid-area: 1 / -2;
   place-self: center end;
+  /* Center the visible V within the rotated square. */
+  translate: 0 -0.16rem;
 }
 
 search summary::after,
@@ -493,6 +495,10 @@ search summary::after,
 search details[open] summary::after,
 details[open] h3::after {
   transform: rotate(225deg);
+}
+
+:where(#catalogue) details[open] h3::after {
+  translate: 0 0.16rem;
 }
 
 li:not([hidden]) ~ li {
