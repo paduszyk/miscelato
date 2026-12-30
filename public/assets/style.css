@@ -710,7 +710,10 @@ footer a:focus-visible {
   outline-color: currentColor;
 }
 
-.cookie-notice {
+footer .cookie-notice {
+  font-size: 0.8125rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   grid-column: 1 / -1;
   order: 3;
   margin-top: 1rem;
@@ -740,6 +743,7 @@ footer a:focus-visible {
 }
 
 footer .cookie-info summary {
+  color: #fcf7ed;
   margin-inline: auto;
   outline-color: currentColor;
   text-align: center;

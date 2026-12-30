@@ -38,6 +38,8 @@ not used for tracking. Without it, no cookie is saved and the gate returns on
 the next page load. The age gate offers **Polski**, **English** and
 **Italiano** buttons before visitors continue. Visitors who decline remain
 on the gate.
+Check the footer notice in landscape. Its heading and arrow should stay
+light against the dark background when collapsed and expanded.
 Expand **Terms of use and browser storage** on the age gate or in the footer.
 The same notice explains how to clear the cookie and local data. The language,
 basket, party details and shopping checklist can persist independently of
