@@ -37,12 +37,16 @@ cola to top up and rim salt. Only the lemon has a specified quantity.
   Expect 90 ml gin, 85 ml aperitivo, 60 ml lemon juice, 10 ml agave syrup,
   15 ml lychee liqueur and 15 grapes before garnish.
 
-## Reviewed mappings for recipes 1–63
+## Reviewed mappings for recipes 1–77
 
 [Recipe quantities](../public/data/recipe-ingredients.json) use recipe numbers
 as keys. Each row maps ingredient IDs to amounts per serving. Look up the
 unit in the [ingredient dictionary](../public/data/ingredients.json).
 For example, recipe 1 uses 30 ml of gin and 5 grapes.
+Recipes 64–77 also use their supplied amounts; bare liquid amounts in
+71–72 and 75–77 are treated as ml, as in recipes 1–50. Fresh mint in
+67–68 and crushed ice remain unmeasured. Recipe 70 counts the pulp of
+one passion fruit separately from passion fruit purée.
 
 Language fields record exact source terms for verification. Polish uses both
 `winogron` and `winogrona` for grapes, so that entry accepts both forms.

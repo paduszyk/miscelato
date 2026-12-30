@@ -20,8 +20,17 @@ test("serving edits preserve identity and replace or remove one selection", () =
   assert.deepEqual(first.drinks, [{ recipeId: 1, servings: 2 }]);
   assert.deepEqual(final.drinks, [{ recipeId: 1, servings: 3 }]);
   assert.equal(setServings(final, 1, 3), final);
-  assert.throws(() => setServings(first, 64, 1), RangeError);
+  assert.throws(() => setServings(first, 78, 1), RangeError);
   assert.throws(() => setServings(first, 1, -1), RangeError);
+});
+
+test("every displayed drink can be added, changed and removed", () => {
+  for (let id = 1; id <= 77; id++) {
+    const added = setServings(createList(), id, 1);
+    const changed = setServings(added, id, 2);
+    assert.deepEqual(changed.drinks, [{ recipeId: id, servings: 2 }]);
+    assert.deepEqual(setServings(changed, id, 0).drinks, []);
+  }
 });
 
 test("same-name guests contribute independently across edits, removal and JSON round trips", () => {

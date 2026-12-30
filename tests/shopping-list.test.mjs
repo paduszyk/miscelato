@@ -53,16 +53,52 @@ test("top-ups survive measured totals and alternatives count once", () => {
   assert.ok(!rows.some(row => row.id === "lime-juice"));
 });
 
+test("new drinks combine measured and unmeasured ingredients without inventing quantities", () => {
+  const rows = calculate([drink(67, 2), drink(68), drink(70, 2), drink(71)]);
+  assert.deepEqual(
+    rows.find(row => row.id === "pineapple-juice"),
+    {
+      id: "pineapple-juice",
+      unit: "ml",
+      amount: 420,
+    },
+  );
+  assert.deepEqual(
+    rows.find(row => row.id === "fresh-mint"),
+    {
+      id: "fresh-mint",
+      unit: null,
+      amount: null,
+    },
+  );
+  assert.deepEqual(
+    rows.find(row => row.id === "mint"),
+    {
+      id: "mint",
+      unit: "leaf",
+      amount: 16,
+    },
+  );
+  assert.deepEqual(
+    rows.find(row => row.id === "passion-fruit-pulp"),
+    {
+      id: "passion-fruit-pulp",
+      unit: "piece",
+      amount: 2,
+    },
+  );
+});
+
 test("empty and full catalogue inventories round-trip through JSON", () => {
   assert.deepEqual(calculate([]), []);
   const rows = calculate(Object.keys(recipes).map(id => drink(Number(id))));
   assert.deepEqual(JSON.parse(JSON.stringify(rows)), rows);
-  assert.equal(rows.length, 56);
+  assert.equal(rows.length, 71);
 });
 
 test("invalid inputs and overflowing totals fail without returning partial lists", () => {
   assert.throws(() => calculate(null), TypeError);
-  for (const id of [64, "1", "__proto__"])
+  for (const id of [78, "1", "__proto__"])
     assert.throws(() => calculate([drink(1), drink(id)]), RangeError);
   for (const count of [0, -1, 1.5, "2", Infinity, Number.MAX_SAFE_INTEGER])
     assert.throws(() => calculate([drink(1, count)]), RangeError);
