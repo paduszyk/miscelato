@@ -38,3 +38,13 @@ feature** for an improvement to the catalogue.
 5. Run `npm run format:check`, `npm run lint` and `npm test`.
 6. Open a pull request against `main`. Describe the change, link any related
    issue and mention what you tested or couldn't check.
+
+## Commit messages
+
+Use Conventional Commit types for commits that reach `main`. Use `fix:` for
+bug fixes and `feat:` for new features, for example `fix: correct serving
+count` or `feat: add a drink filter`. Use other types, such as `docs:` and
+`chore:`, for changes that are not fixes or features.
+
+These types are intended to support automated releases. They do not yet
+control deployment: GitHub Pages currently deploys every push to `main`.
