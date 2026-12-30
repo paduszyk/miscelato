@@ -387,7 +387,8 @@ function setLanguage(language) {
   reset.textContent = text.reset;
   document.querySelector("#catalogue-notes a").textContent = text.top;
   document.querySelector("#suggest span").textContent = text.suggest;
-  document.querySelector("#feedback span").textContent = text.feedback;
+  document.querySelector("#bug-report span").textContent = text.reportBug;
+  document.querySelector("#feature-request span").textContent = text.requestFeature;
   document.querySelector("#age-gate-title").textContent = text.ageTitle;
   document.querySelector("#age-gate-message").textContent = text.ageMessage;
   cookiePanel.querySelector("summary").textContent = text.cookieTitle;

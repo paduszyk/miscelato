@@ -33,7 +33,7 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.match(html, /<div id="brand">\s*<a href="\.\/">\s*<svg\s+id="miscelato-logo"/s);
   assert.match(
     footer,
-    /class="alcohol-warning".*class="footer-brand".*id="feedback".*class="repository"/s,
+    /class="alcohol-warning".*class="footer-brand".*class="footer-actions".*class="repository"/s,
   );
   const footerBrand = footer.match(/<a class="footer-brand" href="\.\/">(.*?)<\/a>/s)[1];
   assert.match(footerBrand, /<svg [^>]*height="1em"[^>]*>\s+<use href="#miscelato-logo"/);
@@ -47,13 +47,20 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.match(footer, /<small>© 2026 Kamil Paduszyński<\/small>/);
   assert.equal(footer.match(/class="repository"/g).length, 1);
   assert.doesNotMatch(footer, /recipe-total|artwork-credit/);
-  assert.ok(footer.includes("CONTRIBUTING.md#suggest-a-cocktail"));
   assert.doesNotMatch(footer, /id="contribute"/);
-  const actions = footer.match(
-    /<a\s+id="(?:suggest|feedback)"[^>]*>\s*<svg[^>]*aria-hidden="true"/g,
+  assert.deepEqual(
+    Array.from(
+      footer.matchAll(
+        /<a\s+id="([^"]+)"\s+href="https:\/\/github\.com\/paduszyk\/miscelato\/issues\/new\?template=([^"]+)"\s*>\s*<svg[^>]*aria-hidden="true"/g,
+      ),
+      match => match.slice(1),
+    ),
+    [
+      ["suggest", "new-drink.md"],
+      ["bug-report", "bug-report.md"],
+      ["feature-request", "feature-request.md"],
+    ],
   );
-  assert.equal(actions.length, 2);
-  assert.ok(footer.includes('href="https://github.com/paduszyk/miscelato/issues"'));
   assert.match(
     footer,
     /<a href="https:\/\/github\.com\/paduszyk\/miscelato">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*paduszyk\/miscelato\s*<\/a>\s*<!-- deployed-commit -->/s,
