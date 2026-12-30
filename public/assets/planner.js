@@ -1,3 +1,4 @@
+import { renderChecklist } from "./checklist.js";
 import { createShoppingFile, readShoppingFile } from "./shopping-files.js";
 import { mergeShoppingFiles } from "./shopping-merge.js";
 import { setGuests } from "./shopping-state.js";
@@ -149,6 +150,7 @@ export function configurePlanner(panel, storage, names, language, text, refresh)
       refresh();
       return;
     }
+    renderChecklist(get("party-orders").querySelector("details"), record, language, text.warning);
     own.disabled = !storage.list.read().drinks.length;
     roster.replaceChildren();
     let total = 0;

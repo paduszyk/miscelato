@@ -169,3 +169,20 @@ Repeat with keyboard controls on narrow and wide layouts in all three languages.
 4. Export the party and reload. Check the roster, remove a guest and restore
    the exported party using Load JSON. Compare the two exports.
 5. Try loading a personal order as a party. Expect an error and no roster changes.
+
+## Shopping checklist
+
+The basket groups inventory rows by ingredient ID. Each row keeps its
+original unit. A top-up gets a separate checkbox. Alternatives remain one
+choice. The progress count tracks checked rows, independent of serving count.
+
+Checkmarks are stored under `miscelato.checks.` followed by the record format.
+Each mode keeps one record ID and its checked quantities. A different ID starts
+fresh. When recalculating, drop removed items and increases, retain decreases
+at the new amount and keep unmeasured items while present. JSON exchange
+does not transfer checkmarks.
+
+On narrow and wide layouts in all languages, check gin in a personal Enzoni
+order. Add the order to a party and verify the party starts unchecked.
+Check it there too and reload. Increase the personal order and verify only
+its gin reopens. Replace the party order and verify its gin reopens as well.

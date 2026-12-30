@@ -36,6 +36,11 @@ Repeat these steps after changes to update an order.
 only with people who should see those details. **Load JSON** replaces the
 current list or party after confirmation.
 
+Expand **Shopping list** below your drinks or party roster. Tick ingredients
+as you shop. Checkmarks stay in this browser and are separate for each mode.
+Increasing a required amount reopens that item. JSON exports contain orders
+only. Check recipes separately for garnishes.
+
 ## Contribute
 
 Missing a favorite cocktail? [Suggest a recipe](CONTRIBUTING.md#suggest-a-cocktail)

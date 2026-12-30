@@ -1,3 +1,4 @@
+import { renderChecklist } from "./checklist.js";
 import { configurePlanner } from "./planner.js";
 import { recipeName } from "./catalogue.js";
 import { setServings } from "./shopping-state.js";
@@ -81,7 +82,14 @@ export function configureBasket(recipes, language, close) {
   }
 
   function refresh() {
-    const { drinks } = list.read();
+    const record = list.read();
+    renderChecklist(
+      panel.querySelector("#personal-orders details"),
+      record,
+      language,
+      text.warning,
+    );
+    const { drinks } = record;
     const quantities = new Map(drinks.map(d => [d.recipeId, d.servings]));
     toggle.querySelector("span").textContent = drinks.length;
     toggle.title = text.title;
