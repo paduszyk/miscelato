@@ -87,6 +87,7 @@ test("local preview serves the catalogue under its project path", async t => {
   );
   const css = await (await fetch(page.url + "assets/style.css")).text();
   assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*8rem;/);
+  assert.match(css, /@container \(width < 27rem\)\s*\{\s*#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*7\.375rem;/);
   assert.match(
     css,
     /:where\(#catalogue\) h3 > span:last-child\s*\{\s*min-width:\s*0;\s*padding-inline-end:\s*0\.5rem;/,
