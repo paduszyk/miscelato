@@ -1163,7 +1163,9 @@ nav button[aria-controls]:hover,
   right: -0.1875rem;
   display: grid;
   place-items: center;
-  width: 1.125rem;
+  box-sizing: border-box;
+  min-width: 1.125rem;
+  padding-inline: 0.125rem;
   height: 1.125rem;
   border-radius: 5px;
   background: #f6c6ad;
@@ -1185,11 +1187,13 @@ nav button[aria-controls]:hover,
 #catalogue li:has(.servings) summary {
   margin-right: 7rem;
 }
-.servings {
+#catalogue .servings {
   position: absolute;
   right: 0;
   top: 50%;
   transform: translateY(-50%);
+}
+.servings {
   display: flex;
   align-items: center;
   color: var(--wine);
@@ -1310,17 +1314,6 @@ details[open] + .servings {
     width: 2.6rem;
   }
 }
-#basket-panel li button {
-  width: 2.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 50%;
-  font-size: 1.35rem;
-  text-decoration: none;
-}
-#basket-panel li button:hover {
-  background: var(--wine);
-  color: #fcf7ed;
-}
 #basket-panel {
   width: min(28rem, 90vw);
   box-sizing: border-box;
@@ -1345,9 +1338,9 @@ details[open] + .servings {
   flex: 1;
   font-weight: bold;
 }
-#basket-panel li span:last-of-type {
+#basket-panel .servings output {
   min-width: 1.5rem;
-  text-align: center;
+  width: auto;
 }
 #basket-panel form {
   position: sticky;
@@ -1496,10 +1489,12 @@ details[open] + .servings {
   align-items: center;
   gap: 0.65rem;
   min-height: 2.85rem;
-  border-bottom: 1px dotted var(--rule);
   font-size: 1.05rem;
   cursor: pointer;
   overflow-wrap: anywhere;
+}
+.shopping label + label {
+  border-top: 1px dotted var(--rule);
 }
 .shopping input {
   flex: none;

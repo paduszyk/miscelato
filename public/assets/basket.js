@@ -95,26 +95,29 @@ export function configureBasket(recipes, language, close) {
     );
     const { drinks } = record;
     const quantities = new Map(drinks.map(d => [d.recipeId, d.servings]));
-    toggle.querySelector("span").textContent = drinks.length || "";
+    const total = drinks.reduce((sum, d) => sum + d.servings, 0);
+    toggle.querySelector("span").textContent = total || "";
     toggle.title = text.title;
-    toggle.setAttribute("aria-label", text.title + " · " + drinks.length);
+    toggle.setAttribute("aria-label", text.title + " · " + text.total + " · " + total);
     for (const [id, { minus, count }] of controls) {
       const value = quantities.get(id) ?? 0;
       minus.disabled = value === 0;
       if (count.value !== String(value)) count.value = String(value);
     }
-    const total = drinks.reduce((sum, d) => sum + d.servings, 0);
     panel.querySelector("p").textContent = total ? text.total + " · " + total : text.empty;
     rows.replaceChildren();
     drinks.forEach(({ recipeId, servings }, index) => {
       const row = document.createElement("li");
       const name = document.createElement("span");
       name.textContent = names.get(recipeId);
-      const amount = document.createElement("span");
+      const group = document.createElement("div");
+      group.className = "servings";
+      const amount = document.createElement("output");
+      amount.setAttribute("aria-label", name.textContent);
       amount.textContent = servings;
       function step(delta, label) {
         const button = document.createElement("button");
-        button.textContent = delta > 0 ? "+" : "−";
+        button.title = label;
         button.setAttribute("aria-label", label + " · " + name.textContent);
         button.onclick = () => {
           change(recipeId, servings + delta);
@@ -124,12 +127,8 @@ export function configureBasket(recipes, language, close) {
         };
         return button;
       }
-      row.append(
-        name,
-        step(-1, servings === 1 ? text.remove : text.less),
-        amount,
-        step(1, text.more),
-      );
+      group.append(step(-1, servings === 1 ? text.remove : text.less), amount, step(1, text.more));
+      row.append(name, group);
       rows.append(row);
     });
   }

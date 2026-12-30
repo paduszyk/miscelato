@@ -23,7 +23,7 @@ language without losing your place.
 ## Plan servings
 
 Use **−** and **+** beside each cocktail to adjust servings directly in the
-menu. Zero removes the drink. The basket icon counts distinct cocktails.
+menu. Zero removes the drink. The basket icon shows total servings.
 Select it to review your order. Selections stay in this browser when local
 storage is available.
 

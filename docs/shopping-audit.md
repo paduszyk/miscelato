@@ -142,7 +142,7 @@ new identity. If removal fails it returns false and retains the current state.
 
 ## Catalogue basket checks
 
-The navigation badge counts distinct recipes and disappears at zero.
+The navigation badge counts personal servings and disappears at zero.
 At 320, 360, 390 and 1280 pixels, compare zero, one and 12 distinct drinks.
 The icon should stay centered in its button with the badge clear of the
 basket handle. On mobile, verify the basket sits immediately left of the
@@ -153,7 +153,7 @@ Repeat these checks on narrow and wide layouts in Polish, English and Italian.
 
 1. Press Enter then Space on + beside Enzoni. Verify the count reaches two,
    the recipe stays collapsed and the basket stays closed. Try reaching 12,
-   then subtract back to two. The basket icon should still show one cocktail.
+   then subtract back to two. The basket badge should show two.
 2. Open the navigation basket and confirm two servings. Press Escape and
    verify focus returns to the basket icon. Reload and check that two
    servings remain when local storage is available.
@@ -164,7 +164,9 @@ Repeat these checks on narrow and wide layouts in Polish, English and Italian.
    Clear the search and verify Enzoni shows zero with − disabled. Repeat
    from the menu and verify focus moves to + when the count reaches zero.
 
-5. Add 12 distinct drinks. Check that the badge reads 12. Scroll to the
+5. Add Enzoni and Lychee Enzoni. Expand the shopping list. Check that dotted rules appear only between
+   ingredients in the same category, including in the party view.
+6. Select 12 drinks in total. Check that the badge reads 12. Scroll to the
    bottom of the basket and verify the × stays visible. Check it closes
    both personal and party views and restores focus to the basket icon.
 
