@@ -366,7 +366,8 @@ of `public/` on pushes to `main`; its manual trigger also deploys only from
 repository settings. The [Vercel preview workflow](../.github/workflows/preview.yml)
 deploys the tested commit after the checks workflow succeeds on a same-repository
 pull request. It needs a `VERCEL_TOKEN` Actions secret; Vercel preview URLs are
-protected by team sign-in.
+protected by team sign-in. Vercel posts the preview link on the pull request;
+the workflow also records it in the Actions step summary.
 The preview test briefly opens a local port to check the page, assets and
 all three catalogues.
 
