@@ -394,7 +394,7 @@ function setLanguage(language) {
   document.querySelector("#age-gate-message").textContent = text.ageMessage;
   for (const link of document.querySelectorAll(".manual-link")) {
     link.href = `./manual.html?lang=${language}`;
-    link.textContent = text.manual + " ↗";
+    link.querySelector("span").textContent = text.manual;
   }
   for (const notice of document.querySelectorAll(".cookie-info")) {
     notice.replaceChildren(

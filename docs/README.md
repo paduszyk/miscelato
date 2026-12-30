@@ -47,11 +47,11 @@ basket, party details and shopping checklist can persist independently of
 
 The back-to-top link sits below the recipes. The dark footer
 places the warning pictograms on the left and the branding on the right.
-The desktop row below contains copyright, three feedback links and the GitHub
+The desktop row below contains copyright, three feedback links, the shopping list guide and the GitHub
 panel. “Suggest a cocktail”, “Report a bug” and “Request a feature” each open
 their matching GitHub issue template. At 44rem and below, the centered pictograms
-and branding stack above three equal-width links, each with its icon centered
-above its label.
+and branding stack above four equal-width links, each with its icon centered
+above its label. At 30rem and below, the four links form a two-by-two grid.
 A horizontal rule separates these links from the mobile bottom row, with
 copyright on the left and GitHub on the right.
 The glass and Miscelato name form one homepage link at every screen width.
