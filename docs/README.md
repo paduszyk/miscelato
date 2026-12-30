@@ -13,7 +13,7 @@ separate modules under [assets](../public/assets/).
 
 ## Catalogue behavior
 
-Miscelato lists 77 drinks in Polish, English and Italian, grouped by category.
+Miscelato lists 78 drinks in Polish, English and Italian, grouped by category.
 
 On wide screens, the navigation bar shows the brand, search field, menu and
 language selector in that order. The menu sits halfway between search and
@@ -208,6 +208,13 @@ languages use the same illustration for each recipe number.
 Recipes 73 and 74 use localized flavor tags for display and search because
 their taste fields are empty.
 
+### Pornstar Martini
+
+[Pornstar Martini](../public/data/vodka.json) (78) is a vodka and passion fruit
+drink in the **Vodka and liqueurs** category, served with a prosecco chaser.
+Quantities and flavor tags are editorial. It reuses the Lychee Martini
+watercolor until a dedicated illustration exists.
+
 ### Alcohol base and flavor
 
 [`filters.json`](../public/data/filters.json) contains editorial metadata for
@@ -399,7 +406,7 @@ loading, empty and retry states.
 Check the compact filters with all three groups open. Tab to **Gin**, press
 Space and verify that the whole button shows focus and selection without
 a visible checkbox. Select **Citrus** and **Gin and citrus**, switch languages and check all three
-choices. Reset and confirm all 77 recipes return. At phone widths, check
+choices. Reset and confirm all 78 recipes return. At phone widths, check
 that options wrap without scrolling sideways and remain at least 44px tall.
 
 Check short and tall glasses in thumbnails, expanded recipes, the quiz
@@ -413,7 +420,7 @@ The current scope is complete in Polish, English and Italian.
 
 | Area                            | Coverage                                                                                 |
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Catalogue](#content)           | 77 recipes, 44 illustrations, text search and combined base, flavor and category filters |
+| [Catalogue](#content)           | 78 recipes, 44 illustrations, text search and combined base, flavor and category filters |
 | [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters   |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                                |
 

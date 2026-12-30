@@ -75,7 +75,7 @@ test("one invalid guest rejects the entire party", () => {
   reject({ ...invalid, version: 2 });
   reject({ ...invalid, drinks: [...invalid.drinks, ...invalid.drinks] });
   for (const drink of [
-    { recipeId: 78, servings: 1 },
+    { recipeId: 79, servings: 1 },
     { recipeId: 1, servings: 0 },
     { recipeId: 1, servings: "2" },
     null,

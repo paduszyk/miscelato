@@ -571,13 +571,14 @@ async function loadCatalogue(language) {
   catalogue.setAttribute("aria-busy", "true");
   if (!catalogue.childElementCount) showCatalogueStatus(language, text.loading);
   try {
-    const [originals, filters, coffee, cola, tropical, mocktails] = await Promise.all([
+    const [originals, filters, coffee, cola, tropical, mocktails, vodka] = await Promise.all([
       loadData(`./data/recipes.${language}.json`, signal),
       loadData("./data/filters.json", signal),
       loadData("./data/coffee.json", signal),
       loadData("./data/cola.json", signal),
       loadData("./data/tropical.json", signal),
       loadData("./data/mocktails.json", signal),
+      loadData("./data/vodka.json", signal),
     ]);
     const recipes = originals.length
       ? withFlavorDescriptions(
@@ -586,6 +587,7 @@ async function loadCatalogue(language) {
             cola[language],
             tropical[language],
             mocktails[language],
+            vodka[language],
           ),
           filters,
           language,

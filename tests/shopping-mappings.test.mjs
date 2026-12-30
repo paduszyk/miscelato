@@ -9,11 +9,12 @@ import coffee from "../public/data/coffee.json" with { type: "json" };
 import cola from "../public/data/cola.json" with { type: "json" };
 import tropical from "../public/data/tropical.json" with { type: "json" };
 import mocktails from "../public/data/mocktails.json" with { type: "json" };
+import vodka from "../public/data/vodka.json" with { type: "json" };
 
 test("shopping mappings cover the catalogue and use every ingredient", () => {
   assert.deepEqual(
     Object.keys(recipes),
-    Array.from({ length: 77 }, (_, i) => String(i + 1)),
+    Array.from({ length: 78 }, (_, i) => String(i + 1)),
   );
   const ids = new Set(Object.values(recipes).flatMap(row => Object.keys(row)));
   assert.deepEqual(ids, new Set(Object.keys(ingredients)));
@@ -52,7 +53,7 @@ function prefix(number, id, value, locale) {
     return id === "lemon" || id === "passion-fruit-pulp" ? "" : digits + " ";
   }
   assert.ok(unit === "ml" || unit === "fl oz");
-  if (number <= 50 || (number >= 71 && ![73, 74].includes(number))) {
+  if (number <= 50 || (number >= 71 && number !== 78 && ![73, 74].includes(number))) {
     assert.equal(unit, "ml");
     return digits + " ";
   }
@@ -68,6 +69,7 @@ for (const [locale, source] of Object.entries({ en: english, pl: polish, it: ita
       ...cola[locale],
       ...tropical[locale],
       ...mocktails[locale],
+      ...vodka[locale],
     ];
     const byNumber = new Map(catalogue.map(recipe => [recipe.number, recipe.ingredients]));
     assert.equal(byNumber.size, catalogue.length);
