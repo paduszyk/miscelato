@@ -186,3 +186,14 @@ On narrow and wide layouts in all languages, check gin in a personal Enzoni
 order. Add the order to a party and verify the party starts unchecked.
 Check it there too and reload. Increase the personal order and verify only
 its gin reopens. Replace the party order and verify its gin reopens as well.
+
+## Keyboard regression check across views
+
+1. Add a drink, open the bar guide and open the basket from the navigation.
+2. Choose the option to clear the list. Press Escape once to cancel. Verify
+   the order is unchanged and the basket and guide remain open.
+3. Press Escape again. The basket should close and keyboard focus should
+   return to the basket button with the guide still visible.
+4. Press Escape a third time to return to the catalogue. Open the quiz,
+   answer a question and open and dismiss the basket. The quiz should
+   still show the same question.
