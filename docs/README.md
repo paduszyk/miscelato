@@ -19,7 +19,9 @@ On wide screens, the navigation bar shows the brand, search field, menu and
 language selector in that order. The menu sits halfway between search and
 the language selector. At 64rem and below, the menu and language buttons
 share the first row, followed by the centered brand and full-width search
-field. Keyboard focus follows the visible order.
+field. Keyboard focus follows the visible order. The bar stays at the top
+unless it would occupy half the viewport or more. In the stacked layout
+it hides on downward scroll and returns on upward scroll or keyboard focus.
 
 The logo and name in the navigation bar link to the homepage. Following the
 link reloads the page, so the age gate returns unless the visitor chose to be
@@ -433,6 +435,12 @@ Personal recipes remain deferred.
 
 Use the [local preview](#local-preview) at narrow and wide widths. Start
 with a fresh page in Polish and no filters.
+
+In each language, scroll down several sections and back up. Check the
+navigation behavior described above, then use Shift+Tab to reach the bar
+from the first control below it. Verify the focused item is visible.
+Activate the back-to-top link with Enter and confirm the page returns to
+the beginning. Return to Polish for the following checks.
 
 1. Search for `Enzoni`. Confirm that four recipes match. Open the quiz and
    choose the first answer to reach question 2. Check that the progress bar

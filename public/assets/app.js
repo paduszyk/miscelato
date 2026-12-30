@@ -676,6 +676,32 @@ function arrangeNavigation() {
 stackedNav.addEventListener("change", arrangeNavigation);
 arrangeNavigation();
 navigation.hidden = false;
+
+// Leave room for the catalogue on short screens and at high zoom.
+function sizeNavigation() {
+  const height = navigation.offsetHeight;
+  const pinned = height < window.innerHeight / 2;
+  navigation.classList.toggle("pinned", pinned);
+  document.documentElement.style.setProperty("--nav-height", `${pinned ? height : 0}px`);
+}
+new ResizeObserver(sizeNavigation).observe(navigation);
+window.addEventListener("resize", sizeNavigation);
+
+let lastScroll = 0;
+function updateNavigation() {
+  const y = Math.max(0, window.scrollY);
+  if (!stackedNav.matches || y <= navigation.offsetHeight) {
+    navigation.classList.remove("retracted");
+  } else if (Math.abs(y - lastScroll) < 8) {
+    return;
+  } else {
+    navigation.classList.toggle("retracted", y > lastScroll);
+  }
+  lastScroll = y;
+}
+window.addEventListener("scroll", updateNavigation);
+stackedNav.addEventListener("change", updateNavigation);
+
 const initialLanguage = preferredLanguage(window);
 setLanguage(initialLanguage);
 let started = false;

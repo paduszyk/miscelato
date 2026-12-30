@@ -48,7 +48,7 @@ export const labels = {
     drivingWarning: "Prowadzisz?\nNie pij",
     alcoholWarning:
       "Nie pij alkoholu, jeśli masz mniej niż 18 lat, jesteś w ciąży lub planujesz prowadzić pojazd.",
-    top: "Wróć na górę ↑",
+    top: "Wróć na górę",
   },
   en: {
     ageTitle: "Age confirmation",
@@ -95,7 +95,7 @@ export const labels = {
     pregnancyWarning: "Pregnant?\nDon’t drink",
     drivingWarning: "Driving?\nDon’t drink",
     alcoholWarning: "Do not drink alcohol if you are under 18, pregnant or planning to drive.",
-    top: "Back to top ↑",
+    top: "Back to top",
   },
   it: {
     ageTitle: "Conferma dell’età",
@@ -142,7 +142,7 @@ export const labels = {
     pregnancyWarning: "Niente alcol\nin gravidanza",
     drivingWarning: "Guidi?\nNon bere",
     alcoholWarning: "Non bere alcol se hai meno di 18 anni, sei in gravidanza o devi guidare.",
-    top: "Torna su ↑",
+    top: "Torna su",
   },
 };
 
