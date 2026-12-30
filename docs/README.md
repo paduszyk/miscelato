@@ -204,7 +204,9 @@ and orange fall under citrus. The presence of lemon juice alone does not
 give a drink a citrus tag.
 
 An empty flavor list leaves a recipe available when no flavor is selected.
-Recipes 51–55 lack taste descriptions. The descriptions for 12 (velvety),
+For recipes 51–55, 66 and 67, the catalogue uses localized flavor tags for
+display and search because the source taste fields are empty.
+The descriptions for 12 (velvety),
 19 (fragrant), 32 (wine), 36 (wine finish) and 39 (almond) remain searchable
 but have no close match among the twelve flavor options.
 

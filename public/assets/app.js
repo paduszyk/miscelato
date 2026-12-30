@@ -6,6 +6,7 @@ import {
   recipeDetails,
   recipeName,
   watercolorPath,
+  withFlavorDescriptions,
 } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
 import { drawQuestions, quizStep, resultWait, roundLength } from "./quiz.js";
@@ -559,7 +560,11 @@ async function loadCatalogue(language) {
       loadData("./data/mocktails.json", signal),
     ]);
     const recipes = originals.length
-      ? originals.concat(coffee[language], cola[language], mocktails[language])
+      ? withFlavorDescriptions(
+          originals.concat(coffee[language], cola[language], mocktails[language]),
+          filters,
+          language,
+        )
       : originals;
     const groups = groupRecipes(recipes);
     if (signal.aborted) return;

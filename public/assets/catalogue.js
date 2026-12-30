@@ -16,6 +16,17 @@
  * @property {string} [portion] - Recipe-specific serving guidance.
  */
 
+/** Fill missing descriptions from localized filter labels before search and display. */
+export function withFlavorDescriptions(recipes, filters, language) {
+  return recipes.map(recipe => {
+    if (recipe.taste.trim()) return recipe;
+    const taste = filters.recipes[recipe.number].flavors
+      .map(key => filters.flavors[key][language].toLowerCase())
+      .join(", ");
+    return { ...recipe, taste };
+  });
+}
+
 function normalizeText(text) {
   return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ł", "l");
 }

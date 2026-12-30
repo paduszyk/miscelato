@@ -8,7 +8,7 @@ import italian from "../public/data/recipes.it.json" with { type: "json" };
 import cola from "../public/data/cola.json" with { type: "json" };
 import mocktails from "../public/data/mocktails.json" with { type: "json" };
 import coffee from "../public/data/coffee.json" with { type: "json" };
-import { filterRecipes } from "../public/assets/catalogue.js";
+import { filterRecipes, withFlavorDescriptions } from "../public/assets/catalogue.js";
 
 const options = {
   bases: [
@@ -87,7 +87,7 @@ test("every recipe has a base and only documented exceptions lack flavors", () =
     assert.ok(bases.length, `Recipe #${number} has no alcohol base`);
     if (!flavors.length) untagged.add(Number(number));
   }
-  assert.deepEqual(untagged, new Set([12, 19, 32, 36, 39, 51, 52, 53, 54, 55]));
+  assert.deepEqual(untagged, new Set([12, 19, 32, 36, 39]));
 });
 
 test("Enzoni retains both bases and both parts of its bittersweet flavor", () => {
@@ -157,6 +157,22 @@ test("the non-alcoholic base selects only the seven variations in each language"
         recipe.ingredients + " " + recipe.method,
         /\b(prosecco|gin(u)?|rum(u)?|malibu|aperitivo)\b/i,
       );
+    }
+  }
+});
+
+test("every recipe has a localized flavor description without overwriting supplied text", () => {
+  for (const [language, originals] of Object.entries({ pl: polish, en: english, it: italian })) {
+    const recipes = originals.concat(coffee[language], cola[language], mocktails[language]);
+    const localized = withFlavorDescriptions(recipes, filters, language);
+    for (const [index, recipe] of localized.entries()) {
+      assert.ok(recipe.taste.trim(), language + " #" + recipe.number);
+      if (recipes[index].taste) assert.equal(recipe.taste, recipes[index].taste);
+    }
+    const expected = { pl: "ziołowy, kwaśny", en: "herbal, sour", it: "erbaceo, aspro" };
+    for (const number of [51, 66]) {
+      assert.equal(localized.find(recipe => recipe.number === number).taste, expected[language]);
+      assert.equal(recipes.find(recipe => recipe.number === number).taste, "");
     }
   }
 });
