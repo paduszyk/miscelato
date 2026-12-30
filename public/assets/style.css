@@ -1374,7 +1374,7 @@ nav button[aria-controls]:hover,
 #catalogue .servings {
   position: absolute;
   right: 0;
-  top: 3rem;
+  top: var(--summary-center, 50%);
   transform: translateY(-50%);
 }
 .servings {
@@ -1474,9 +1474,6 @@ nav button[aria-controls]:hover,
   #catalogue h3 .watercolor {
     width: 4rem;
   }
-  #catalogue .servings {
-    top: 2.5rem;
-  }
 }
 @container (width < 23rem) {
   #catalogue h3 {
@@ -1487,9 +1484,6 @@ nav button[aria-controls]:hover,
   }
   #catalogue h3 .watercolor {
     width: 3.1rem;
-  }
-  #catalogue .servings {
-    top: 2.05rem;
   }
   #catalogue h3 i {
     font-size: 0.9rem;
@@ -1504,9 +1498,6 @@ nav button[aria-controls]:hover,
   }
   #catalogue h3 .watercolor {
     width: 2.6rem;
-  }
-  #catalogue .servings {
-    top: 1.8rem;
   }
 }
 #basket-panel {
