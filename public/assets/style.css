@@ -1474,9 +1474,14 @@ nav button[aria-controls]:hover,
       linear-gradient(ButtonText, ButtonText) center/2px 100% no-repeat;
   }
 }
+@container (width < 27rem) {
+  #catalogue li:has(.servings) summary {
+    margin-right: 7.375rem;
+  }
+}
 @container (23rem <= width < 27rem) {
   #catalogue h3:has(.watercolor) {
-    grid-template-columns: 1.6rem 4.5rem 1fr 1.1rem;
+    grid-template-columns: 1.6rem 4.5rem 1fr 1.625rem;
     font-size: 1.2rem;
   }
   #catalogue h3 .watercolor {
@@ -1488,7 +1493,7 @@ nav button[aria-controls]:hover,
     font-size: 1.1rem;
   }
   #catalogue h3:has(.watercolor) {
-    grid-template-columns: 1.4rem 3.5rem 1fr 1rem;
+    grid-template-columns: 1.4rem 3.5rem 1fr 1.625rem;
   }
   #catalogue h3 .watercolor {
     width: 3.1rem;
@@ -1499,7 +1504,7 @@ nav button[aria-controls]:hover,
 }
 @container (width < 20rem) {
   #catalogue h3:has(.watercolor) {
-    grid-template-columns: 2.8rem 1fr 1rem;
+    grid-template-columns: 2.8rem 1fr 1.625rem;
   }
   #catalogue h3:has(.watercolor) span:first-child {
     display: none;
