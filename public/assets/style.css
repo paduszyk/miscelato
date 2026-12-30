@@ -1565,10 +1565,6 @@ nav button[aria-controls]:hover,
 #basket-panel form button:focus-visible {
   outline-offset: -4px;
 }
-#basket-panel form button:is(:hover, :active) {
-  background: #c42b1c;
-  color: white;
-}
 
 #basket-panel p {
   margin-top: 1rem;
