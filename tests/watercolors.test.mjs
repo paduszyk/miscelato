@@ -4,6 +4,8 @@ import test from "node:test";
 import { watercolorPath } from "../public/assets/catalogue.js";
 import cola from "../public/data/cola.json" with { type: "json" };
 import coffee from "../public/data/coffee.json" with { type: "json" };
+import mocktails from "../public/data/mocktails.json" with { type: "json" };
+import italian from "../public/data/recipes.it.json" with { type: "json" };
 import polish from "../public/data/recipes.pl.json" with { type: "json" };
 import english from "../public/data/recipes.en.json" with { type: "json" };
 import guidesPL from "../public/data/guides.pl.json" with { type: "json" };
@@ -14,10 +16,16 @@ const coffeeDirectory = new URL("artwork/coffee/", site);
 const directory = new URL("artwork/cocktails/", site);
 const guidesDirectory = new URL("artwork/guides/", site);
 
-test("both catalogues reference exactly the published watercolors", () => {
+test("all three catalogues reference exactly the published watercolors", () => {
   const files = readdirSync(directory).sort();
-  assert.equal(files.length, 25);
-  for (const recipes of [polish, english]) {
+  assert.equal(files.length, 32);
+  for (const [language, originals] of Object.entries({ pl: polish, en: english, it: italian })) {
+    const recipes = originals.concat(mocktails[language]);
+    for (const recipe of mocktails[language]) {
+      const source = mocktails.en.find(entry => entry.number === recipe.number);
+      assert.equal(recipe.image, source.image);
+      assert.equal(recipes.filter(entry => entry.image === recipe.image).length, 1);
+    }
     const referenced = new Set();
     for (const recipe of recipes) {
       const file = `${recipe.image}.webp`;

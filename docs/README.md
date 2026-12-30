@@ -169,8 +169,8 @@ and the **Cola** flavor tag. Add **Tequila** to find recipes 61 and 63.
 
 ### Non-alcoholic cocktails
 
-The first [four variations](../public/data/mocktails.json) (64–67) reuse the proportions and
-watercolors of recipes 49–52. Sparkling white grape juice replaces prosecco in the
+The first [four variations](../public/data/mocktails.json) (64–67) reuse the proportions
+of recipes 49–52. Sparkling white grape juice replaces prosecco in the
 Bellini and Mimosa. Still water replaces gin in the Basil Smash, and extra soda
 water replaces rum in the Mojito. Select **Non-alcoholic** under alcohol base
 to see all seven.
@@ -178,7 +178,11 @@ to see all seven.
 Grape Tea Smash (68) replaces the gin in recipe 4 with chilled green tea.
 Virgin Caribbean Sunset (69) replaces the rum and aperitivo in recipe 25 with
 grapefruit juice. Coconut Sunrise (70) uses coconut water in place of Malibu
-and rum in recipe 29. Each uses the original drink’s watercolor.
+and rum in recipe 29.
+
+Each non-alcoholic drink has a distinct AI-generated watercolor, stored as a
+square lossless WebP in [cocktails](../public/artwork/cocktails/). All three
+languages use the same illustration for each recipe number.
 
 ### Alcohol base and flavor
 
@@ -373,7 +377,7 @@ The current scope is complete in Polish, English and Italian.
 
 | Area                            | Coverage                                                                                 |
 | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Catalogue](#content)           | 70 recipes, 30 illustrations, text search and combined base, flavor and category filters |
+| [Catalogue](#content)           | 70 recipes, 37 illustrations, text search and combined base, flavor and category filters |
 | [Quiz](#quiz-content)           | 12 of 20 questions, 16 outcomes and access to the winning recipe regardless of filters   |
 | [Bar guide](#bar-guide-content) | Five sections, 24 entries per language and 18 watercolors                                |
 

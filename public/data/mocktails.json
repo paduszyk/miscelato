@@ -8,7 +8,7 @@
       "method": "Do schłodzonego kieliszka wlej purée, powoli dolej musujący sok z białych winogron i lekko zamieszaj. Podaj bez lodu.",
       "taste": "brzoskwiniowy",
       "garnish": "Zielone winogrona",
-      "image": "bellini"
+      "image": "virgin-bellini"
     },
     {
       "number": 65,
@@ -18,7 +18,7 @@
       "method": "Do schłodzonego kieliszka wlej sok pomarańczowy, powoli dolej musujący sok z białych winogron i lekko zamieszaj. Podaj bez lodu.",
       "taste": "pomarańczowy",
       "garnish": "Półplaster pomarańczy",
-      "image": "bellini"
+      "image": "virgin-mimosa"
     },
     {
       "number": 66,
@@ -28,7 +28,7 @@
       "method": "Ugnieć bazylię z sokiem. Dodaj wodę, syrop i lód. Wstrząśnij i podwójnie przecedź na lód do niskiej szklanki.",
       "taste": "",
       "garnish": "",
-      "image": "basil-smash"
+      "image": "basil-smash-zero"
     },
     {
       "number": 67,
@@ -38,7 +38,7 @@
       "method": "W wysokiej szklance ugnieć miętę z syropem. Dodaj sok i lód. Dolej wodę i delikatnie zamieszaj.",
       "taste": "",
       "garnish": "",
-      "image": "mojito"
+      "image": "virgin-mojito"
     },
     {
       "number": 68,
@@ -48,7 +48,7 @@
       "method": "Rozgnieć winogrona w shakerze. Dodaj resztę składników i lód. Wstrząsaj 12 sekund, a potem przecedź przez drobne sitko do niskiej szklanki z lodem.",
       "taste": "owocowy",
       "garnish": "Zielone winogrona",
-      "image": "grape-smash"
+      "image": "grape-tea-smash"
     },
     {
       "number": 69,
@@ -58,7 +58,7 @@
       "method": "Wstrząsaj z lodem przez 12 sekund. Podaj w niskiej szklance ze świeżym lodem.",
       "taste": "owocowy z goryczką",
       "garnish": "Półplaster pomarańczy",
-      "image": "garibaldi"
+      "image": "virgin-caribbean-sunset"
     },
     {
       "number": 70,
@@ -68,7 +68,7 @@
       "method": "Napełnij wysoką szklankę kostkami lodu. Wlej wodę kokosową i sok pomarańczowy. Zamieszaj. Grenadinę dolej powoli na końcu i już nie mieszaj.",
       "taste": "kokosowy",
       "garnish": "Półplaster pomarańczy",
-      "image": "sunrise"
+      "image": "coconut-sunrise"
     }
   ],
   "en": [
@@ -80,7 +80,7 @@
       "method": "Add the purée to a chilled glass. Slowly pour in the sparkling white grape juice and stir gently. Serve without ice.",
       "taste": "peach",
       "garnish": "Green grapes",
-      "image": "bellini"
+      "image": "virgin-bellini"
     },
     {
       "number": 65,
@@ -90,7 +90,7 @@
       "method": "Add the orange juice to a chilled glass. Slowly pour in the sparkling white grape juice and stir gently. Serve without ice.",
       "taste": "orange",
       "garnish": "Lemon wheel",
-      "image": "bellini"
+      "image": "virgin-mimosa"
     },
     {
       "number": 66,
@@ -100,7 +100,7 @@
       "method": "Muddle the basil with the juice. Add water, syrup and ice. Shake and double-strain into a rocks glass over ice.",
       "taste": "",
       "garnish": "",
-      "image": "basil-smash"
+      "image": "basil-smash-zero"
     },
     {
       "number": 67,
@@ -110,7 +110,7 @@
       "method": "Gently press the mint into the syrup in a highball glass. Add lime juice and ice. Top with soda water and stir gently.",
       "taste": "",
       "garnish": "",
-      "image": "mojito"
+      "image": "virgin-mojito"
     },
     {
       "number": 68,
@@ -120,7 +120,7 @@
       "method": "Muddle the grapes in a shaker. Add the remaining ingredients and ice. Shake for 12 seconds, then fine-strain into a rocks glass over ice.",
       "taste": "fruity",
       "garnish": "Green grapes",
-      "image": "grape-smash"
+      "image": "grape-tea-smash"
     },
     {
       "number": 69,
@@ -130,7 +130,7 @@
       "method": "Shake with ice for 12 seconds. Serve in a rocks glass over fresh ice.",
       "taste": "fruity with a bitter edge",
       "garnish": "Lemon wheel",
-      "image": "garibaldi"
+      "image": "virgin-caribbean-sunset"
     },
     {
       "number": 70,
@@ -140,7 +140,7 @@
       "method": "Fill a highball glass with ice cubes. Pour in the coconut water and orange juice and stir. Pour the grenadine in slowly at the end and leave the layers undisturbed.",
       "taste": "coconut",
       "garnish": "Lemon wheel",
-      "image": "sunrise"
+      "image": "coconut-sunrise"
     }
   ],
   "it": [
@@ -152,7 +152,7 @@
       "method": "Versa la purea in un bicchiere freddo. Aggiungi lentamente il succo frizzante d’uva bianca e mescola delicatamente. Servi senza ghiaccio.",
       "taste": "pesca",
       "garnish": "Uva bianca",
-      "image": "bellini"
+      "image": "virgin-bellini"
     },
     {
       "number": 65,
@@ -162,7 +162,7 @@
       "method": "Versa il succo d’arancia in un bicchiere freddo. Aggiungi lentamente il succo frizzante d’uva bianca e mescola delicatamente. Servi senza ghiaccio.",
       "taste": "arancia",
       "garnish": "Fetta di limone",
-      "image": "bellini"
+      "image": "virgin-mimosa"
     },
     {
       "number": 66,
@@ -172,7 +172,7 @@
       "method": "Pesta il basilico con il succo. Aggiungi acqua, sciroppo e ghiaccio. Shakera e filtra due volte in un bicchiere rocks con ghiaccio.",
       "taste": "",
       "garnish": "",
-      "image": "basil-smash"
+      "image": "basil-smash-zero"
     },
     {
       "number": 67,
@@ -182,7 +182,7 @@
       "method": "Premi delicatamente la menta nello sciroppo in un bicchiere highball. Aggiungi succo di lime e ghiaccio. Completa con la soda e mescola delicatamente.",
       "taste": "",
       "garnish": "",
-      "image": "mojito"
+      "image": "virgin-mojito"
     },
     {
       "number": 68,
@@ -192,7 +192,7 @@
       "method": "Pesta gli acini d’uva nello shaker. Aggiungi gli altri ingredienti e il ghiaccio. Shakera per 12 secondi, poi filtra con un colino a maglia fine in un bicchiere rocks con ghiaccio.",
       "taste": "fruttato",
       "garnish": "Uva bianca",
-      "image": "grape-smash"
+      "image": "grape-tea-smash"
     },
     {
       "number": 69,
@@ -202,7 +202,7 @@
       "method": "Shakera con ghiaccio per 12 secondi. Servi in un bicchiere rocks con ghiaccio fresco.",
       "taste": "fruttato con una nota amara",
       "garnish": "Fetta di limone",
-      "image": "garibaldi"
+      "image": "virgin-caribbean-sunset"
     },
     {
       "number": 70,
@@ -212,7 +212,7 @@
       "method": "Riempi un bicchiere highball di cubetti di ghiaccio. Versa l’acqua di cocco e il succo d’arancia e mescola. Versa la granatina lentamente alla fine senza mescolare gli strati.",
       "taste": "cocco",
       "garnish": "Fetta di limone",
-      "image": "sunrise"
+      "image": "coconut-sunrise"
     }
   ]
 }

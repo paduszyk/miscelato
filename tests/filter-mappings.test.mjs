@@ -139,7 +139,6 @@ test("cola combines with tequila and whiskey in all three languages", () => {
 });
 
 test("the non-alcoholic base selects only the seven variations in each language", () => {
-  const sourceNumbers = { 64: 49, 65: 50, 66: 51, 67: 52, 68: 4, 69: 25, 70: 29 };
   for (const [language, originals] of Object.entries({ pl: polish, en: english, it: italian })) {
     const recipes = originals.concat(coffee[language], cola[language], mocktails[language]);
     const matches = filterRecipes(
@@ -154,10 +153,6 @@ test("the non-alcoholic base selects only the seven variations in each language"
       [64, 65, 66, 67, 68, 69, 70],
     );
     for (const recipe of matches) {
-      assert.equal(
-        recipe.image,
-        originals.find(source => source.number === sourceNumbers[recipe.number]).image,
-      );
       assert.doesNotMatch(
         recipe.ingredients + " " + recipe.method,
         /\b(prosecco|gin(u)?|rum(u)?|malibu|aperitivo)\b/i,
