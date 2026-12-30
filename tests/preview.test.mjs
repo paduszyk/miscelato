@@ -17,10 +17,8 @@ test("recipe thumbnails keep their compact layout when expanded", () => {
 
 test("recipe serving controls use the same positions when expanded", () => {
   const css = readFileSync(new URL("../public/assets/style.css", import.meta.url), "utf8");
-  assert.match(css, /#catalogue \.servings\s*\{[^}]*top:\s*3rem;/);
-  for (const top of ["2.5rem", "2.05rem", "1.8rem"]) {
-    assert.match(css, new RegExp(`#catalogue \\.servings\\s*\\{\\s*top: ${top};`));
-  }
+  assert.match(css, /details\s*\{[^}]*grid-area: 1 \/ 1 \/ 3;\s*grid-template-rows: subgrid;/);
+  assert.match(css, /#catalogue \.servings\s*\{\s*grid-area: 1 \/ 1;\s*place-self: center end;/);
   assert.doesNotMatch(css, /details\[open\]\s*\+\s*\.servings/);
 });
 
