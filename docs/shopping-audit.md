@@ -72,3 +72,16 @@ Rows appear in first-use order with `id`, `unit` and `amount`. Fractions
 remain reduced strings. Unmeasured rows have both unit and amount set to
 `null`. Identify checklist rows by both ID and unit. A row with `choices`
 represents one unresolved requirement. Garnishes are outside this calculation.
+
+## Personal and party records
+
+[shopping-state.js](../public/assets/shopping-state.js) creates version 1
+records with a UUID, name and ISO creation and update timestamps. Start with
+`createList(name)`. Use the return value of `setServings(list, recipeId, count)`
+for each edit. Zero removes a selection. The list keeps its ID across edits.
+
+`createParty(name, guests)` takes a snapshot of complete personal lists.
+`setGuests(party, guests)` replaces the roster while preserving the party ID.
+Names can repeat. Duplicate list IDs must be resolved before saving a roster.
+`partyInventory(party)` derives totals from the current selections. These
+in-memory operations expect model records. Validate external files separately.
