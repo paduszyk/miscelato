@@ -41,7 +41,18 @@ long it lasts and how to remove it in browser settings. The footer always
 shows the same text, dimmed, below the pictograms and repository link.
 
 The back-to-top link sits below the recipes. The dark footer
-shows three pictograms on the left with a shared, localized warning against
+places the warning pictograms on the left and the branding on the right.
+The desktop row below contains copyright, “Suggest a cocktail”, “Report an
+issue” and the GitHub panel. The links open the recipe submission section
+and GitHub Issues. At 44rem and below, the centered pictograms and branding
+stack above two equal-width links for suggestions and issue reports. Each link
+centers its icon above its label.
+A horizontal rule separates these links from the mobile bottom row, with
+copyright on the left and GitHub on the right.
+The glass and Miscelato name form one homepage link at every screen width.
+The logo height matches the site name’s font size.
+Each pictogram has a two-line localized caption on its right.
+Screen readers announce a shared warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and
 [paduszyk/miscelato](https://github.com/paduszyk/miscelato) link to the repository.
 The Pages and Vercel preview workflows replace the `<!-- deployed-commit -->`

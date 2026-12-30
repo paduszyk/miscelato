@@ -30,12 +30,30 @@ test("local preview serves the catalogue under its project path", async t => {
     ],
   );
   const footer = html.match(/<footer>(.*?)<\/footer>/s)[1];
+  assert.match(html, /<div id="brand">\s*<a href="\.\/">\s*<svg\s+id="miscelato-logo"/s);
+  assert.match(
+    footer,
+    /class="alcohol-warning".*class="footer-brand".*id="feedback".*class="repository"/s,
+  );
+  const footerBrand = footer.match(/<a class="footer-brand" href="\.\/">(.*?)<\/a>/s)[1];
+  assert.match(footerBrand, /<svg [^>]*height="1em"[^>]*>\s+<use href="#miscelato-logo"/);
+  assert.match(footerBrand, /<p class="footer-name">Miscelato<\/p>/);
   const warning = footer.match(
     /<div\s+class="alcohol-warning"\s+role="img"\s+aria-label="Nie pij alkoholu[^"]+"\s*>(.*?)<\/div>/s,
   )[1];
   assert.equal(warning.match(/<svg [^>]*aria-hidden="true"/g).length, 3);
-  assert.doesNotMatch(footer, /Kamil Paduszyński|author-label/);
   assert.doesNotMatch(html, /Wariant klasycznego koktajlu/);
+  assert.equal(warning.match(/<\/svg>\s*<span>[^<]+<\/span>/g).length, 3);
+  assert.match(footer, /<small>© 2026 Kamil Paduszyński<\/small>/);
+  assert.equal(footer.match(/class="repository"/g).length, 1);
+  assert.doesNotMatch(footer, /recipe-total|artwork-credit/);
+  assert.ok(footer.includes("CONTRIBUTING.md#suggest-a-cocktail"));
+  assert.doesNotMatch(footer, /id="contribute"/);
+  const actions = footer.match(
+    /<a\s+id="(?:suggest|feedback)"[^>]*>\s*<svg[^>]*aria-hidden="true"/g,
+  );
+  assert.equal(actions.length, 2);
+  assert.ok(footer.includes('href="https://github.com/paduszyk/miscelato/issues"'));
   assert.match(
     footer,
     /<a href="https:\/\/github\.com\/paduszyk\/miscelato">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*paduszyk\/miscelato\s*<\/a>\s*<!-- deployed-commit -->/s,
@@ -50,6 +68,7 @@ test("local preview serves the catalogue under its project path", async t => {
     /@media \(hover: hover\)\s*\{\s*\.choices button:hover\s*\{\s*color: white;\s*background: var\(--wine\);/,
   );
   assert.equal((css.match(/\.choices button:hover\b/g) || []).length, 1);
+  assert.doesNotMatch(css, /\.footer-name\s*\{[^}]*display:\s*none/);
   const selectors = css.match(/([^{}]+)\{\s*filter: url\(#garnish-paper\)/);
   assert.ok(selectors, "Missing garnish transparency rule");
   const keys = Array.from(selectors[1].matchAll(/\/([\w-]+)\.webp/g), match => match[1]);
