@@ -92,8 +92,7 @@ to close it and return focus to its heading. Closed groups list your active
 choices. When there are results, press Tab from search and then Enter to
 skip the filters and focus the first matching recipe.
 
-Select a recipe row or focus it and press Enter or Space to enlarge its
-watercolor and show quantities,
+Select a recipe row or focus it and press Enter or Space to show quantities,
 method, garnish when supplied, serving guidance and any variant note.
 Names appear without asterisks. Only the expanded recipe says that it is
 a twist on a classic, in a highlighted note that stands apart from the
