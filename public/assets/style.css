@@ -1141,18 +1141,41 @@ nav button[aria-controls]:hover,
   gap: 0 1rem;
 }
 
-#basket:not([hidden]),
+#basket:not([hidden]) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  padding: 0;
+}
+#basket:has(span:not(:empty)) svg {
+  transform: translate(-3px, 2px);
+}
 #basket-panel li {
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
-#basket span {
-  background: #fcf7ed;
-  color: var(--wine);
-  border-radius: 2rem;
-  padding: 0.15rem 0.45rem;
-  font-weight: bold;
+#basket span:not(:empty) {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 6px;
+  background: #f6c6ad;
+  color: #481924;
+  box-shadow: 0 0 0 2px var(--nav-background);
+  font:
+    700 0.75rem/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+}
+#basket:focus-visible {
+  outline-offset: 2px;
 }
 #catalogue li {
   position: relative;
@@ -1304,7 +1327,8 @@ details[open] + .servings {
   border-radius: var(--radius);
   background: #fcf7ed;
   color: inherit;
-  padding: 1.25rem;
+  padding: 0 1.25rem 1.25rem;
+  scroll-padding-top: 3rem;
 }
 #basket-panel::backdrop {
   background: #211719bf;
@@ -1325,7 +1349,32 @@ details[open] + .servings {
   text-align: center;
 }
 #basket-panel form {
-  text-align: right;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 -1.25rem;
+  padding-left: 1.25rem;
+}
+#basket-title {
+  flex: 1;
+}
+#basket-panel form button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  border-radius: 0;
+  color: inherit;
+}
+#basket-panel form button:focus-visible {
+  outline-offset: -4px;
+}
+#basket-panel form button:is(:hover, :active) {
+  background: #c42b1c;
+  color: white;
 }
 
 #basket-panel p {
@@ -1336,10 +1385,6 @@ details[open] + .servings {
   nav > button {
     letter-spacing: normal;
     padding-inline: 0.2rem;
-  }
-
-  #basket:not([hidden]) {
-    gap: 0.15rem;
   }
 }
 

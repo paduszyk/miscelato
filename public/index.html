@@ -114,7 +114,22 @@
       </div>
     </nav>
     <dialog id="basket-panel" aria-labelledby="basket-title">
-      <h2 id="basket-title"></h2>
+      <form method="dialog">
+        <h2 id="basket-title"></h2>
+        <button autofocus>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 18 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M3 3l12 12M15 3 3 15" />
+          </svg>
+        </button>
+      </form>
       <div class="planner-modes">
         <button id="personal-mode"></button><button id="party-mode"></button>
       </div>
@@ -144,7 +159,6 @@
       </div>
       <input type="file" id="planner-files" accept=".json,application/json" hidden />
       <div role="status" id="planner-status"></div>
-      <form method="dialog"><button autofocus></button></form>
     </dialog>
     <main>
       <div id="preview-help" hidden>

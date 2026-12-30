@@ -142,8 +142,8 @@ new identity. If removal fails it returns false and retains the current state.
 
 ## Catalogue basket checks
 
-The navigation basket counts distinct recipes. The number beside a selected
-recipe counts servings. The basket opens on the personal list.
+The navigation badge counts distinct recipes and disappears at zero.
+The number beside a selected recipe counts servings. The basket opens on the personal list.
 
 Repeat these checks on narrow and wide layouts in Polish, English and Italian.
 
@@ -155,9 +155,14 @@ Repeat these checks on narrow and wide layouts in Polish, English and Italian.
    servings remain when local storage is available.
 3. Search for vodka and switch languages. Open the navigation basket and
    verify Enzoni still has two servings despite being filtered out.
-4. Subtract twice. Check the empty message and focus on the close button.
+4. Subtract twice. Check the empty message and focus on the top-right ×.
+   Press Enter to close the basket and verify the badge is hidden.
    Clear the search and verify Enzoni shows zero with − disabled. Repeat
    from the menu and verify focus moves to + when the count reaches zero.
+
+5. Add 12 distinct drinks. Check that the badge reads 12. Scroll to the
+   bottom of the basket and verify the × stays visible. Check it closes
+   both personal and party views and restores focus to the basket icon.
 
 ## Party planner checks
 

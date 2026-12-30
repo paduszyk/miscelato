@@ -44,7 +44,8 @@ export function configureBasket(recipes, language, close) {
   const panel = document.querySelector("#basket-panel");
   const rows = panel.querySelector("ul");
   const done = panel.querySelector("form button");
-  done.textContent = close;
+  done.setAttribute("aria-label", close);
+  done.title = close;
   panel.querySelector("h2").textContent = text.title;
   const names = new Map(recipes.map(recipe => [recipe.number, recipeName(recipe)]));
   const controls = new Map();
@@ -94,7 +95,7 @@ export function configureBasket(recipes, language, close) {
     );
     const { drinks } = record;
     const quantities = new Map(drinks.map(d => [d.recipeId, d.servings]));
-    toggle.querySelector("span").textContent = drinks.length;
+    toggle.querySelector("span").textContent = drinks.length || "";
     toggle.title = text.title;
     toggle.setAttribute("aria-label", text.title + " · " + drinks.length);
     for (const [id, { minus, count }] of controls) {
