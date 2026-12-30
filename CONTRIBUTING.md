@@ -46,5 +46,7 @@ bug fixes and `feat:` for new features, for example `fix: correct serving
 count` or `feat: add a drink filter`. Use other types, such as `docs:` and
 `chore:`, for changes that are not fixes or features.
 
-These types are intended to support automated releases. They do not yet
-control deployment: GitHub Pages currently deploys every push to `main`.
+Pushes to `main` release automatically. `fix:` creates a patch release and
+`feat:` a minor release. A `!` after the type, as in `feat!:`, or a
+`BREAKING CHANGE:` footer creates a major release. Other types do not release
+or deploy. GitHub Pages publishes only the tagged release.
