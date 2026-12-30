@@ -62,13 +62,6 @@ export function configureBasket(recipes, language, close) {
     refresh();
   }
 
-  // Only the summary determines the center, even when the recipe is open.
-  const alignment = new ResizeObserver(entries => {
-    for (const { target, contentRect } of entries) {
-      target.closest("li").style.setProperty("--summary-center", contentRect.height / 2 + "px");
-    }
-  });
-
   for (const [id, name] of names) {
     const group = document.createElement("div");
     group.className = "servings";
@@ -88,9 +81,7 @@ export function configureBasket(recipes, language, close) {
     const minus = step(-1, text.less);
     const plus = step(1, text.more);
     group.append(minus, count, plus);
-    const row = document.getElementById("recipe-" + id);
-    row.append(group);
-    alignment.observe(row.querySelector("summary"));
+    document.getElementById("recipe-" + id).append(group);
     controls.set(id, { minus, count });
   }
 

@@ -45,6 +45,17 @@
       "artwork": "tropical"
     },
     {
+      "number": 78,
+      "name": "Pornstar Martini",
+      "category": "Tropical cocktails",
+      "ingredients": "40 vodka · 15 Passoã · 30 unsweetened passion fruit purée · 10 lime juice · 10 simple syrup · 30 prosecco",
+      "method": "Shake everything except the prosecco with ice. Double-strain into a chilled coupe. Serve the prosecco in a small glass on the side.",
+      "taste": "fruity and sweet",
+      "garnish": "Half a passion fruit",
+      "image": "pornstar-martini",
+      "artwork": "tropical"
+    },
+    {
       "number": 68,
       "name": "Tropical Ginger Fizz",
       "category": "Alcohol-free tropical drinks",
@@ -124,6 +135,17 @@
       "artwork": "tropical"
     },
     {
+      "number": 78,
+      "name": "Pornstar Martini",
+      "category": "Koktajle tropikalne",
+      "ingredients": "40 wódka · 15 Passoã · 30 niesłodzone purée z marakui · 10 limonka · 10 syrop cukrowy · 30 prosecco",
+      "method": "Wstrząśnij z lodem wszystkie składniki oprócz prosecco. Podwójnie przecedź do schłodzonego kieliszka koktajlowego. Podaj prosecco w małym kieliszku obok.",
+      "taste": "owocowy i słodki",
+      "garnish": "Połówka marakui",
+      "image": "pornstar-martini",
+      "artwork": "tropical"
+    },
+    {
       "number": 68,
       "name": "Tropical Ginger Fizz",
       "category": "Tropikalne napoje bezalkoholowe",
@@ -200,6 +222,17 @@
       "taste": "leggero e frizzante",
       "garnish": "Menta fresca",
       "image": "passion-pineapple-spritz",
+      "artwork": "tropical"
+    },
+    {
+      "number": 78,
+      "name": "Pornstar Martini",
+      "category": "Cocktail tropicali",
+      "ingredients": "40 vodka · 15 Passoã · 30 purea di frutto della passione senza zuccheri aggiunti · 10 succo di lime · 10 sciroppo di zucchero · 30 prosecco",
+      "method": "Shakera con ghiaccio tutti gli ingredienti tranne il prosecco. Filtra due volte in una coppetta da cocktail fredda. Servi il prosecco in un bicchierino a parte.",
+      "taste": "fruttato e dolce",
+      "garnish": "Mezzo frutto della passione",
+      "image": "pornstar-martini",
       "artwork": "tropical"
     },
     {

@@ -109,7 +109,7 @@ test("coffee and whiskey select the same three drinks in all languages", () => {
       tropical[language],
       mocktails[language],
     );
-    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 77);
+    assert.equal(new Set(recipes.map(recipe => recipe.number)).size, 78);
     const matches = bases =>
       filterRecipes(recipes, filters.recipes, "", new Set(bases), new Set(["coffee"]));
     assert.deepEqual(
@@ -227,5 +227,29 @@ test("Tropical Ginger Fizz gets a localized non-numeric alcohol-free seal", () =
     assert.equal(alcoholSeal(filters.recipes[69], label).alt, "0.0%");
     assert.equal(alcoholSeal({ zeroAlcohol: true, bases: ["alcoholFree", "gin"] }, label), null);
     assert.equal(alcoholSeal({ zeroAlcohol: "false", bases: ["alcoholFree"] }, label).alt, label);
+  }
+});
+
+test("Pornstar Martini is listed in every language and found by its bases", () => {
+  for (const [language, originals] of Object.entries({ pl: polish, en: english, it: italian })) {
+    const recipes = originals.concat(
+      coffee[language],
+      cola[language],
+      tropical[language],
+      mocktails[language],
+    );
+    assert.equal(recipes[67].name, "Pornstar Martini");
+    assert.equal(recipes[67].category, recipes[66].category);
+    const matches = filterRecipes(
+      recipes,
+      filters.recipes,
+      "pornstar",
+      new Set(["vodka", "prosecco"]),
+      new Set(["tropical"]),
+    );
+    assert.deepEqual(
+      matches.map(recipe => recipe.number),
+      [78],
+    );
   }
 });

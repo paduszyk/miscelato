@@ -102,7 +102,7 @@ test("all cola recipes share one square RGBA watercolor", () => {
 
 test("each tropical recipe has a matching square watercolor in all languages", () => {
   for (const recipes of Object.values(tropical)) {
-    assert.equal(new Set(recipes.map(watercolorPath)).size, 7);
+    assert.equal(new Set(recipes.map(watercolorPath)).size, 8);
     for (const recipe of recipes) {
       const path = watercolorPath(recipe);
       assert.equal(

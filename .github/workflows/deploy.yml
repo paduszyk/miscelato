@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Release and deploy to GitHub Pages
 
 on:
   push:
@@ -14,8 +14,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  release:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      latest: ${{ steps.version.outputs.latest }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install development tools
+        run: npm ci
+      - name: Lint JavaScript
+        run: npm run lint
+      - name: Test the catalogue and check JavaScript syntax
+        run: npm test
+      - name: Determine the next version
+        id: version
+        run: node scripts/release.mjs
+      - name: Create the release
+        if: steps.version.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+
+  deploy:
+    needs: release
+    if: needs.release.outputs.tag != '' || (github.event_name == 'workflow_dispatch' && needs.release.outputs.latest != '')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment:
@@ -27,13 +62,15 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: ${{ needs.release.outputs.tag || needs.release.outputs.latest }}
           persist-credentials: false
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Link the deployed commit in the footer
+      - name: Link the released tag in the footer
+        env:
+          TAG: ${{ needs.release.outputs.tag || needs.release.outputs.latest }}
         run: |
-          sha="$GITHUB_SHA"
-          sed -i "s|<!-- deployed-commit -->|<a href='https://github.com/$GITHUB_REPOSITORY/commit/$sha'><code>${sha:0:8}</code></a>|" public/index.html
+          sed -i "s|<!-- deployed-commit -->|<a href='https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG'><code>$TAG</code></a>|" public/index.html
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4
         with:
