@@ -159,11 +159,10 @@ export function recipeDetails(recipe, text) {
   return { fields, notes };
 }
 
-/** Only mark verified zero-alcohol recipes with no conflicting alcohol base. */
-export function isZeroAlcohol(mapping) {
-  return (
-    mapping?.zeroAlcohol === true &&
-    mapping.bases?.length === 1 &&
-    mapping.bases[0] === "alcoholFree"
-  );
+/** Reserve the numeric seal for explicitly verified alcohol-free recipes. */
+export function alcoholSeal(mapping, label) {
+  if (mapping?.bases?.length !== 1 || mapping.bases[0] !== "alcoholFree") return null;
+  return mapping.zeroAlcohol === true
+    ? { src: "./assets/zero-seal.svg", alt: "0.0%" }
+    : { src: "./assets/alcohol-free.svg", alt: label };
 }

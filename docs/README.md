@@ -215,10 +215,10 @@ give each option a language-independent key and Polish, English and Italian labe
 Look up `recipes` by the decimal string of the recipe number in any
 catalogue. Each entry lists the applicable keys for both controls.
 
-For a verified 0.0% recipe, set `"zeroAlcohol": true` and `"bases": ["alcoholFree"]` in its
-entry. This adds a green seal to catalogue and quiz illustrations in every
-language. Recipe 68 stays unmarked because its non-alcoholic ginger beer
-has no specified ABV.
+Recipes with `"bases": ["alcoholFree"]` get a crossed-glass seal in the catalogue
+and quiz. Tropical Ginger Fizz uses this seal because its ginger beer has no
+specified ABV. Set `"zeroAlcohol": true` only for verified 0.0% recipes to
+show the numeric seal instead.
 
 Base tags describe the main alcohols in the drink. A mixed base can have
 several tags, as in gin and aperitivo for Enzoni. A supporting ingredient
