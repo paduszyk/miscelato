@@ -17,9 +17,9 @@ Miscelato lists 78 drinks in Polish, English and Italian, grouped by category.
 
 On wide screens, the navigation bar shows the brand, search field, menu and
 language selector in that order. The menu sits halfway between search and
-the language selector. At 64rem and below, the menu and language buttons
-share the first row, followed by the centered brand and full-width search
-field. Keyboard focus follows the visible order. The bar stays at the top
+the language selector. At 64rem and below, search occupies a full row. The
+brand follows the language buttons and moves to its own centered row at
+38rem and below. Keyboard focus follows the visible order. The bar stays at the top
 unless it would occupy half the viewport or more. In the stacked layout
 it hides on downward scroll and returns on upward scroll or keyboard focus.
 
@@ -52,6 +52,8 @@ panel. “Suggest a cocktail”, “Report a bug” and “Request a feature” 
 their matching GitHub issue template. At 44rem and below, the centered pictograms
 and branding stack above four equal-width links, each with its icon centered
 above its label. At 30rem and below, the four links form a two-by-two grid.
+Check at 320px that the compact footer still shows every link and that
+the storage notice opens with Enter.
 A horizontal rule separates these links from the mobile bottom row, with
 copyright on the left and GitHub on the right.
 The glass and Miscelato name form one homepage link at every screen width.
