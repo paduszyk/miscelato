@@ -101,9 +101,11 @@ to search. Expanded rows stay open.
 
 Choose **Alcohol-free** to replace the base selection with alcohol-free recipes.
 **Surprise me** opens a random match and avoids an immediate repeat when
-possible. Check that it is disabled with no matches. Save an expanded recipe
-with its heart, then select the heart beside the filters to see favorites.
-Reload and switch languages to verify that saved recipe IDs persist. Resetting
+possible. Check that it is disabled with no matches. Save a recipe with the heart
+beside its plus button, then select the heart beside the filters to see favorites.
+On compact rows the minus and count appear after adding a serving. Check that
+tapping the heart leaves the quantity and disclosure unchanged. Reload and
+switch languages to verify that saved recipe IDs persist. Resetting
 filters keeps favorites. With browser storage blocked, changes last only for
 the current page.
 

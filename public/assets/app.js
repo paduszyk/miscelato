@@ -214,7 +214,9 @@ quizDialog.oncancel = event => {
 function updateFavorite(button, text) {
   const active = favorites.has(Number(button.value));
   button.classList.toggle("saved", active);
-  button.querySelector("span").textContent = active ? text.removeFavorite : text.saveFavorite;
+  const action = active ? text.removeFavorite : text.saveFavorite;
+  button.title = action + " · " + button.dataset.name;
+  button.setAttribute("aria-label", button.title);
 }
 
 /** Build a recipe disclosure with its summary and localized details. */
@@ -232,13 +234,6 @@ function renderRecipe(recipe, text) {
   summary.append(heading);
 
   const body = recipeBody(recipe, text);
-  const favorite = element("button", "");
-  favorite.type = "button";
-  favorite.className = "action favorite";
-  favorite.value = number;
-  favorite.append(saved.querySelector("svg").cloneNode(true), element("span", ""));
-  updateFavorite(favorite, text);
-  body.prepend(favorite);
   /** Close the recipe disclosure and return focus to its summary. */
   function collapse() {
     details.open = false;
@@ -486,6 +481,17 @@ function configureFilters(recipes, filters, language) {
   const categoryLabel = renderOptions(categories, filters, language);
   const alcoholFree = bases.querySelector('[value="alcoholFree"]');
   free.querySelector("span").textContent = filters.bases.alcoholFree[language];
+  // Follow the serving controls in both tab order and visual order.
+  for (const recipe of recipes) {
+    const favorite = element("button", "");
+    favorite.type = "button";
+    favorite.className = "action favorite";
+    favorite.value = recipe.number;
+    favorite.dataset.name = recipeName(recipe);
+    favorite.append(saved.querySelector("svg").cloneNode(true));
+    updateFavorite(favorite, text);
+    document.getElementById("recipe-" + recipe.number).append(favorite);
+  }
   let matches;
 
   /** Recompute the matches and refresh the filter labels and controls. */

@@ -7,7 +7,7 @@ export const labels = {
     favorites: "Ulubione",
     saveFavorite: "Zapisz w ulubionych",
     removeFavorite: "Usuń z ulubionych",
-    emptyFavorites: "Otwórz przepis i dodaj go do ulubionych za pomocą serca.",
+    emptyFavorites: "Dodaj przepis do ulubionych sercem obok plusa.",
     temporary: "Ulubione są dostępne tylko do zamknięcia strony.",
     ageTitle: "Potwierdzenie wieku",
     ageMessage:
@@ -67,7 +67,7 @@ export const labels = {
     favorites: "Favorites",
     saveFavorite: "Save to favorites",
     removeFavorite: "Remove from favorites",
-    emptyFavorites: "Save a recipe using the heart in its details.",
+    emptyFavorites: "Save a recipe with the heart beside the plus sign.",
     temporary: "Favorites are only available on this page until you leave.",
     ageTitle: "Age confirmation",
     ageMessage:
@@ -126,7 +126,7 @@ export const labels = {
     favorites: "Preferiti",
     saveFavorite: "Aggiungi ai preferiti",
     removeFavorite: "Rimuovi dai preferiti",
-    emptyFavorites: "Apri una ricetta e tocca il cuore per salvarla.",
+    emptyFavorites: "Salva una ricetta con il cuore accanto al segno più.",
     temporary: "I preferiti sono disponibili solo finché la pagina resta aperta.",
     ageTitle: "Conferma dell’età",
     ageMessage:

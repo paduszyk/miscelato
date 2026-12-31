@@ -20,6 +20,7 @@ test("recipe serving controls use the same positions when expanded", () => {
   assert.match(css, /details\s*\{[^}]*grid-area: 1 \/ 1 \/ 3;\s*grid-template-rows: subgrid;/);
   assert.match(css, /#catalogue \.servings\s*\{\s*grid-area: 1 \/ 1;\s*place-self: center end;/);
   assert.doesNotMatch(css, /details\[open\]\s*\+\s*\.servings/);
+  assert.match(css, /#catalogue \.favorite\s*\{\s*grid-area: 1 \/ 1;\s*place-self: center end;/);
 });
 
 test("local preview serves the catalogue under its project path", async t => {
@@ -97,10 +98,10 @@ test("local preview serves the catalogue under its project path", async t => {
   );
   const css = await (await fetch(page.url + "assets/style.css")).text();
   assert.match(css, /\.choices\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
-  assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*6\.75rem;/);
+  assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*9\.5rem;/);
   assert.match(
     css,
-    /@container \(width < 27rem\)\s*\{\s*#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*7\.375rem;/,
+    /@container \(width < 27rem\)[^@]*#catalogue li:has\(\.servings button:first-child:disabled\) summary\s*\{\s*margin-right:\s*5\.5rem;/,
   );
   assert.match(
     css,
