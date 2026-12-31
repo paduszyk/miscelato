@@ -23,9 +23,9 @@ field. Keyboard focus follows the visible order. The bar stays at the top
 unless it would occupy half the viewport or more. In the stacked layout
 it hides on downward scroll and returns on upward scroll or keyboard focus.
 
-The logo and name in the navigation bar link to the homepage. Following the
-link reloads the page, so the age gate returns unless the visitor chose to be
-remembered.
+Both brand links return to the top of the catalogue, including from the guide.
+Check that search, language and age confirmation survive either link. A real
+reload still requires confirmation unless the visitor chose to be remembered.
 
 The browser tab shows the localized view name and a simplified version of
 the cocktail glass logo.
