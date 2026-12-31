@@ -2100,3 +2100,128 @@ nav button[aria-controls]:hover {
 #catalogue .favorite:focus-visible {
   outline-offset: -4px;
 }
+
+.pour {
+  box-sizing: border-box;
+  width: min(36rem, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 0 clamp(12px, 4vw, 26px) 12px;
+  background: #fcf7ed;
+  color: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+}
+.pour::backdrop {
+  background: #211719bf;
+}
+body:has(.pour[open]) {
+  overflow: hidden;
+}
+.pour header,
+.pour div,
+.pour label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+}
+.pour header {
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--wine);
+}
+.pour strong {
+  margin-right: auto;
+}
+.pour h2 {
+  margin: 12px 0;
+  font-size: 2rem;
+  text-align: left;
+}
+.pour h3 {
+  margin: 12px 0 4px;
+  color: var(--wine);
+  font-size: 1rem;
+}
+.pour p {
+  margin: 0;
+  line-height: 1.35;
+  font-size: 1.1rem;
+}
+.pour button,
+button.pour-open {
+  font: bold 1rem Georgia;
+  min-width: 48px;
+  min-height: 48px;
+  text-decoration: none;
+  border: 1px solid var(--rule);
+}
+button.pour-open,
+.pour button[aria-pressed="true"],
+.pour .shake button:first-of-type {
+  background: var(--wine);
+  color: white;
+  padding: 0 12px;
+}
+.pour header button {
+  font-size: 1.6rem;
+  border: none;
+}
+.pour section {
+  margin: 12px 0 6px;
+}
+.pour label {
+  cursor: pointer;
+  gap: 12px;
+}
+.pour section label {
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.2rem;
+  min-height: 56px;
+}
+.pour input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: var(--wine);
+  margin: 0;
+}
+.pour b {
+  color: var(--wine);
+  font-size: 1.65rem;
+  white-space: nowrap;
+}
+.pour b:empty {
+  display: none;
+}
+.pour label:has(:checked) :is(b, section span) {
+  text-decoration: line-through;
+  color: #79685f;
+}
+.pour .shake {
+  position: sticky;
+  bottom: -12px;
+  background: #fcf7ed;
+  padding: 12px 0;
+  flex-wrap: wrap;
+  color: var(--wine);
+  font-size: 1.15rem;
+}
+.pour div {
+  flex-wrap: wrap;
+}
+.pour h2 {
+  display: block;
+  font: bold 2rem Georgia;
+  text-transform: none;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.pour h2::before,
+.pour h2::after {
+  display: none;
+}
+.pour section span {
+  overflow-wrap: anywhere;
+}
