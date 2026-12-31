@@ -196,6 +196,23 @@
       </dialog>
       <search aria-labelledby="filters-heading" hidden>
         <h2 id="filters-heading"></h2>
+        <div id="discovery">
+          <button type="button" class="action" id="surprise">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 4-3m6-7c1-1 2-2 4-2h2m-3-3 3 3-3 3"
+              /></svg
+            ><span></span>
+          </button>
+          <button type="button" class="action" id="alcohol-free" aria-pressed="false">
+            <span></span>
+          </button>
+          <button type="button" class="action" id="favorites" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21 3.8 13C-2 6 7 0 12 6c5-6 14 0 8.2 7Z" /></svg
+            ><span></span>
+          </button>
+        </div>
         <details>
           <summary></summary>
           <fieldset id="bases"></fieldset>
@@ -209,7 +226,7 @@
           <fieldset id="categories"></fieldset>
         </details>
         <output></output>
-        <button type="button"></button>
+        <button id="reset-filters" type="button"></button>
       </search>
       <p role="status"></p>
       <noscript>
@@ -217,6 +234,9 @@
         <p lang="en">Enable JavaScript to view the recipes.</p>
       </noscript>
       <div id="catalogue"></div>
+      <a href="#top" id="float-top" class="action" hidden
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16" /></svg
+      ></a>
       <div id="catalogue-notes">
         <a href="#top">Wróć na górę</a>
       </div>

@@ -21,7 +21,9 @@ the language selector. At 64rem and below, search occupies a full row. The
 brand follows the language buttons and moves to its own centered row at
 38rem and below. Keyboard focus follows the visible order. The bar stays at the top
 unless it would occupy half the viewport or more. In the stacked layout
-it hides on downward scroll and returns on upward scroll or keyboard focus.
+only the search field stays visible on downward scroll. The full bar returns
+on upward scroll or keyboard focus. After scrolling one screen down, use the
+floating arrow to return to the top. It hides near the end of the catalogue.
 
 Both brand links return to the top of the catalogue, including from the guide.
 Check that search, language and age confirmation survive either link. A real
@@ -42,7 +44,7 @@ Check the footer notice in landscape. Its heading and arrow should stay
 light against the dark background when collapsed and expanded.
 Expand **Terms of use and browser storage** on the age gate or in the footer.
 The same notice explains how to clear the cookie and local data. The language,
-basket, party details and shopping checklist can persist independently of
+favorites, basket, party details and shopping checklist can persist independently of
 **Remember me**. Downloaded JSON files remain separate from browser storage.
 
 The back-to-top link sits below the recipes. The dark footer
@@ -94,6 +96,14 @@ recipe number as a stable key across translations.
 Switching languages retains selections and reruns the query against the
 translated text. **Reset filters** clears all controls and returns focus
 to search. Expanded rows stay open.
+
+Choose **Alcohol-free** to replace the base selection with alcohol-free recipes.
+**Surprise me** opens a random match and avoids an immediate repeat when
+possible. Check that it is disabled with no matches. Save an expanded recipe
+with its heart, then select the heart beside the filters to see favorites.
+Reload and switch languages to verify that saved recipe IDs persist. Resetting
+filters keeps favorites. With browser storage blocked, changes last only for
+the current page.
 
 On narrow screens the result count or no-match message and reset control sit
 above the filter groups. Try an unmatched query, then clear it. Block the

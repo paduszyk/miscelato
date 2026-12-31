@@ -3,6 +3,12 @@
 /** Interface labels and default recipe notes keyed by language code. */
 export const labels = {
   pl: {
+    surprise: "Losuj",
+    favorites: "Ulubione",
+    saveFavorite: "Zapisz w ulubionych",
+    removeFavorite: "Usuń z ulubionych",
+    emptyFavorites: "Otwórz przepis i dodaj go do ulubionych za pomocą serca.",
+    temporary: "Ulubione są dostępne tylko do zamknięcia strony.",
     ageTitle: "Potwierdzenie wieku",
     ageMessage:
       "Ta karta zawiera przepisy na napoje alkoholowe. Potwierdź, że masz co najmniej 18 lat, aby przejść dalej.",
@@ -14,7 +20,7 @@ export const labels = {
     cookieInfo:
       "Karta jest przeznaczona dla osób, które ukończyły 18 lat. Jeśli zaznaczysz „Zapamiętaj mnie”, przez 180 dni plik cookie będzie przechowywać wyłącznie potwierdzenie wieku. Bez tej opcji lub po usunięciu pliku ponownie zapytamy o wiek przy następnej wizycie.",
     storageInfo:
-      "Niezależnie od tej opcji przeglądarka może zapisać lokalnie wybrany język, zawartość koszyka, nazwy imprez, imiona, zamówienia gości i postępy na liście zakupów. Dane te mogą być widoczne dla innych osób korzystających z tego samego profilu przeglądarki.",
+      "Niezależnie od tej opcji przeglądarka może zapisać lokalnie wybrany język, ulubione przepisy, zawartość koszyka, nazwy imprez, imiona, zamówienia gości i postępy na liście zakupów. Dane te mogą być widoczne dla innych osób korzystających z tego samego profilu przeglądarki.",
     clearDataInfo:
       "Aby usunąć zapisane dane i plik cookie, wyczyść dane tej witryny w ustawieniach przeglądarki. Pobrane pliki JSON mogą zawierać imiona i zamówienia. Usuń je osobno.",
     suggest: "Zaproponuj koktajl",
@@ -57,6 +63,12 @@ export const labels = {
     top: "Wróć na górę",
   },
   en: {
+    surprise: "Surprise me",
+    favorites: "Favorites",
+    saveFavorite: "Save to favorites",
+    removeFavorite: "Remove from favorites",
+    emptyFavorites: "Save a recipe using the heart in its details.",
+    temporary: "Favorites are only available on this page until you leave.",
     ageTitle: "Age confirmation",
     ageMessage:
       "This menu contains alcoholic drink recipes. Confirm that you are at least 18 to continue.",
@@ -68,7 +80,7 @@ export const labels = {
     cookieInfo:
       "This menu is for adults aged 18 and over. If you select “Remember me”, a cookie stores only your age confirmation for 180 days. If you leave it unchecked or delete the cookie, we’ll ask again on your next visit.",
     storageInfo:
-      "Regardless of that choice, this browser can save your language, basket, party details, guest orders and shopping checklist progress locally. This includes any names you enter or import. Anyone using the same browser profile may see these details.",
+      "Regardless of that choice, this browser can save your language, favorites, basket, party details, guest orders and shopping checklist progress locally. This includes any names you enter or import. Anyone using the same browser profile may see these details.",
     clearDataInfo:
       "To remove the saved data and cookie, clear this site’s data in your browser settings. Downloaded JSON files may contain names and orders. Delete those files separately.",
     suggest: "Suggest a cocktail",
@@ -110,6 +122,12 @@ export const labels = {
     top: "Back to top",
   },
   it: {
+    surprise: "Sorprendimi",
+    favorites: "Preferiti",
+    saveFavorite: "Aggiungi ai preferiti",
+    removeFavorite: "Rimuovi dai preferiti",
+    emptyFavorites: "Apri una ricetta e tocca il cuore per salvarla.",
+    temporary: "I preferiti sono disponibili solo finché la pagina resta aperta.",
     ageTitle: "Conferma dell’età",
     ageMessage:
       "Questa carta contiene ricette di bevande alcoliche. Conferma di avere almeno 18 anni per continuare.",
@@ -121,7 +139,7 @@ export const labels = {
     cookieInfo:
       "La carta è riservata a chi ha almeno 18 anni. Se selezioni “Ricordami”, un cookie conserva solo la conferma della tua età per 180 giorni. Se lasci la casella vuota o elimini il cookie, ti chiederemo di nuovo conferma alla prossima visita.",
     storageInfo:
-      "Indipendentemente da questa scelta, il browser può salvare in locale la lingua, il contenuto del carrello, i nomi delle feste, il tuo nome, i nomi e le ordinazioni degli ospiti e le voci spuntate sulla lista della spesa. Chi usa lo stesso profilo del browser potrebbe vedere questi dati.",
+      "Indipendentemente da questa scelta, il browser può salvare in locale la lingua, i preferiti, il contenuto del carrello, i nomi delle feste, il tuo nome, i nomi e le ordinazioni degli ospiti e le voci spuntate sulla lista della spesa. Chi usa lo stesso profilo del browser potrebbe vedere questi dati.",
     clearDataInfo:
       "Per eliminare i dati salvati e il cookie, cancella i dati di questo sito nelle impostazioni del browser. I file JSON scaricati possono contenere nomi e ordinazioni. Eliminali separatamente.",
     suggest: "Proponi un cocktail",
