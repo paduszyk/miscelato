@@ -102,8 +102,10 @@
           stroke-linecap="round"
           aria-hidden="true"
         >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1" />
+          <g id="help-symbol">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1" />
+          </g>
         </svg>
         <span></span>
       </a>
@@ -323,10 +325,6 @@
           <p class="footer-name">Miscelato</p>
         </a>
       </div>
-      <p class="footer-help">
-        <a href="./manual.html" target="_blank" rel="noopener">Centrum pomocy</a>
-        <span>Sprawdź, jak znaleźć drink, przygotować go i zaplanować zakupy.</span>
-      </p>
       <div class="footer-details">
         <small>© 2026 Kamil Paduszyński</small>
         <div class="footer-actions">
@@ -363,6 +361,10 @@
               <path id="manual-book" d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14" />
             </svg>
             <span>Instrukcja listy zakupów</span>
+          </a>
+          <a class="footer-help" href="./manual.html" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#help-symbol" /></svg>
+            <span>Centrum pomocy</span>
           </a>
         </div>
         <div class="repository">

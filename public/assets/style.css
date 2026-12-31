@@ -552,26 +552,6 @@ footer {
   padding: 1.25rem 0;
 }
 
-.footer-help {
-  grid-column: 1 / -1;
-  margin-top: 0.5rem;
-  text-align: center;
-  text-wrap: balance;
-  line-height: 1.5;
-}
-
-.footer-help a {
-  display: inline-block;
-  padding: 0.625rem 0.5rem;
-  text-underline-offset: 0.2em;
-}
-
-.footer-help span {
-  display: inline-block;
-  color: #d6c3bd;
-  font-size: 0.9375rem;
-}
-
 .footer-details {
   display: flex;
   align-items: center;
@@ -591,6 +571,8 @@ footer {
 
 .footer-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 1rem;
 }
@@ -675,7 +657,7 @@ footer {
   .footer-actions {
     display: grid;
     grid-column: 1 / -1;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: stretch;
     gap: 0.25rem;
     text-align: center;
@@ -711,7 +693,15 @@ footer {
   }
 }
 
-@media (max-width: 30rem) {
+@media (max-width: 34rem) {
+  .footer-actions .footer-help {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 2rem;
+  }
+
   .footer-actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

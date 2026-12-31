@@ -74,12 +74,12 @@ test("local preview serves the catalogue under its project path", async t => {
     html,
     /<dialog id="basket-panel"[^>]*>[^]*?class="manual-link"[^>]*>\s*<svg[^>]*>\s*<use href="#manual-book"/,
   );
-  assert.match(
-    footer,
-    /<p class="footer-help">\s*<a href="\.\/manual\.html" target="_blank" rel="noopener">[^<]+<\/a>\s*<span>[^<]+<\/span>/,
-  );
   const actions = footer.match(/<div class="footer-actions">(.*?)<\/div>/s)[1];
-  assert.equal(actions.match(/<a\s/g).length, 4);
+  assert.equal(actions.match(/<a\s/g).length, 5);
+  assert.match(
+    actions,
+    /class="footer-help" href="\.\/manual\.html" target="_blank" rel="noopener">\s*<svg[^>]*>\s*<use href="#help-symbol"/,
+  );
   assert.match(actions, /class="manual-link" href="\.\/manual\.html"[^>]*>\s*<svg/);
   assert.doesNotMatch(footer, /id="contribute"/);
   assert.deepEqual(

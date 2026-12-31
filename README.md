@@ -31,7 +31,7 @@ Close it to end preparation and discard progress.
 
 ## Plan servings
 
-Select **Help** (?) in the navigation or **Help Center** in the footer to open the [Help Center](public/manual.html) in a new tab.
+Select **Help** (?) in the navigation or the **Help Center** (?) icon in the footer to open the [Help Center](public/manual.html) in a new tab.
 Search headings and instructions in the selected language or choose a topic from the contents.
 Press Enter to open the first match. Switching languages keeps the selected topic.
 You can share a topic by copying its address after selecting it.
