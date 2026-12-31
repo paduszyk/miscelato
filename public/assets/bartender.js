@@ -2,11 +2,15 @@ import { recipeName } from "./catalogue.js";
 
 import ingredients from "../data/ingredients.json" with { type: "json" };
 
-const liquids = new Set(
-  Object.values(ingredients)
-    .filter(item => item.unit === "ml")
-    .flatMap(item => [item.en, item.pl, item.it].flat()),
+const units = new Map(
+  Object.values(ingredients).flatMap(item =>
+    [item.en, item.pl, item.it].flat().map(name => [name, item.unit]),
+  ),
 );
+
+function pieces(language, quantity) {
+  return { en: quantity <= 1 ? "pc" : "pcs", pl: "szt.", it: "pz." }[language];
+}
 
 const copy = {
   en: [
@@ -45,19 +49,26 @@ const copy = {
 };
 
 // Count sixths so halves and thirds stay exact across batches.
-export function measures(source, count) {
+export function measures(source, count, language = "en") {
   return source.split(/ · |, /).map(line => {
     const match = line.match(/^(\d*[½⅓⅔]|\d+|half|pół|mezzo)( ml| fl oz)? (.+)$/);
-    if (!match) return [count > 1 && line.includes(" 1 ") ? count + "×" : "", line];
+    if (!match) {
+      if (units.get(line) === "piece" && line.includes(" 1 "))
+        return [count + " " + pieces(language, count), line.replace(" 1 ", " ")];
+      return ["", line];
+    }
     const [, amount, unit, name] = match;
     const fraction = { "½": 3, "⅓": 2, "⅔": 4 };
     const total =
       count *
       ((parseInt(amount) || 0) * 6 + (fraction[amount.at(-1)] ?? (/^[a-z]/.test(amount) ? 3 : 0)));
+    const kind = units.get(line) ?? units.get(name);
+    let suffix = unit ?? "";
+    if (!unit && kind === "ml") suffix = " ml";
+    if (!unit && ["piece", "leaf", "slice"].includes(kind))
+      suffix = " " + pieces(language, total / 6);
     return [
-      (Math.floor(total / 6) || "") +
-        ["", "⅙", "⅓", "½", "⅔", "⅚"][total % 6] +
-        (unit ?? (liquids.has(name) ? " ml" : "")),
+      (Math.floor(total / 6) || "") + ["", "⅙", "⅓", "½", "⅔", "⅚"][total % 6] + suffix,
       name,
     ];
   });
@@ -68,7 +79,7 @@ export function bartenderButton(recipe, text, language) {
   const button = document.createElement("button");
   button.className = "pour-open";
   button.textContent = words[0];
-  button.onclick = () => openBar(recipe, text, words);
+  button.onclick = () => openBar(recipe, text, words, language);
   return button;
 }
 
@@ -76,6 +87,7 @@ function openBar(
   recipe,
   text,
   [title, servings, shake, start, pause, reset, done, awake, unavailable],
+  language,
 ) {
   const dialog = document.createElement("dialog");
   dialog.className = "pour";
@@ -112,7 +124,7 @@ function openBar(
   function render() {
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", i + 1 === count));
     list.replaceChildren();
-    for (const [amount, name] of measures(recipe.ingredients, count)) {
+    for (const [amount, name] of measures(recipe.ingredients, count, language)) {
       const row = add("label", "", list);
       add("input", "", row).type = "checkbox";
       add("b", amount, row);
@@ -120,7 +132,6 @@ function openBar(
     }
   }
   render();
-  add("small", (recipe.portion ?? text.portion).split(" · ").slice(1).join(" · "));
   add("h3", text.method);
   add("p", recipe.method);
   if (recipe.garnish) {
@@ -148,7 +159,10 @@ function openBar(
     return button;
   }
   const playPath = "M6 3l14 9-14 9Z";
+  // Even-odd fill cuts the pause bars out of the shaker body.
+  const shakerPath = "M9 1h6v3H9z M8 5h8l3 4H5z M5 10h14l-2 13H7z M9 13h2v7H9z M13 13h2v7h-2z";
   const toggle = iconButton(start, playPath);
+  toggle.querySelector("path").setAttribute("fill-rule", "evenodd");
   const clear = iconButton(reset, "M3 4v6h6 M3 10a9 9 0 1 1 2 8");
   let audio;
   function chime() {
@@ -168,9 +182,7 @@ function openBar(
     clock.textContent = shake + " · " + Math.ceil(remaining / 1000) + " s";
     toggle.setAttribute("aria-label", interval ? pause : start);
     toggle.classList.toggle("running", Boolean(interval));
-    toggle
-      .querySelector("path")
-      .setAttribute("d", interval ? "M5 4h5v16H5z M14 4h5v16h-5z" : playPath);
+    toggle.querySelector("path").setAttribute("d", interval ? shakerPath : playPath);
   }
   function stop() {
     clearInterval(interval);

@@ -18,14 +18,21 @@ test("handle comma lists and localized halves", () => {
     ]);
 });
 test("show implicit liquid units and preserve counted ingredients", () => {
-  for (const [liquid, fruit] of [
-    ["lemon juice", "grapes"],
-    ["cytryna", "winogron"],
-    ["succo di limone", "acini d’uva"],
+  for (const [language, liquid, fruit, unit] of [
+    ["en", "lemon juice", "grapes", "pcs"],
+    ["pl", "cytryna", "winogron", "szt."],
+    ["it", "succo di limone", "acini d’uva", "pz."],
   ]) {
-    assert.deepEqual(measures(`20 ${liquid} · 5 ${fruit}`, 2), [
+    assert.deepEqual(measures(`20 ${liquid} · 5 ${fruit}`, 2, language), [
       ["40 ml", liquid],
-      ["10", fruit],
+      ["10 " + unit, fruit],
     ]);
   }
+});
+test("distinguish single pieces, leaves and unmeasured items", () => {
+  assert.deepEqual(measures("pulp of 1 passion fruit · 8 fresh mint leaves · crushed ice", 1), [
+    ["1 pc", "pulp of passion fruit"],
+    ["8 pcs", "fresh mint leaves"],
+    ["", "crushed ice"],
+  ]);
 });

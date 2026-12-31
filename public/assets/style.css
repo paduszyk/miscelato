@@ -2260,3 +2260,18 @@ button.pour-open,
     }
   }
 }
+.pour header + div {
+  margin-top: 20px;
+}
+.pour button[aria-pressed] {
+  padding: 0 4px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.pour .shake button:first-of-type {
+  padding: 0 8px;
+}
+.pour .shake .running svg {
+  width: 30px;
+  height: 30px;
+}
