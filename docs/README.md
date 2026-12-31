@@ -99,6 +99,9 @@ recipe request and check that the catalogue itself shows the retry button.
 
 On narrow screens, the **Filters** heading is centered above the collapsed
 filter groups. Above 56rem, the groups start open in a left sidebar.
+Crossing this breakpoint restores the corresponding layout without clearing
+selections. Resize from desktop to phone and check that the shortcut takes
+no space until focused with Tab from the search field.
 
 Use a group heading to toggle its options. Click an option or focus it
 and press Space to toggle it. Selected options have bold text on a burgundy
