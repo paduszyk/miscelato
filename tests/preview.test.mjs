@@ -65,6 +65,13 @@ test("local preview serves the catalogue under its project path", async t => {
   assert.match(footer, /<small>© 2026 Kamil Paduszyński<\/small>/);
   assert.equal(footer.match(/class="repository"/g).length, 1);
   assert.doesNotMatch(footer, /recipe-total|artwork-credit/);
+  assert.match(
+    html,
+    /<dialog id="basket-panel"[^>]*>[^]*?class="manual-link"[^>]*>\s*<svg[^>]*>\s*<use href="#manual-book"/,
+  );
+  const actions = footer.match(/<div class="footer-actions">(.*?)<\/div>/s)[1];
+  assert.equal(actions.match(/<a\s/g).length, 4);
+  assert.match(actions, /class="manual-link" href="\.\/manual\.html"[^>]*>\s*<svg/);
   assert.doesNotMatch(footer, /id="contribute"/);
   assert.deepEqual(
     Array.from(
@@ -83,8 +90,14 @@ test("local preview serves the catalogue under its project path", async t => {
     footer,
     /<a href="https:\/\/github\.com\/paduszyk\/miscelato">\s*<svg[^>]*aria-hidden="true".*?<\/svg>\s*paduszyk\/miscelato\s*<\/a>\s*<!-- deployed-commit -->/s,
   );
+  assert.match(html, /id="quiz-toggle"\s+aria-haspopup="dialog"\s+aria-controls="quiz"/);
+  assert.match(
+    html,
+    /<dialog id="quiz" aria-labelledby="quiz-title"[^>]*>\s*<form method="dialog">/,
+  );
   const css = await (await fetch(page.url + "assets/style.css")).text();
-  assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*8rem;/);
+  assert.match(css, /\.choices\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*6\.75rem;/);
   assert.match(
     css,
     /@container \(width < 27rem\)\s*\{\s*#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*7\.375rem;/,
@@ -116,7 +129,10 @@ test("local preview serves the catalogue under its project path", async t => {
   for (const [file, type] of [
     ["assets/favicon.svg", "image/svg+xml"],
     ["assets/app.js", "text/javascript"],
+    ["manual.html", "text/html"],
+    ["assets/manual.js", "text/javascript"],
     ["assets/quiz.js", "text/javascript"],
+    ["assets/restart.svg", "image/svg+xml"],
     ["data/quiz.pl.json", "application/json"],
     ["data/quiz.en.json", "application/json"],
     ["data/quiz.it.json", "application/json"],

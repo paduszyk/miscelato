@@ -22,9 +22,14 @@ language without losing your place.
 
 ## Plan servings
 
+Select the open-book icon in the basket or footer to open the **Shopping list guide** in a new tab.
+
 Use **−** and **+** beside each cocktail to adjust servings directly in the
-menu. Zero removes the drink. The basket icon shows total servings.
-Select it to review your order. Selections stay in this browser when local
+menu. Each drink allows up to 99 servings per person. Zero removes the drink.
+The basket icon shows total servings. Select it to review your order.
+Imports above the per-drink limit are
+rejected. For older saved counts above 99, the first minus press sets the count to 99.
+Selections stay in this browser when local
 storage is available.
 
 In the basket, enter your name under **My drinks** and choose **Export JSON**

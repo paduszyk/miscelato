@@ -62,6 +62,9 @@ test("cookie explanations quote the remember me option title", () => {
     ["it", "Ricordami"],
   ]) {
     assert.equal(labels[language].ageRemember, title);
+    assert.match(labels[language].cookieInfo, /180/);
+    assert.ok(labels[language].storageInfo.trim());
+    assert.match(labels[language].clearDataInfo, /JSON/);
     assert.ok(
       labels[language].cookieInfo.includes(language === "pl" ? `„${title}”` : `“${title}”`),
     );
@@ -69,11 +72,12 @@ test("cookie explanations quote the remember me option title", () => {
 });
 
 test("each footer warning caption has two nonempty lines", () => {
-  assert.equal(labels.en.adultsOnly, "Under 18?\nDon’t drink");
-  assert.equal(labels.en.drivingWarning, "Driving?\nDon’t drink");
+  assert.equal(labels.pl.pregnancyWarning, "Jesteś w ciąży?\nNie pij!");
+  assert.equal(labels.en.adultsOnly, "Under 18?\nDon’t drink!");
+  assert.equal(labels.en.drivingWarning, "Driving?\nDon’t drink!");
   for (const text of Object.values(labels)) {
     for (const caption of [text.adultsOnly, text.pregnancyWarning, text.drivingWarning]) {
-      assert.match(caption, /^.+\n.+$/);
+      assert.match(caption, /^.+\n.+!$/);
     }
   }
 });

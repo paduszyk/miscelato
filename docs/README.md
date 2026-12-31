@@ -19,7 +19,9 @@ On wide screens, the navigation bar shows the brand, search field, menu and
 language selector in that order. The menu sits halfway between search and
 the language selector. At 64rem and below, the menu and language buttons
 share the first row, followed by the centered brand and full-width search
-field. Keyboard focus follows the visible order.
+field. Keyboard focus follows the visible order. The bar stays at the top
+unless it would occupy half the viewport or more. In the stacked layout
+it hides on downward scroll and returns on upward scroll or keyboard focus.
 
 The logo and name in the navigation bar link to the homepage. Following the
 link reloads the page, so the age gate returns unless the visitor chose to be
@@ -30,28 +32,32 @@ the cocktail glass logo.
 
 Before opening the catalogue, visitors confirm that they are at least 18.
 Visitors who check **Remember me** (unchecked by default) get the
-confirmation saved in the `miscelato.ageConfirmed` cookie for six months
+confirmation saved in the `miscelato.ageConfirmed` cookie for 180 days
 (`Path=/`, `SameSite=Lax`). It is used only to remember the confirmation and is
 not used for tracking. Without it, no cookie is saved and the gate returns on
 the next page load. The age gate offers **Polski**, **English** and
 **Italiano** buttons before visitors continue. Visitors who decline remain
 on the gate.
-Expand **About cookies** on the age gate to see what the cookie saves, how
-long it lasts and how to remove it in browser settings. The footer always
-shows the same text, dimmed, below the pictograms and repository link.
+Check the footer notice in landscape. Its heading and arrow should stay
+light against the dark background when collapsed and expanded.
+Expand **Terms of use and browser storage** on the age gate or in the footer.
+The same notice explains how to clear the cookie and local data. The language,
+basket, party details and shopping checklist can persist independently of
+**Remember me**. Downloaded JSON files remain separate from browser storage.
 
 The back-to-top link sits below the recipes. The dark footer
 places the warning pictograms on the left and the branding on the right.
-The desktop row below contains copyright, three feedback links and the GitHub
+The desktop row below contains copyright, three feedback links, the shopping list guide and the GitHub
 panel. “Suggest a cocktail”, “Report a bug” and “Request a feature” each open
 their matching GitHub issue template. At 44rem and below, the centered pictograms
-and branding stack above three equal-width links, each with its icon centered
-above its label.
+and branding stack above four equal-width links, each with its icon centered
+above its label. At 30rem and below, the four links form a two-by-two grid.
 A horizontal rule separates these links from the mobile bottom row, with
 copyright on the left and GitHub on the right.
 The glass and Miscelato name form one homepage link at every screen width.
 The logo height matches the site name’s font size.
-Each pictogram has a two-line localized caption on its right.
+Each pictogram has a localized caption on its right. At 27rem and below,
+the pictograms sit above their captions in three equal columns.
 Screen readers announce a shared warning against
 drinking under 18, during pregnancy or before driving. The GitHub logo and
 [paduszyk/miscelato](https://github.com/paduszyk/miscelato) link to the repository.
@@ -97,13 +103,22 @@ to close it and return focus to its heading. Closed groups list your active
 choices. When there are results, press Tab from search and then Enter to
 skip the filters and focus the first matching recipe.
 
+With no drinks selected, open the basket. Check that the smaller hint shows
+the same rounded square plus as the catalogue. Add a drink and confirm that
+the total replaces the hint. Remove the last serving to restore the hint.
+
+On a phone, open Enzoni and rotate to landscape and back. Check that the
+recipe labels and instructions stay smaller than the drink title and that
+pinch zoom still works. In both orientations, filter group headings should
+be slightly smaller than drink section headings.
+
 Select a recipe row or focus it and press Enter or Space to show quantities,
 method, garnish when supplied, serving guidance and any variant note.
 Names appear without asterisks. Only the expanded recipe says that it is
 a twist on a classic, in a highlighted note that stands apart from the
 serving guidance.
 Select the row again to collapse it. The name returns to its original color
-even if the pointer stays over it. The Close button or Escape inside the
+even if the pointer stays over it. Pressing Escape inside the
 recipe returns focus to its summary.
 
 ## Content
@@ -249,7 +264,8 @@ but have no close match among the twelve flavor options.
 
 ### Quiz content
 
-Open **Quiz** in the catalogue navigation bar. Choose one answer to advance, or use
+Open **Quiz** in the catalogue navigation bar. The dialog shows four answers
+in a two-by-two grid. Choose one answer to advance, or use
 **Previous question** to change your last choice. Tab moves between
 buttons and Enter or Space selects an answer.
 Answer hover styling is shown only on devices that support hover; keyboard
@@ -257,13 +273,13 @@ focus remains visible on all devices.
 Each attempt draws 12 distinct questions from a pool of 20. The quiz shuffles
 each question’s four answers independently. Going back, closing the quiz
 or switching languages preserves both orders and your progress.
-Reloading or choosing **Try again** starts a fresh draw.
+Choose **Reset quiz** during a round or **Try again** after the result to
+start a fresh draw. Both buttons have a circular arrow. Reloading also starts a new round.
 After question twelve, a loading indicator appears briefly before the result
 shows your cocktail and its watercolor.
 Choose **View recipe** to read the full recipe inside the quiz, even if
 your filters exclude it. Escape closes the recipe first, then the quiz.
-**Back to menu** returns focus to search with your query and selections
-intact. Choose **Try again** to start over.
+The close button returns focus to **Quiz** with your search and selections intact.
 
 The [Polish](../public/data/quiz.pl.json) and [English](../public/data/quiz.en.json)
 files contain twenty questions each. The title, recipe and retry button labels,
@@ -434,16 +450,23 @@ Personal recipes remain deferred.
 Use the [local preview](#local-preview) at narrow and wide widths. Start
 with a fresh page in Polish and no filters.
 
+In each language, scroll down several sections and back up. Check the
+navigation behavior described above, then use Shift+Tab to reach the bar
+from the first control below it. Verify the focused item is visible.
+Activate the back-to-top link with Enter and confirm the page returns to
+the beginning. Return to Polish for the following checks.
+
 1. Search for `Enzoni`. Confirm that four recipes match. Open the quiz and
    choose the first answer to reach question 2. Check that the progress bar
    advances from 1/12 to 2/12 alongside the question count.
-2. Open **Przewodnik**, select **Akcesoria barmańskie** and switch to
+2. Close the quiz. Open **Przewodnik**, select **Akcesoria barmańskie** and switch to
    **English**. Confirm that **Bar tools** remains selected.
-3. Press Escape. Check that the quiz is on question 2 and the search still
-   shows `Enzoni` with four matches.
+3. Press Escape. Check that the search still shows `Enzoni` with four matches.
+   Reopen the quiz, verify question 2 is shown and close it again.
 4. Reopen **Bar guide**, check that **Bar tools** is selected and switch
-   to **Polish**. Return to the menu and check the same question and search.
+   to **Polish**. Return to the menu and reopen the quiz.
 5. Check that the bar still shows 2/12. Go back one question and confirm
-   it returns to 1/12. Finish the quiz and check that the bar fills on
+   it returns to 1/12. Answer again, then reset and verify 1/12. Finish
+   the quiz and check that the bar fills on
    question 12, gives way to a loading indicator before the result and resets
    to 1/12 on retry.

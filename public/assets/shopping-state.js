@@ -17,7 +17,10 @@ export function createList(name = "") {
   return { ...createRecord("miscelato-shopping-list", name), drinks: [] };
 }
 
+export const maxServings = 99;
+
 export function setServings(list, recipeId, servings) {
+  if (servings > maxServings) throw new RangeError("Too many servings");
   const index = list.drinks.findIndex(drink => drink.recipeId === recipeId);
   const drinks = list.drinks.slice();
   if (servings === 0) {
