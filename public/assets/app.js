@@ -636,9 +636,6 @@ const sidebar = window.matchMedia("(width > 56rem)");
 const panels = search.querySelectorAll("details");
 function arrangeFilters() {
   const focused = document.activeElement;
-  if (sidebar.matches) searchBar.append(skipFilters);
-  else search.prepend(skipFilters);
-  if (focused === skipFilters) skipFilters.focus({ preventScroll: true });
   for (const panel of panels) {
     if (!sidebar.matches && panel.contains(focused)) panel.querySelector("summary").focus();
     panel.open = sidebar.matches;
