@@ -2000,6 +2000,11 @@ nav button[aria-controls]:hover {
   z-index: 1;
   max-height: 75dvh;
   overflow: auto;
+  scrollbar-width: none;
+}
+
+#contents::-webkit-scrollbar {
+  display: none;
 }
 
 #contents summary {

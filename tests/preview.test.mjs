@@ -196,6 +196,7 @@ test("help topics have stable, unique links across languages", () => {
       "changes",
       "shopping",
       "restore",
+      "start-over",
     ]);
   }
 });
