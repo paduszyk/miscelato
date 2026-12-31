@@ -20,6 +20,7 @@ test("recipe serving controls use the same positions when expanded", () => {
   assert.match(css, /details\s*\{[^}]*grid-area: 1 \/ 1 \/ 3;\s*grid-template-rows: subgrid;/);
   assert.match(css, /#catalogue \.servings\s*\{\s*grid-area: 1 \/ 1;\s*place-self: center end;/);
   assert.doesNotMatch(css, /details\[open\]\s*\+\s*\.servings/);
+  assert.match(css, /#catalogue \.favorite\s*\{\s*grid-area: 1 \/ 1;\s*place-self: center end;/);
 });
 
 test("local preview serves the catalogue under its project path", async t => {
@@ -97,11 +98,9 @@ test("local preview serves the catalogue under its project path", async t => {
   );
   const css = await (await fetch(page.url + "assets/style.css")).text();
   assert.match(css, /\.choices\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
-  assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*6\.75rem;/);
-  assert.match(
-    css,
-    /@container \(width < 27rem\)\s*\{\s*#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*7\.375rem;/,
-  );
+  assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*9\.5rem;/);
+  assert.doesNotMatch(css, /#catalogue \.servings[^{}]*:disabled[^{}]*\{[^}]*display: none/);
+  assert.doesNotMatch(css, /#catalogue li:has\(\.servings button:first-child:disabled\) summary/);
   assert.match(
     css,
     /:where\(#catalogue\) h3 > span:last-child\s*\{\s*min-width:\s*0;\s*padding-inline-end:\s*0\.5rem;/,
@@ -162,4 +161,10 @@ test("local preview serves the catalogue under its project path", async t => {
     assert.equal((await fetch(origin + path)).status, 404, path);
   }
   assert.equal((await fetch(page.url, { method: "POST" })).status, 405);
+});
+
+test("return links limit hover feedback to hover-capable pointers", () => {
+  const css = readFileSync(new URL("../public/assets/style.css", import.meta.url), "utf8");
+  assert.match(css, /@media \(hover: hover\)\s*\{\s*#catalogue-notes a:hover,\s*#float-top:hover/);
+  assert.doesNotMatch(css, /#catalogue-notes a:is\(:hover|#float-top:not\(\[hidden\]\)/);
 });

@@ -21,7 +21,11 @@ the language selector. At 64rem and below, search occupies a full row. The
 brand follows the language buttons and moves to its own centered row at
 38rem and below. Keyboard focus follows the visible order. The bar stays at the top
 unless it would occupy half the viewport or more. In the stacked layout
-it hides on downward scroll and returns on upward scroll or keyboard focus.
+only the search field stays visible on downward scroll. The full bar returns
+on upward scroll or keyboard focus. After scrolling one screen down, use the
+floating arrow to return to the top. It hides near the end of the catalogue.
+On touchscreens, tap each return link and scroll back. Both should return
+to their light appearance after release. Tab to each link to check its outline.
 
 Both brand links return to the top of the catalogue, including from the guide.
 Check that search, language and age confirmation survive either link. A real
@@ -42,7 +46,7 @@ Check the footer notice in landscape. Its heading and arrow should stay
 light against the dark background when collapsed and expanded.
 Expand **Terms of use and browser storage** on the age gate or in the footer.
 The same notice explains how to clear the cookie and local data. The language,
-basket, party details and shopping checklist can persist independently of
+favorites, basket, party details and shopping checklist can persist independently of
 **Remember me**. Downloaded JSON files remain separate from browser storage.
 
 The back-to-top link sits below the recipes. The dark footer
@@ -68,11 +72,10 @@ the released tag, such as `v1.2.0`, below the repository name; the Vercel previe
 workflow uses an eight-character commit link instead. A branch
 icon appears beside the commit hash. The GitHub logo is centered vertically
 beside both links. Local previews omit this link.
-Menu numbers follow the full catalogue order and stay fixed during filtering.
 Saved orders and filter mappings use stable recipe IDs, so inserting a drink
-does not change existing orders. Pornstar Martini has ID 78 and menu number 68.
+does not change existing orders.
 
-Each entry shows its number, name and taste when supplied. Use the flags to
+Each entry shows its name and, when supplied, its taste. Use the flags to
 change languages. Hover over a flag to see the language name. The current catalogue stays visible while the
 translation loads. Miscelato keeps expanded recipes open by number and
 restores the viewport position of a visible open recipe. It saves your
@@ -94,6 +97,17 @@ recipe number as a stable key across translations.
 Switching languages retains selections and reruns the query against the
 translated text. **Reset filters** clears all controls and returns focus
 to search. Expanded rows stay open.
+
+Choose **Alcohol-free** to replace the base selection with alcohol-free recipes.
+**Surprise me** opens a random match and avoids an immediate repeat when
+possible. Check that it is disabled with no matches. Save a recipe with the heart
+beside its plus button, then select the heart beside the filters to see favorites.
+At every width, the minus and count remain visible at zero. Check that the
+minus is disabled at zero and the controls stay aligned as quantities change. Verify that
+tapping the heart leaves the quantity and disclosure unchanged. Reload and
+switch languages to verify that saved recipe IDs persist. Resetting
+filters keeps favorites. With browser storage blocked, changes last only for
+the current page.
 
 On narrow screens the result count or no-match message and reset control sit
 above the filter groups. Try an unmatched query, then clear it. Block the

@@ -10,6 +10,7 @@ import {
   withFlavorDescriptions,
 } from "./catalogue.js";
 import { labels, preferredLanguage, rememberLanguage, selectionLabel } from "./language.js";
+import { pickRecipe, readFavorites, saveFavorites } from "./discovery.js";
 import { configureBasket } from "./basket.js";
 import { drawQuestions, quizStep, resultWait, roundLength } from "./quiz.js";
 
@@ -41,7 +42,14 @@ const bases = search.querySelector("#bases");
 const categories = search.querySelector("#categories");
 const flavors = search.querySelector("#flavors");
 const count = search.querySelector("output");
-const reset = search.querySelector("button");
+const reset = search.querySelector("#reset-filters");
+const surprise = search.querySelector("#surprise");
+const free = search.querySelector("#alcohol-free");
+const saved = search.querySelector("#favorites");
+const favorites = readFavorites(window);
+const floatTop = menu.querySelector("#float-top");
+let favoritesOnly = false;
+let lastPick;
 const status = menu.querySelector('[role="status"]');
 
 const catalogue = document.querySelector("#catalogue");
@@ -203,6 +211,14 @@ quizDialog.oncancel = event => {
   }
 };
 
+function updateFavorite(button, text) {
+  const active = favorites.has(Number(button.value));
+  button.classList.toggle("saved", active);
+  const action = active ? text.removeFavorite : text.saveFavorite;
+  button.title = action + " · " + button.dataset.name;
+  button.setAttribute("aria-label", button.title);
+}
+
 /** Build a recipe disclosure with its summary and localized details. */
 function renderRecipe(recipe, text) {
   const { number, taste } = recipe;
@@ -210,7 +226,6 @@ function renderRecipe(recipe, text) {
   const summary = document.createElement("summary");
   summary.id = `summary-${number}`;
   const heading = document.createElement("h3");
-  heading.append(element("span", String(recipe.displayNumber).padStart(2, "0")));
   if (recipe.image) heading.append(watercolor(watercolorPath(recipe), recipe.seal));
   const title = element("span", recipeName(recipe));
   if (taste) title.append(element("i", taste));
@@ -392,6 +407,10 @@ function setLanguage(language) {
   document.querySelector("#filters-heading").textContent = text.filters;
   skipFilters.textContent = text.skipFilters;
   reset.textContent = text.reset;
+  floatTop.setAttribute("aria-label", text.top);
+  floatTop.title = text.top;
+  surprise.querySelector("span").textContent = text.surprise;
+  saved.title = text.favorites;
   document.querySelector("#catalogue-notes a").textContent = text.top;
   document.querySelector("#suggest span").textContent = text.suggest;
   document.querySelector("#bug-report span").textContent = text.reportBug;
@@ -459,6 +478,20 @@ function configureFilters(recipes, filters, language) {
   const baseLabel = renderOptions(bases, filters, language);
   const flavorLabel = renderOptions(flavors, filters, language);
   const categoryLabel = renderOptions(categories, filters, language);
+  const alcoholFree = bases.querySelector('[value="alcoholFree"]');
+  free.querySelector("span").textContent = filters.bases.alcoholFree[language];
+  // Follow the serving controls in both tab order and visual order.
+  for (const recipe of recipes) {
+    const favorite = element("button", "");
+    favorite.type = "button";
+    favorite.className = "action favorite";
+    favorite.value = recipe.number;
+    favorite.dataset.name = recipeName(recipe);
+    favorite.append(saved.querySelector("svg").cloneNode(true));
+    updateFavorite(favorite, text);
+    document.getElementById("recipe-" + recipe.number).append(favorite);
+  }
+  let matches;
 
   /** Recompute the matches and refresh the filter labels and controls. */
   function refresh() {
@@ -468,8 +501,12 @@ function configureFilters(recipes, filters, language) {
     categoryLabel.textContent = selectionLabel(filters.categories, activeCategories, language);
     baseLabel.textContent = selectionLabel(filters.bases, activeBases, language);
     flavorLabel.textContent = selectionLabel(filters.flavors, activeFlavors, language);
-    const matches = filterRecipes(
-      recipes,
+    free.setAttribute("aria-pressed", String(alcoholFree.checked && activeBases.size === 1));
+    saved.setAttribute("aria-pressed", String(favoritesOnly));
+    saved.setAttribute("aria-label", text.favorites + " · " + favorites.size);
+    saved.querySelector("span").textContent = favorites.size;
+    matches = filterRecipes(
+      favoritesOnly ? recipes.filter(recipe => favorites.has(recipe.number)) : recipes,
       filters.recipes,
       query.value,
       activeBases,
@@ -477,16 +514,56 @@ function configureFilters(recipes, filters, language) {
       new Set(Array.from(activeCategories, key => filters.categories[key][language])),
     );
     reset.disabled =
-      !query.value && !activeBases.size && !activeFlavors.size && !activeCategories.size;
+      !favoritesOnly &&
+      !query.value &&
+      !activeBases.size &&
+      !activeFlavors.size &&
+      !activeCategories.size;
     updateResults(matches, text);
+    surprise.disabled = !matches.length;
+    if (favoritesOnly && !favorites.size) count.value = text.emptyFavorites;
+    updateFloatingLink();
   }
 
-  query.oninput = refresh;
+  surprise.onclick = () => {
+    const recipe = pickRecipe(matches, lastPick);
+    if (!recipe) return;
+    lastPick = recipe.number;
+    const summary = document.getElementById("summary-" + lastPick);
+    summary.parentElement.open = true;
+    summary.focus({ preventScroll: true });
+    summary.scrollIntoView({ block: "start" });
+  };
+  free.onclick = () => {
+    const enable = free.getAttribute("aria-pressed") !== "true";
+    for (const input of bases.querySelectorAll("input"))
+      input.checked = enable && input === alcoholFree;
+    refresh();
+  };
+  saved.onclick = () => {
+    favoritesOnly = !favoritesOnly;
+    refresh();
+  };
+  catalogue.onclick = event => {
+    const button = event.target.closest(".favorite");
+    if (!button) return;
+    const number = Number(button.value);
+    if (!favorites.delete(number)) favorites.add(number);
+    updateFavorite(button, text);
+    refresh();
+    if (favoritesOnly) saved.focus();
+    if (!saveFavorites(window, favorites)) status.textContent = text.temporary;
+  };
+  query.oninput = () => {
+    refresh();
+    if (stackedNav.matches) window.scrollTo(0, 0);
+  };
   bases.onchange = refresh;
   flavors.onchange = refresh;
   categories.onchange = refresh;
   /** Clear all filters and return focus to search. */
   reset.onclick = () => {
+    favoritesOnly = false;
     query.value = "";
     for (const input of search.querySelectorAll(":checked")) input.checked = false;
     refresh();
@@ -594,9 +671,7 @@ async function loadCatalogue(language) {
           language,
         )
       : originals;
-    // Keep saved order IDs stable when new drinks are inserted into the menu.
-    for (const [index, recipe] of recipes.entries()) {
-      recipe.displayNumber = index + 1;
+    for (const recipe of recipes) {
       recipe.seal = alcoholSeal(
         filters.recipes[recipe.number],
         filters.bases.alcoholFree[language],
@@ -690,14 +765,23 @@ navigation.hidden = false;
 function sizeNavigation() {
   const height = navigation.offsetHeight;
   const pinned = height < window.innerHeight / 2;
+  navigation.style.setProperty("--search-height", searchBar.offsetHeight + "px");
   navigation.classList.toggle("pinned", pinned);
   document.documentElement.style.setProperty("--nav-height", `${pinned ? height : 0}px`);
 }
 new ResizeObserver(sizeNavigation).observe(navigation);
 window.addEventListener("resize", sizeNavigation);
 
+function updateFloatingLink() {
+  floatTop.hidden =
+    window.scrollY < window.innerHeight ||
+    !catalogue.querySelector("section:not([hidden])") ||
+    catalogue.getBoundingClientRect().bottom < window.innerHeight;
+}
+window.addEventListener("resize", updateFloatingLink);
 let lastScroll = 0;
 function updateNavigation() {
+  updateFloatingLink();
   const y = Math.max(0, window.scrollY);
   if (!stackedNav.matches || y <= navigation.offsetHeight) {
     navigation.classList.remove("retracted");
