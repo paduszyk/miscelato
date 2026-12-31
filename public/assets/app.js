@@ -42,7 +42,7 @@ const categories = search.querySelector("#categories");
 const flavors = search.querySelector("#flavors");
 const count = search.querySelector("output");
 const reset = search.querySelector("button");
-const status = document.querySelector('[role="status"]');
+const status = menu.querySelector('[role="status"]');
 
 const catalogue = document.querySelector("#catalogue");
 const quizDialog = document.querySelector("#quiz");
@@ -504,11 +504,11 @@ function updateResults(matches, text) {
   for (const section of catalogue.children) {
     section.hidden = !section.querySelector("li:not([hidden])");
   }
-  count.value = text.count + matches.length;
+  count.value = matches.length ? text.count + matches.length : text.noResults;
   const first = catalogue.querySelector("li:not([hidden]) summary");
   skipFilters.hidden = !first;
   if (first) skipFilters.href = `#${first.id}`;
-  status.textContent = matches.length ? "" : text.noResults;
+  status.textContent = "";
 }
 
 /** Find the first visible recipe, preferring an expanded recipe. */

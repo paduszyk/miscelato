@@ -93,6 +93,10 @@ Switching languages retains selections and reruns the query against the
 translated text. **Reset filters** clears all controls and returns focus
 to search. Expanded rows stay open.
 
+On narrow screens the result count or no-match message and reset control sit
+above the filter groups. Try an unmatched query, then clear it. Block the
+recipe request and check that the catalogue itself shows the retry button.
+
 On narrow screens, the **Filters** heading is centered above the collapsed
 filter groups. Above 56rem, the groups start open in a left sidebar.
 
