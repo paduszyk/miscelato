@@ -1268,7 +1268,8 @@ nav button[aria-controls]:hover {
   text-size-adjust: 100%;
 }
 
-#quiz form {
+#quiz form,
+.pour form {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -1279,7 +1280,8 @@ nav button[aria-controls]:hover {
   border-bottom: 1px solid var(--rule);
 }
 
-#quiz h2 {
+#quiz h2,
+.pour h2 {
   grid-column: 2;
   padding-block: 0.5rem;
 }
@@ -1697,14 +1699,14 @@ nav button[aria-controls]:hover {
 #basket-title {
   flex: 1;
 }
-:is(#quiz, #basket-panel) form button {
+:is(#quiz, #basket-panel, .pour) form button {
   display: grid;
   place-items: center;
   width: 3rem;
   border-radius: 0;
   color: inherit;
 }
-:is(#quiz, #basket-panel) form button:focus-visible {
+:is(#quiz, #basket-panel, .pour) form button:focus-visible {
   outline-offset: -4px;
 }
 
@@ -2106,7 +2108,9 @@ nav button[aria-controls]:hover {
   width: min(36rem, 96vw);
   max-width: 96vw;
   max-height: 96dvh;
-  padding: 0 clamp(12px, 4vw, 26px) 12px;
+  --inset: clamp(12px, 4vw, 26px);
+  padding: 0 var(--inset) 12px;
+  scroll-padding-top: 4rem;
   background: #fcf7ed;
   color: inherit;
   border: 1px solid var(--rule);
@@ -2118,7 +2122,6 @@ nav button[aria-controls]:hover {
 body:has(.pour[open]) {
   overflow: hidden;
 }
-.pour header,
 .pour div,
 .pour label {
   display: flex;
@@ -2126,17 +2129,8 @@ body:has(.pour[open]) {
   gap: 6px;
   min-height: 48px;
 }
-.pour header {
-  padding: 0;
-  border-bottom: 1px solid var(--rule);
-  color: var(--wine);
-}
 .pour strong {
   margin-right: auto;
-}
-.pour h2 {
-  margin: 12px 0;
-  text-align: left;
 }
 .pour h3 {
   margin: 12px 0 4px;
@@ -2204,11 +2198,6 @@ button.pour-open:hover {
   color: white;
   padding: 0 12px;
 }
-.pour header button {
-  margin-left: auto;
-  font-size: 1.6rem;
-  border: none;
-}
 .pour section {
   display: grid;
   grid-template-columns: 24px max-content max-content minmax(0, 1fr);
@@ -2262,8 +2251,16 @@ button.pour-open:hover {
 .pour div {
   flex-wrap: wrap;
 }
-.pour h2 {
-  display: block;
+.pour form {
+  margin-inline: calc(-1 * var(--inset));
+}
+.pour form button {
+  border: none;
+  padding: 0;
+}
+.pour .drink-name {
+  margin: 12px 0;
+  text-align: center;
   font: bold 1.6875rem Georgia;
   text-transform: none;
   letter-spacing: normal;
@@ -2302,9 +2299,6 @@ button.pour-open:hover {
       transform: translate(3px, -2px) rotate(12deg);
     }
   }
-}
-.pour header + div {
-  margin-top: 20px;
 }
 .pour button[aria-pressed] {
   padding: 0 4px;

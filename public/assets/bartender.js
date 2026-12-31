@@ -123,11 +123,13 @@ function openBar(
     parent.append(node);
     return node;
   }
-  const head = add("header");
-  add("h2", recipeName(recipe), head);
-  const close = add("button", "×", head);
-  close.setAttribute("aria-label", text.close);
-  close.onclick = () => dialog.close();
+  const head = document.querySelector("#quiz > form").cloneNode(true);
+  const heading = head.querySelector("h2");
+  heading.removeAttribute("id");
+  heading.textContent = title;
+  head.querySelector("button").setAttribute("aria-label", text.close);
+  dialog.append(head);
+  add("h3", recipeName(recipe)).className = "drink-name";
 
   const controls = add("div");
   add("strong", servings, controls);
