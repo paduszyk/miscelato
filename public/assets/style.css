@@ -961,7 +961,7 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
   }
 
   #catalogue {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
   }
 }
 

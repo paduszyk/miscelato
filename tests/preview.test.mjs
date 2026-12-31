@@ -5,6 +5,11 @@ import test from "node:test";
 import { createPreview } from "../scripts/preview.mjs";
 import guides from "../public/data/guides.en.json" with { type: "json" };
 
+test("the wide catalogue keeps empty columns when filtering to one favorite", () => {
+  const css = readFileSync(new URL("../public/assets/style.css", import.meta.url), "utf8");
+  assert.match(css, /#catalogue\s*\{[^}]*grid-template-columns: repeat\(auto-fill,/);
+});
+
 test("recipe thumbnails keep their compact layout when expanded", () => {
   const css = readFileSync(new URL("../public/assets/style.css", import.meta.url), "utf8");
   assert.doesNotMatch(css, /details\[open\] (?:h3,\s*|\.watercolor\s*\{)/);
