@@ -1,5 +1,13 @@
 import { recipeName } from "./catalogue.js";
 
+import ingredients from "../data/ingredients.json" with { type: "json" };
+
+const liquids = new Set(
+  Object.values(ingredients)
+    .filter(item => item.unit === "ml")
+    .flatMap(item => [item.en, item.pl, item.it].flat()),
+);
+
 const copy = {
   en: [
     "Bartender view",
@@ -41,12 +49,17 @@ export function measures(source, count) {
   return source.split(/ · |, /).map(line => {
     const match = line.match(/^(\d*[½⅓⅔]|\d+|half|pół|mezzo)( ml| fl oz)? (.+)$/);
     if (!match) return [count > 1 && line.includes(" 1 ") ? count + "×" : "", line];
-    const [, amount, unit = "", name] = match;
+    const [, amount, unit, name] = match;
     const fraction = { "½": 3, "⅓": 2, "⅔": 4 };
     const total =
       count *
       ((parseInt(amount) || 0) * 6 + (fraction[amount.at(-1)] ?? (/^[a-z]/.test(amount) ? 3 : 0)));
-    return [(Math.floor(total / 6) || "") + ["", "⅙", "⅓", "½", "⅔", "⅚"][total % 6] + unit, name];
+    return [
+      (Math.floor(total / 6) || "") +
+        ["", "⅙", "⅓", "½", "⅔", "⅚"][total % 6] +
+        (unit ?? (liquids.has(name) ? " ml" : "")),
+      name,
+    ];
   });
 }
 
@@ -75,11 +88,11 @@ function openBar(
     return node;
   }
   const head = add("header");
-  add("strong", title, head);
+  add("h2", recipeName(recipe), head);
   const close = add("button", "×", head);
   close.setAttribute("aria-label", text.close);
   close.onclick = () => dialog.close();
-  add("h2", recipeName(recipe));
+
   const controls = add("div");
   add("strong", servings, controls);
   let count = 1;
@@ -122,11 +135,42 @@ function openBar(
     interval,
     deadline;
   const clock = add("strong", "", timer);
-  const toggle = add("button", start, timer);
-  const clear = add("button", reset, timer);
+  function iconButton(label, path) {
+    const button = add("button", "", timer);
+    button.setAttribute("aria-label", label);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const shape = document.createElementNS(svg.namespaceURI, "path");
+    shape.setAttribute("d", path);
+    svg.append(shape);
+    button.append(svg);
+    return button;
+  }
+  const playPath = "M6 3l14 9-14 9Z";
+  const toggle = iconButton(start, playPath);
+  const clear = iconButton(reset, "M3 4v6h6 M3 10a9 9 0 1 1 2 8");
+  let audio;
+  function chime() {
+    if (!audio || audio.state !== "running") return;
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    const now = audio.currentTime;
+    tone.frequency.value = 880;
+    volume.gain.setValueAtTime(0, now);
+    volume.gain.linearRampToValueAtTime(0.23, now + 0.012);
+    volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+    tone.connect(volume).connect(audio.destination);
+    tone.start(now);
+    tone.stop(now + 0.86);
+  }
   function display() {
     clock.textContent = shake + " · " + Math.ceil(remaining / 1000) + " s";
-    toggle.textContent = interval ? pause : start;
+    toggle.setAttribute("aria-label", interval ? pause : start);
+    toggle.classList.toggle("running", Boolean(interval));
+    toggle
+      .querySelector("path")
+      .setAttribute("d", interval ? "M5 4h5v16H5z M14 4h5v16h-5z" : playPath);
   }
   function stop() {
     clearInterval(interval);
@@ -143,6 +187,7 @@ function openBar(
     if (!remaining) {
       stop();
       status.textContent = done;
+      chime();
     }
     display();
   }
@@ -154,6 +199,13 @@ function openBar(
       stop();
       tick();
       return;
+    }
+    // Unlock audio during the user gesture. The visual alert works without audio.
+    try {
+      audio ??= new AudioContext();
+      audio.resume().catch(() => {});
+    } catch {
+      audio = null;
     }
     deadline = Date.now() + (remaining || duration);
     interval = setInterval(tick, 100);
@@ -204,6 +256,7 @@ function openBar(
   };
   dialog.onclose = () => {
     stop();
+    audio?.close();
     document.removeEventListener("visibilitychange", sync);
     sync();
     dialog.remove();

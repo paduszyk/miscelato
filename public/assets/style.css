@@ -2165,10 +2165,14 @@ button.pour-open,
   padding: 0 12px;
 }
 .pour header button {
+  margin-left: auto;
   font-size: 1.6rem;
   border: none;
 }
 .pour section {
+  display: grid;
+  grid-template-columns: 24px max-content minmax(0, 1fr);
+  column-gap: 12px;
   margin: 12px 0 6px;
 }
 .pour label {
@@ -2176,6 +2180,9 @@ button.pour-open,
   gap: 12px;
 }
 .pour section label {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
   border-bottom: 1px solid var(--rule);
   font-size: 1.2rem;
   min-height: 56px;
@@ -2192,8 +2199,9 @@ button.pour-open,
   font-size: 1.65rem;
   white-space: nowrap;
 }
-.pour b:empty {
-  display: none;
+.pour b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 .pour label:has(:checked) :is(b, section span) {
   text-decoration: line-through;
@@ -2224,4 +2232,31 @@ button.pour-open,
 }
 .pour section span {
   overflow-wrap: anywhere;
+}
+.pour .shake svg {
+  display: block;
+  margin: auto;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+.pour .shake button:last-child svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pour .running svg {
+    animation: shaker 0.32s ease-in-out infinite alternate;
+  }
+  @keyframes shaker {
+    from {
+      transform: translate(-3px, 2px) rotate(-12deg);
+    }
+    to {
+      transform: translate(3px, -2px) rotate(12deg);
+    }
+  }
 }

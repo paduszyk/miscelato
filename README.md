@@ -25,7 +25,8 @@ language without losing your place.
 Open a recipe and choose **Bartender view**. Select 1× to 4× before checking
 off each ingredient. Changing servings resets the checklist and timer without
 changing your basket. Shaken drinks use the first listed time or a 12-second
-default. The view requests a screen wake lock while visible where supported.
+default. The timer chimes when shaking ends if audio is available.
+The view requests a screen wake lock while visible where supported.
 Close it to end preparation and discard progress.
 
 ## Plan servings

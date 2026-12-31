@@ -17,3 +17,15 @@ test("handle comma lists and localized halves", () => {
       ["1", "lime"],
     ]);
 });
+test("show implicit liquid units and preserve counted ingredients", () => {
+  for (const [liquid, fruit] of [
+    ["lemon juice", "grapes"],
+    ["cytryna", "winogron"],
+    ["succo di limone", "acini d’uva"],
+  ]) {
+    assert.deepEqual(measures(`20 ${liquid} · 5 ${fruit}`, 2), [
+      ["40 ml", liquid],
+      ["10", fruit],
+    ]);
+  }
+});
