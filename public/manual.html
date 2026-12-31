@@ -17,13 +17,13 @@
         <a lang="it" href="?lang=it">Italiano</a>
       </div>
     </header>
-    <h1 id="help-title">Centrum pomocy</h1>
-    <div id="help-search" hidden>
-      <input type="search" aria-controls="help-results" />
-      <div role="status"></div>
-      <ul id="help-results"></ul>
-    </div>
     <main>
+      <h1 id="help-title">Centrum pomocy</h1>
+      <div id="help-search" role="search" hidden>
+        <input type="search" aria-controls="help-results" />
+        <div role="status"></div>
+        <ul id="help-results"></ul>
+      </div>
       <details id="contents" hidden>
         <summary></summary>
         <ol></ol>
@@ -89,9 +89,9 @@
         <h3 data-topic="timer">Minutnik i ekran</h3>
         <p>
           Przy drinkach z shakera naciśnij ▶, gdy zaczynasz wstrząsać. Możesz wstrzymać odliczanie,
-          wznowić je lub zacząć od nowa. Minutnik przyjmuje pierwszy czas z przepisu lub domyślnie
-          12 sekund. Na końcu pojawi się komunikat <b>Gotowe</b> i, jeśli dźwięk jest dostępny,
-          usłyszysz sygnał.
+          wznowić je lub zacząć od nowa. Minutnik odlicza pierwszy podany w przepisie czas lub
+          domyślnie 12 sekund. Na końcu pojawi się komunikat <b>Gotowe</b> i, jeśli dźwięk jest
+          dostępny, usłyszysz sygnał.
         </p>
         <p>
           Opcja <b>Nie wygaszaj ekranu</b> jest domyślnie włączona, jeśli przeglądarka na to
@@ -299,8 +299,8 @@
           <b>Done</b> and listen for a chime if sound is available.
         </p>
         <p>
-          <b>Keep screen awake</b> starts on when your browser allows it. Uncheck it to let the
-          screen sleep as usual.
+          <b>Keep screen awake</b> is on by default if your browser supports it. Uncheck it to let
+          the screen sleep as usual.
         </p>
         <h2 data-topic="discovery-help">Quiz and bar guide</h2>
         <h3 data-topic="quiz-help">Get a recommendation</h3>
@@ -393,8 +393,8 @@
         <h2 data-topic="privacy">Privacy and storage</h2>
         <p>
           The menu is for adults aged 18 and over. <b>Remember me</b> saves only your age
-          confirmation in a cookie for 180 days. If you skip it or delete the cookie, you’ll be
-          asked again on your next visit.
+          confirmation in a cookie for 180 days. If you leave it unchecked or delete the cookie,
+          you’ll be asked again on your next visit.
         </p>
         <p>
           Either way, your browser can save your language, favorites, basket, party details, names,

@@ -72,6 +72,17 @@ list.addEventListener("click", event => {
   if (!wide.matches && event.target.closest("a")) contents.open = false;
 });
 
+// Scroll only the contents panel so a deep link keeps the article in place.
+function revealTopic() {
+  const active = list.querySelector("[aria-current]");
+  if (!contents.open || !active) return;
+  const panel = contents.getBoundingClientRect();
+  const link = active.getBoundingClientRect();
+  const top = contents.querySelector("summary").getBoundingClientRect().bottom;
+  if (link.top < top || link.bottom > panel.bottom) contents.scrollTop += link.top - top;
+}
+contents.addEventListener("toggle", revealTopic);
+
 function syncTopic() {
   const topic = document.getElementById(location.hash.slice(1));
   const hash = topic?.hasAttribute("data-topic") ? location.hash : "";
@@ -80,6 +91,7 @@ function syncTopic() {
     if (link.hash === hash) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
+  revealTopic();
 }
 
 window.addEventListener("hashchange", syncTopic);

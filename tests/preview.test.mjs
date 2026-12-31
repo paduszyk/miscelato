@@ -229,3 +229,12 @@ test("contextual help links have localized labels and matching topics", async ()
     }
   }
 });
+
+test("the help title and search landmark are inside the main content", () => {
+  const html = readFileSync(new URL("../public/manual.html", import.meta.url), "utf8");
+  const main = html.split("<main>")[1].split("</main>")[0];
+  assert.match(main, /<h1 id="help-title">/);
+  assert.match(main, /<div id="help-search" role="search" hidden>/);
+  assert.match(main, /aria-controls="help-results"/);
+  assert.match(main, /<ul id="help-results">/);
+});

@@ -1935,6 +1935,7 @@ nav button[aria-controls]:hover {
 }
 
 .manual {
+  overflow-wrap: anywhere;
   max-width: 64rem;
   padding-bottom: 3rem;
   line-height: 1.55;
@@ -1973,6 +1974,7 @@ nav button[aria-controls]:hover {
 }
 
 .manual main {
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   align-items: start;
   gap: 1.5rem;
@@ -1983,8 +1985,13 @@ nav button[aria-controls]:hover {
   counter-reset: step;
 }
 
+.manual h1,
+#help-search {
+  grid-column: 1 / -1;
+}
+
 .manual h1 {
-  margin-block: 1.5rem;
+  margin-top: 1.5rem;
   padding-block: 0.75rem;
   font-size: clamp(2rem, 6vw, 2.75rem);
   letter-spacing: -0.035em;
@@ -2008,6 +2015,9 @@ nav button[aria-controls]:hover {
 }
 
 #contents summary {
+  position: sticky;
+  top: 0;
+  background: inherit;
   padding-block: 0.75rem;
   font-weight: bold;
 }
@@ -2029,6 +2039,7 @@ nav button[aria-controls]:hover {
 }
 
 #contents a {
+  scroll-margin-top: 3.25rem;
   display: block;
 }
 
@@ -2407,10 +2418,6 @@ button.pour-open:hover {
   padding-block: 0.75rem;
   font-size: 1rem;
   color: var(--wine);
-}
-
-#help-search {
-  margin-bottom: 1.5rem;
 }
 
 #help-search input {
