@@ -172,3 +172,12 @@ test("return links limit hover feedback to hover-capable pointers", () => {
   assert.match(css, /@media \(hover: hover\)\s*\{\s*#catalogue-notes a:hover,\s*#float-top:hover/);
   assert.doesNotMatch(css, /#catalogue-notes a:is\(:hover|#float-top:not\(\[hidden\]\)/);
 });
+
+test("help topics have stable, unique links across languages", () => {
+  const html = readFileSync(new URL("../public/manual.html", import.meta.url), "utf8");
+  for (const language of ["pl", "en", "it"]) {
+    const article = html.split(`<article lang="${language}">`)[1].split("</article>")[0];
+    const topics = [...article.matchAll(/data-topic="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(topics, ["shopping-list", "order", "party", "changes", "shopping", "restore"]);
+  }
+});

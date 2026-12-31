@@ -31,7 +31,9 @@ Close it to end preparation and discard progress.
 
 ## Plan servings
 
-Select **Help** (?) in the navigation bar or the open-book icon in the basket or footer to open the **Shopping list guide** in a new tab.
+Select **Help** (?) to open the [Help Center](public/manual.html) in a new tab.
+Choose a topic from the contents. Switching languages keeps the selected topic.
+The open-book icons in the basket and footer lead directly to the shopping list guide.
 
 Use **−** and **+** beside each cocktail to adjust servings directly in the
 menu. Each drink allows up to 99 servings per person. Zero removes the drink.

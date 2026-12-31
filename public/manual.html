@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Miscelato — Lista zakupów</title>
+    <title>Miscelato — Centrum pomocy</title>
     <link rel="icon" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./assets/style.css" />
     <script type="module" src="./assets/manual.js"></script>
@@ -17,14 +17,19 @@
         <a lang="it" href="?lang=it">Italiano</a>
       </div>
     </header>
+    <h1 id="help-title">Centrum pomocy</h1>
     <main>
+      <details id="contents" hidden>
+        <summary></summary>
+        <ol></ol>
+      </details>
       <article lang="pl">
-        <h1>Lista zakupów</h1>
+        <h2 data-topic="shopping-list">Lista zakupów</h2>
         <p>
           W koszyku wybierz <b>Moje drinki</b>, żeby przygotować własne zamówienie, lub
           <b>Impreza</b>, żeby zebrać zamówienia gości.
         </p>
-        <h2>Przygotuj zamówienie</h2>
+        <h3 data-topic="order">Przygotuj zamówienie</h3>
         <p>
           Przy każdym drinku ustaw liczbę porcji przyciskami + i −. Możesz wybrać do 99 porcji
           jednego drinka. Przy zerze znika on z koszyka.
@@ -34,7 +39,7 @@
           wyślij pobrany plik organizatorowi. Po zmianie zamówienia wyślij nowy plik z tej samej
           listy.
         </p>
-        <h2>Zbierz zamówienia gości</h2>
+        <h3 data-topic="party">Zbierz zamówienia gości</h3>
         <p>
           Wybierz <b>Impreza</b> i wpisz nazwę imprezy. Wybierz <b>Dodaj moje drinki</b>, żeby
           uwzględnić swoje zamówienie. Po każdej zmianie dodaj je ponownie.
@@ -43,13 +48,13 @@
           Wybierz <b>Importuj pliki gości</b> i zaznacz jeden lub kilka plików JSON. Możesz też
           dołączyć gości z zapisanej imprezy. Sprawdź liczbę gości i porcji.
         </p>
-        <h2>Wybierz wersję zamówienia</h2>
+        <h3 data-topic="changes">Wybierz wersję zamówienia</h3>
         <p>
           Identyczne kopie są pomijane. Gdy zmieni się zamówienie o tym samym identyfikatorze,
           wybierz <b>Zastąp</b> dla nowej wersji, <b>Zachowaj obecną</b> dla starej lub
           <b>Dodaj osobno</b>, żeby policzyć obie. <b>Anuluj</b> przerywa cały import.
         </p>
-        <h2>Zrób zakupy</h2>
+        <h3 data-topic="shopping">Zrób zakupy</h3>
         <p>
           Rozwiń sekcję <b>Lista zakupów</b> pod zamówieniem lub listą gości. Zaznaczaj kupione
           składniki. Gdy potrzebna ilość wzrośnie, składnik znów pojawi się jako niezaznaczony.
@@ -59,7 +64,7 @@
           <b>Kopiuj listę</b> kopiuje składniki, ilości i zaznaczenia bez imion gości. Jeśli
           przeglądarka zablokuje dostęp do schowka, skopiuj zaznaczony tekst ręcznie.
         </p>
-        <h2>Zapisz lub przywróć dane</h2>
+        <h3 data-topic="restore">Zapisz lub przywróć dane</h3>
         <p>
           W trybie imprezy <b>Eksportuj JSON</b> zapisuje imiona i zamówienia wszystkich gości.
           Udostępniaj plik tylko zaufanym osobom. Zaznaczenia zostają w przeglądarce, osobno dla
@@ -77,12 +82,12 @@
         </p>
       </article>
       <article lang="en">
-        <h1>Shopping list</h1>
+        <h2 data-topic="shopping-list">Shopping list</h2>
         <p>
           Open the basket and choose <b>My drinks</b> for your own order or <b>Party</b> to collect
           orders from guests.
         </p>
-        <h2>Send your order</h2>
+        <h3 data-topic="order">Send your order</h3>
         <p>
           Use + and − beside each drink to choose up to 99 servings of that drink. Set it to zero to
           remove it from the basket.
@@ -92,7 +97,7 @@
           send the downloaded file to your host. If you change your mind, edit the same list and
           send a fresh export.
         </p>
-        <h2>Collect guest orders</h2>
+        <h3 data-topic="party">Collect guest orders</h3>
         <p>
           Choose <b>Party</b> and enter a party name. Choose <b>Add my drinks</b> to include your
           own order. Repeat this step after changing your drinks.
@@ -101,13 +106,13 @@
           Choose <b>Import guest files</b> and select one or more JSON files. You can also bring in
           guests from a saved party. Check the guest and serving totals.
         </p>
-        <h2>Resolve changes</h2>
+        <h3 data-topic="changes">Resolve changes</h3>
         <p>
           Identical copies are skipped. When an order with the same ID changes, choose
           <b>Replace</b> for the new version, <b>Keep current</b> for the old one or
           <b>Add separately</b> to count both. <b>Cancel</b> stops the whole import.
         </p>
-        <h2>Shop and share</h2>
+        <h3 data-topic="shopping">Shop and share</h3>
         <p>
           Expand <b>Shopping list</b> below your order or guest list. Tick ingredients as you buy
           them. If the amount needed increases, that item becomes unchecked. Check the recipes for
@@ -117,7 +122,7 @@
           <b>Copy list</b> copies ingredients, amounts and checkmarks without guest names. If the
           browser blocks clipboard access, copy the selected text manually.
         </p>
-        <h2>Save or restore</h2>
+        <h3 data-topic="restore">Save or restore</h3>
         <p>
           In Party mode, <b>Export JSON</b> saves all guest names and orders. Share the file only
           with trusted recipients. Checkmarks stay in this browser, separately for each mode.
@@ -134,12 +139,12 @@
         </p>
       </article>
       <article lang="it">
-        <h1>Lista della spesa</h1>
+        <h2 data-topic="shopping-list">Lista della spesa</h2>
         <p>
           Apri il carrello e scegli <b>I miei drink</b> per il tuo ordine o <b>Festa</b> per
           raccogliere gli ordini degli ospiti.
         </p>
-        <h2>Invia il tuo ordine</h2>
+        <h3 data-topic="order">Invia il tuo ordine</h3>
         <p>
           Usa + e − accanto a ogni drink per scegliere fino a 99 porzioni di quel drink. Portalo a
           zero per toglierlo dal carrello.
@@ -149,7 +154,7 @@
           <b>Esporta JSON</b> e invia il file scaricato a chi organizza la festa. Se cambi idea,
           modifica la stessa lista e invia il nuovo file.
         </p>
-        <h2>Raccogli gli ordini</h2>
+        <h3 data-topic="party">Raccogli gli ordini</h3>
         <p>
           Scegli <b>Festa</b> e inserisci il nome della festa. Scegli
           <b>Aggiungi i miei drink</b> per includere il tuo ordine. Ripeti il passaggio dopo ogni
@@ -159,14 +164,14 @@
           Scegli <b>Importa file degli ospiti</b> e seleziona uno o più file JSON. Puoi anche
           aggiungere gli ospiti di una festa salvata. Controlla il numero di ospiti e di porzioni.
         </p>
-        <h2>Gestisci le modifiche</h2>
+        <h3 data-topic="changes">Gestisci le modifiche</h3>
         <p>
           Le copie identiche vengono ignorate. Se cambia un ordine con lo stesso ID, scegli
           <b>Sostituisci</b> per la nuova versione, <b>Mantieni attuale</b> per la precedente o
           <b>Aggiungi a parte</b> per contare entrambe. <b>Annulla</b> interrompe l’intera
           importazione.
         </p>
-        <h2>Fai la spesa</h2>
+        <h3 data-topic="shopping">Fai la spesa</h3>
         <p>
           Apri <b>Lista della spesa</b> sotto il tuo ordine o l’elenco degli ospiti. Spunta gli
           ingredienti acquistati. Se la quantità necessaria aumenta, la spunta viene tolta.
@@ -176,7 +181,7 @@
           <b>Copia lista</b> copia ingredienti, quantità e spunte senza i nomi degli ospiti. Se il
           browser blocca l’accesso agli appunti, copia manualmente il testo selezionato.
         </p>
-        <h2>Salva o ripristina</h2>
+        <h3 data-topic="restore">Salva o ripristina</h3>
         <p>
           In modalità Festa, <b>Esporta JSON</b> salva i nomi e gli ordini di tutti gli ospiti.
           Condividi il file solo con persone di fiducia. Le spunte restano nel browser, separate per

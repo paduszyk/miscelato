@@ -420,11 +420,11 @@ function setLanguage(language) {
   document.querySelector("#age-gate-message").textContent = text.ageMessage;
   const help = navigation.querySelector("#nav-help");
   help.href = `./manual.html?lang=${language}`;
-  help.title = `${text.help} — ${text.manual}`;
+  help.title = `${text.help} — ${text.helpCenter}`;
   help.setAttribute("aria-label", help.title);
   help.querySelector("span").textContent = text.help;
   for (const link of document.querySelectorAll(".manual-link")) {
-    link.href = `./manual.html?lang=${language}`;
+    link.href = `./manual.html?lang=${language}#shopping-list`;
     link.querySelector("span").textContent = text.manual;
   }
   for (const notice of document.querySelectorAll(".cookie-info")) {
