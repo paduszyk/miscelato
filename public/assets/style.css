@@ -169,7 +169,6 @@ h1 {
 }
 
 h2,
-h3 span:first-child,
 dt {
   font:
     600 0.8rem/1.5 system-ui,
@@ -428,7 +427,7 @@ details[open] summary {
 
 :where(#catalogue) h3 {
   display: grid;
-  grid-template-columns: 2rem 5.75rem 1fr 1.75rem;
+  grid-template-columns: 5.75rem 1fr 1.75rem;
   align-items: center;
   padding: 0.5rem 0;
   font-size: clamp(1.25rem, 2vw, 1.55rem);
@@ -467,7 +466,7 @@ details[open] summary {
 }
 
 :where(#catalogue) h3:not(:has(.watercolor)) {
-  grid-template-columns: 2rem 1fr 1.75rem;
+  grid-template-columns: 1fr 1.75rem;
 }
 
 :where(#catalogue) h3::after {
@@ -495,12 +494,6 @@ details[open] h3::after {
 
 li:not([hidden]) ~ li {
   border-top: 1px dotted var(--rule);
-}
-
-h3 span:first-child {
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
 }
 
 h3 i {
@@ -1627,18 +1620,9 @@ nav button[aria-controls]:hover {
       linear-gradient(ButtonText, ButtonText) center/2px 100% no-repeat;
   }
 }
-@container (width < 27rem) {
-  /* Keep plus and heart stationary as the quantity changes. */
-  #catalogue .servings:has(button:first-child:disabled) :is(button:first-child, output) {
-    display: none;
-  }
-  #catalogue li:has(.servings button:first-child:disabled) summary {
-    margin-right: 5.5rem;
-  }
-}
 @container (23rem <= width < 27rem) {
   #catalogue h3:has(.watercolor) {
-    grid-template-columns: 1.6rem 4.5rem 1fr 1.625rem;
+    grid-template-columns: 4.5rem 1fr 1.625rem;
     font-size: 1.2rem;
   }
   #catalogue h3 .watercolor {
@@ -1650,7 +1634,7 @@ nav button[aria-controls]:hover {
     font-size: 1.1rem;
   }
   #catalogue h3:has(.watercolor) {
-    grid-template-columns: 1.4rem 3.5rem 1fr 1.625rem;
+    grid-template-columns: 3.5rem 1fr 1.625rem;
   }
   #catalogue h3 .watercolor {
     width: 3.1rem;
@@ -1665,9 +1649,6 @@ nav button[aria-controls]:hover {
   }
   #catalogue h3:has(.watercolor) {
     grid-template-columns: 2.8rem 1fr 1rem;
-  }
-  #catalogue h3:has(.watercolor) span:first-child {
-    display: none;
   }
   #catalogue h3 .watercolor {
     width: 2.6rem;

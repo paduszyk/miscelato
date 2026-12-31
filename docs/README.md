@@ -72,11 +72,10 @@ the released tag, such as `v1.2.0`, below the repository name; the Vercel previe
 workflow uses an eight-character commit link instead. A branch
 icon appears beside the commit hash. The GitHub logo is centered vertically
 beside both links. Local previews omit this link.
-Menu numbers follow the full catalogue order and stay fixed during filtering.
 Saved orders and filter mappings use stable recipe IDs, so inserting a drink
-does not change existing orders. Pornstar Martini has ID 78 and menu number 68.
+does not change existing orders.
 
-Each entry shows its number, name and taste when supplied. Use the flags to
+Each entry shows its name and, when supplied, its taste. Use the flags to
 change languages. Hover over a flag to see the language name. The current catalogue stays visible while the
 translation loads. Miscelato keeps expanded recipes open by number and
 restores the viewport position of a visible open recipe. It saves your
@@ -103,7 +102,8 @@ Choose **Alcohol-free** to replace the base selection with alcohol-free recipes.
 **Surprise me** opens a random match and avoids an immediate repeat when
 possible. Check that it is disabled with no matches. Save a recipe with the heart
 beside its plus button, then select the heart beside the filters to see favorites.
-On compact rows the minus and count appear after adding a serving. Check that
+At every width, the minus and count remain visible at zero. Check that the
+minus is disabled at zero and the controls stay aligned as quantities change. Verify that
 tapping the heart leaves the quantity and disclosure unchanged. Reload and
 switch languages to verify that saved recipe IDs persist. Resetting
 filters keeps favorites. With browser storage blocked, changes last only for

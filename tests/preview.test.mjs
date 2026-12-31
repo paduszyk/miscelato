@@ -99,10 +99,8 @@ test("local preview serves the catalogue under its project path", async t => {
   const css = await (await fetch(page.url + "assets/style.css")).text();
   assert.match(css, /\.choices\s*\{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /#catalogue li:has\(\.servings\) summary\s*\{\s*margin-right:\s*9\.5rem;/);
-  assert.match(
-    css,
-    /@container \(width < 27rem\)[^@]*#catalogue li:has\(\.servings button:first-child:disabled\) summary\s*\{\s*margin-right:\s*5\.5rem;/,
-  );
+  assert.doesNotMatch(css, /#catalogue \.servings[^{}]*:disabled[^{}]*\{[^}]*display: none/);
+  assert.doesNotMatch(css, /#catalogue li:has\(\.servings button:first-child:disabled\) summary/);
   assert.match(
     css,
     /:where\(#catalogue\) h3 > span:last-child\s*\{\s*min-width:\s*0;\s*padding-inline-end:\s*0\.5rem;/,
