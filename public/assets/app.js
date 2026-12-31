@@ -751,14 +751,19 @@ for (const button of ageGateLanguages.querySelectorAll("button")) {
 // Keep keyboard and reading order aligned with the stacked navbar.
 const brand = navigation.querySelector("#brand");
 const stackedNav = window.matchMedia("(max-width: 64rem)");
+const narrowNav = window.matchMedia("(max-width: 38rem)");
 function arrangeNavigation() {
   const focused = document.activeElement;
-  if (stackedNav.matches) navigation.append(brand, searchBar);
-  else navigation.prepend(brand, searchBar);
+  if (narrowNav.matches) navigation.append(brand, searchBar);
+  else if (stackedNav.matches) {
+    navigation.prepend(brand);
+    navigation.append(searchBar);
+  } else navigation.prepend(brand, searchBar);
   if (brand.contains(focused) || searchBar.contains(focused))
     focused.focus({ preventScroll: true });
 }
 stackedNav.addEventListener("change", arrangeNavigation);
+narrowNav.addEventListener("change", arrangeNavigation);
 arrangeNavigation();
 navigation.hidden = false;
 
