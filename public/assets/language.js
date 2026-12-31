@@ -3,6 +3,7 @@
 /** Interface labels and default recipe notes keyed by language code. */
 export const labels = {
   pl: {
+    footerHelp: "Sprawdź, jak znaleźć drink, przygotować go i zaplanować zakupy.",
     helpSearch: "Szukaj w pomocy",
     helpEmpty: "Brak wyników. Spróbuj innego słowa.",
     "help-filters": "Jak łączyć filtry?",
@@ -75,6 +76,7 @@ export const labels = {
     top: "Wróć na górę",
   },
   en: {
+    footerHelp: "Learn how to find a drink, make it and plan your shopping.",
     helpSearch: "Search help",
     helpEmpty: "No matches. Try another word.",
     "help-filters": "How do I combine filters?",
@@ -146,6 +148,7 @@ export const labels = {
     top: "Back to top",
   },
   it: {
+    footerHelp: "Scopri come scegliere un cocktail, prepararlo e organizzare la spesa.",
     helpSearch: "Cerca nella guida",
     helpEmpty: "Nessun risultato. Prova un’altra parola.",
     "help-filters": "Come combino i filtri?",

@@ -424,6 +424,10 @@ function setLanguage(language) {
     topicLink(link.dataset.help, language, link);
   const help = navigation.querySelector("#nav-help");
   help.href = `./manual.html?lang=${language}`;
+  const footerHelp = document.querySelector(".footer-help a");
+  footerHelp.href = help.href;
+  footerHelp.textContent = text.helpCenter;
+  document.querySelector(".footer-help span").textContent = text.footerHelp;
   help.title = `${text.help} — ${text.helpCenter}`;
   help.setAttribute("aria-label", help.title);
   help.querySelector("span").textContent = text.help;

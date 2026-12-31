@@ -552,6 +552,26 @@ footer {
   padding: 1.25rem 0;
 }
 
+.footer-help {
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.5;
+}
+
+.footer-help a {
+  display: inline-block;
+  padding: 0.625rem 0.5rem;
+  text-underline-offset: 0.2em;
+}
+
+.footer-help span {
+  display: inline-block;
+  color: #d6c3bd;
+  font-size: 0.9375rem;
+}
+
 .footer-details {
   display: flex;
   align-items: center;
