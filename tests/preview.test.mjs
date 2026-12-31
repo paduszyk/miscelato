@@ -163,3 +163,9 @@ test("local preview serves the catalogue under its project path", async t => {
   }
   assert.equal((await fetch(page.url, { method: "POST" })).status, 405);
 });
+
+test("return links limit hover feedback to hover-capable pointers", () => {
+  const css = readFileSync(new URL("../public/assets/style.css", import.meta.url), "utf8");
+  assert.match(css, /@media \(hover: hover\)\s*\{\s*#catalogue-notes a:hover,\s*#float-top:hover/);
+  assert.doesNotMatch(css, /#catalogue-notes a:is\(:hover|#float-top:not\(\[hidden\]\)/);
+});

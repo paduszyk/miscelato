@@ -24,6 +24,8 @@ unless it would occupy half the viewport or more. In the stacked layout
 only the search field stays visible on downward scroll. The full bar returns
 on upward scroll or keyboard focus. After scrolling one screen down, use the
 floating arrow to return to the top. It hides near the end of the catalogue.
+On touchscreens, tap each return link and scroll back. Both should return
+to their light appearance after release. Tab to each link to check its outline.
 
 Both brand links return to the top of the catalogue, including from the guide.
 Check that search, language and age confirmation survive either link. A real

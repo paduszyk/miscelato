@@ -799,7 +799,8 @@ footer .cookie-info p {
   transform: translateY(2px) rotate(-45deg);
 }
 
-#catalogue-notes a:is(:hover, :focus-visible) {
+#catalogue-notes a:active,
+#float-top:active {
   background: var(--wine);
   color: #fcf7ed;
 }
@@ -2043,8 +2044,7 @@ nav button[aria-controls]:hover {
   border-color: var(--wine);
 }
 
-.action:is([aria-pressed="true"], :enabled:active),
-#float-top:not([hidden]) {
+.action:is([aria-pressed="true"], :enabled:active) {
   background: var(--wine);
   border-color: var(--wine);
   color: #fffcf6;
@@ -2062,6 +2062,12 @@ nav button[aria-controls]:hover {
 }
 
 @media (hover: hover) {
+  #catalogue-notes a:hover,
+  #float-top:hover {
+    background: var(--wine);
+    color: #fcf7ed;
+  }
+
   .action:not(:disabled):hover {
     box-shadow: inset 0 0 0 1px currentColor;
     border-color: var(--wine);
