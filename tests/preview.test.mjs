@@ -31,7 +31,7 @@ test("local preview serves the catalogue under its project path", async t => {
   const page = await fetch(origin);
   assert.equal(page.url, origin + "/miscelato/");
   const html = await page.text();
-  assert.match(html, /<a href="\.\/">(?:(?!<\/a>).)*<h1>Miscelato<\/h1>\s*<\/a>/s);
+  assert.match(html, /<a href="#top">(?:(?!<\/a>).)*<h1>Miscelato<\/h1>\s*<\/a>/s);
   assert.match(html, /<filter id="garnish-paper"/);
   assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./assets/favicon.svg"'));
   assert.deepEqual(
@@ -48,12 +48,12 @@ test("local preview serves the catalogue under its project path", async t => {
     ],
   );
   const footer = html.match(/<footer>(.*?)<\/footer>/s)[1];
-  assert.match(html, /<div id="brand">\s*<a href="\.\/">\s*<svg\s+id="miscelato-logo"/s);
+  assert.match(html, /<div id="brand">\s*<a href="#top">\s*<svg\s+id="miscelato-logo"/s);
   assert.match(
     footer,
     /class="alcohol-warning".*class="footer-brand".*class="footer-actions".*class="repository"/s,
   );
-  const footerBrand = footer.match(/<a class="footer-brand" href="\.\/">(.*?)<\/a>/s)[1];
+  const footerBrand = footer.match(/<a class="footer-brand" href="#top">(.*?)<\/a>/s)[1];
   assert.match(footerBrand, /<svg [^>]*height="1em"[^>]*>\s+<use href="#miscelato-logo"/);
   assert.match(footerBrand, /<p class="footer-name">Miscelato<\/p>/);
   const warning = footer.match(

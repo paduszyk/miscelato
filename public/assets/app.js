@@ -366,6 +366,12 @@ function toggleGuide() {
 }
 
 guideToggle.onclick = guideBack.onclick = toggleGuide;
+for (const link of document.querySelectorAll("#brand a, .footer-brand")) {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!guide.hidden) toggleGuide();
+  });
+}
 /** Return from the guide to the catalogue when Escape is pressed. */
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !guide.hidden && !document.querySelector("dialog[open]"))
