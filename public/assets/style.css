@@ -971,6 +971,12 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
 }
 
 @media (max-width: 56rem) {
+  search output,
+  search button {
+    grid-row: 1;
+    padding-inline: 0;
+  }
+
   search h2 {
     margin-bottom: 0;
     font:
