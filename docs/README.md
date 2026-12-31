@@ -18,7 +18,7 @@ Miscelato lists 78 drinks in Polish, English and Italian, grouped by category.
 On wide screens, the navigation bar shows the brand, search field, menu and
 language selector in that order. The menu sits halfway between search and
 the language selector. At 64rem and below, search occupies a full row. The
-brand follows the language buttons and moves to its own centered row at
+brand sits to the left of the menu and moves to its own centered row at
 38rem and below. Keyboard focus follows the visible order. The bar stays at the top
 unless it would occupy half the viewport or more. In the stacked layout
 only the search field stays visible on downward scroll. The full bar returns

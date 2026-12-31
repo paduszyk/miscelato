@@ -1130,7 +1130,6 @@ nav [role="group"] {
 @media (38rem < width <= 64rem) {
   #brand {
     flex-basis: auto;
-    margin-inline: 1rem 0;
   }
 }
 
