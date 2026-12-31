@@ -1988,8 +1988,6 @@ nav button[aria-controls]:hover {
   padding-block: 0.75rem;
   font-size: clamp(2rem, 6vw, 2.75rem);
   letter-spacing: -0.035em;
-  background: url("../artwork/guides/fresh-mint.webp") right center / contain no-repeat;
-  padding-right: 4.5rem;
 }
 
 #contents {
@@ -2043,6 +2041,11 @@ nav button[aria-controls]:hover {
   #return-menu {
     grid-column: 2;
   }
+}
+
+.manual h2:not(:first-child) {
+  margin-top: 3rem;
+  counter-reset: step;
 }
 
 .manual h2 {

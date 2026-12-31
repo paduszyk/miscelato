@@ -178,6 +178,18 @@ test("help topics have stable, unique links across languages", () => {
   for (const language of ["pl", "en", "it"]) {
     const article = html.split(`<article lang="${language}">`)[1].split("</article>")[0];
     const topics = [...article.matchAll(/data-topic="([^"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(topics, ["shopping-list", "order", "party", "changes", "shopping", "restore"]);
+    assert.deepEqual(topics, [
+      "getting-started",
+      "navigation",
+      "search",
+      "filters",
+      "favorites",
+      "shopping-list",
+      "order",
+      "party",
+      "changes",
+      "shopping",
+      "restore",
+    ]);
   }
 });
