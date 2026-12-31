@@ -2136,7 +2136,6 @@ body:has(.pour[open]) {
 }
 .pour h2 {
   margin: 12px 0;
-  font-size: 2rem;
   text-align: left;
 }
 .pour h3 {
@@ -2147,7 +2146,7 @@ body:has(.pour[open]) {
 .pour p {
   margin: 0;
   line-height: 1.35;
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 .pour button,
 button.pour-open {
@@ -2171,7 +2170,7 @@ button.pour-open,
 }
 .pour section {
   display: grid;
-  grid-template-columns: 24px max-content minmax(0, 1fr);
+  grid-template-columns: 24px max-content max-content minmax(0, 1fr);
   column-gap: 12px;
   margin: 12px 0 6px;
 }
@@ -2184,7 +2183,7 @@ button.pour-open,
   grid-template-columns: subgrid;
   grid-column: 1/-1;
   border-bottom: 1px solid var(--rule);
-  font-size: 1.2rem;
+  font-size: 1rem;
   min-height: 56px;
 }
 .pour input {
@@ -2196,12 +2195,15 @@ button.pour-open,
 }
 .pour b {
   color: var(--wine);
-  font-size: 1.65rem;
+  font-size: 1.375rem;
   white-space: nowrap;
-}
-.pour b {
-  text-align: right;
   font-variant-numeric: tabular-nums;
+}
+.pour b:first-of-type {
+  text-align: right;
+}
+.pour b + b {
+  margin-left: -6px;
 }
 .pour label:has(:checked) :is(b, section span) {
   text-decoration: line-through;
@@ -2214,14 +2216,14 @@ button.pour-open,
   padding: 12px 0;
   flex-wrap: wrap;
   color: var(--wine);
-  font-size: 1.15rem;
+  font-size: 1rem;
 }
 .pour div {
   flex-wrap: wrap;
 }
 .pour h2 {
   display: block;
-  font: bold 2rem Georgia;
+  font: bold 1.6875rem Georgia;
   text-transform: none;
   letter-spacing: normal;
   overflow-wrap: anywhere;

@@ -127,7 +127,9 @@ function openBar(
     for (const [amount, name] of measures(recipe.ingredients, count, language)) {
       const row = add("label", "", list);
       add("input", "", row).type = "checkbox";
-      add("b", amount, row);
+      const [quantity, ...unit] = amount.split(" ");
+      add("b", quantity, row);
+      add("b", unit.join(" "), row);
       add("span", name, row);
     }
   }
