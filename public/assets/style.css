@@ -1268,7 +1268,8 @@ nav button[aria-controls]:hover {
   text-size-adjust: 100%;
 }
 
-#quiz form {
+#quiz form,
+.pour form {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -1279,7 +1280,8 @@ nav button[aria-controls]:hover {
   border-bottom: 1px solid var(--rule);
 }
 
-#quiz h2 {
+#quiz h2,
+.pour h2 {
   grid-column: 2;
   padding-block: 0.5rem;
 }
@@ -1697,14 +1699,14 @@ nav button[aria-controls]:hover {
 #basket-title {
   flex: 1;
 }
-:is(#quiz, #basket-panel) form button {
+:is(#quiz, #basket-panel, .pour) form button {
   display: grid;
   place-items: center;
   width: 3rem;
   border-radius: 0;
   color: inherit;
 }
-:is(#quiz, #basket-panel) form button:focus-visible {
+:is(#quiz, #basket-panel, .pour) form button:focus-visible {
   outline-offset: -4px;
 }
 
@@ -2099,4 +2101,214 @@ nav button[aria-controls]:hover {
 }
 #catalogue .favorite:focus-visible {
   outline-offset: -4px;
+}
+
+.pour {
+  box-sizing: border-box;
+  width: min(36rem, 96vw);
+  max-width: 96vw;
+  max-height: 96dvh;
+  --inset: clamp(12px, 4vw, 26px);
+  padding: 0 var(--inset) 12px;
+  scroll-padding-top: 4rem;
+  background: #fcf7ed;
+  color: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+}
+.pour::backdrop {
+  background: #211719bf;
+}
+body:has(.pour[open]) {
+  overflow: hidden;
+}
+.pour div,
+.pour label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+}
+.pour strong {
+  margin-right: auto;
+}
+.pour h3 {
+  margin: 12px 0 4px;
+  color: var(--wine);
+  font-size: 1rem;
+}
+.pour p {
+  margin: 0;
+  line-height: 1.35;
+  font-size: 1rem;
+}
+.pour button,
+button.pour-open {
+  font: bold 1rem Georgia;
+  min-width: 48px;
+  min-height: 48px;
+  text-decoration: none;
+  border: 1px solid var(--rule);
+}
+button.pour-open {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 10px 14px;
+  margin: 6px 0;
+  background: #f4e7d8;
+  border-color: #e5ccba;
+  text-align: left;
+  color: var(--wine);
+}
+button.pour-open:hover {
+  border-color: var(--wine);
+}
+.pour-open svg {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  background: var(--wine);
+  padding: 6px;
+  border-radius: 50%;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.pour-open small {
+  display: block;
+  font: 0.8125rem/1.6 system-ui;
+  color: #76564b;
+}
+.pour-open::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  margin-left: auto;
+}
+.pour button[aria-pressed="true"],
+.pour .shake button:first-of-type {
+  background: var(--wine);
+  color: white;
+  padding: 0 12px;
+}
+.pour section {
+  display: grid;
+  grid-template-columns: 24px max-content max-content minmax(0, 1fr);
+  column-gap: 12px;
+  margin: 12px 0 6px;
+}
+.pour label {
+  cursor: pointer;
+  gap: 12px;
+}
+.pour section label {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1rem;
+  min-height: 56px;
+}
+.pour input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: var(--wine);
+  margin: 0;
+}
+.pour b {
+  color: var(--wine);
+  font-size: 1.25rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pour b:first-of-type {
+  text-align: right;
+}
+.pour b + b {
+  margin-left: -6px;
+}
+.pour label:has(:checked) :is(b, section span) {
+  text-decoration: line-through;
+  color: #79685f;
+}
+.pour .shake {
+  position: sticky;
+  bottom: -12px;
+  background: #fcf7ed;
+  padding: 12px 0;
+  flex-wrap: wrap;
+  color: var(--wine);
+  font-size: 1rem;
+}
+.pour div {
+  flex-wrap: wrap;
+}
+.pour form {
+  margin-inline: calc(-1 * var(--inset));
+}
+.pour form button {
+  border: none;
+  padding: 0;
+}
+.pour .drink-name {
+  margin: 12px 0;
+  text-align: center;
+  font: bold 1.6875rem Georgia;
+  text-transform: none;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.pour h2::before,
+.pour h2::after {
+  display: none;
+}
+.pour section span {
+  overflow-wrap: anywhere;
+}
+.pour .shake svg {
+  display: block;
+  margin: auto;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+.pour .shake button:last-child svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pour .running svg {
+    animation: shaker 0.32s ease-in-out infinite alternate;
+  }
+  @keyframes shaker {
+    from {
+      transform: translate(-3px, 2px) rotate(-12deg);
+    }
+    to {
+      transform: translate(3px, -2px) rotate(12deg);
+    }
+  }
+}
+.pour button[aria-pressed] {
+  padding: 0 4px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.pour .shake button:first-of-type {
+  padding: 0 8px;
+}
+.pour .shake .running svg {
+  width: 30px;
+  height: 30px;
 }

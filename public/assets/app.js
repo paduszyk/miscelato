@@ -1,5 +1,6 @@
 /** @file Browser entry point for catalogue, language, guide, and quiz interaction. */
 
+import { bartenderButton } from "./bartender.js";
 import {
   filterRecipes,
   groupRecipes,
@@ -254,7 +255,7 @@ function recipeBody(recipe, text) {
   for (const [label, value] of fields) {
     list.append(element("dt", label), element("dd", value));
   }
-  body.append(list);
+  body.append(bartenderButton(recipe, text, requestedLanguage), list);
   for (const note of notes) {
     const paragraph = element("p", note);
     if (note === text.variant) paragraph.className = "variant";

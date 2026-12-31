@@ -20,6 +20,15 @@ language without losing your place.
 - **Curious about a bar tool or glass?** The **Bar guide** covers spirits,
   liqueurs, garnishes, bar tools, glassware and ice.
 
+## Bartender view
+
+Open a recipe and choose **Make this drink**. Select 1× to 4× before checking
+off each ingredient. Changing servings resets the checklist and timer without
+changing your basket. Shaken drinks use the first listed time or a 12-second
+default. The timer chimes when shaking ends if audio is available.
+The view requests a screen wake lock while visible where supported.
+Close it to end preparation and discard progress.
+
 ## Plan servings
 
 Select the open-book icon in the basket or footer to open the **Shopping list guide** in a new tab.
