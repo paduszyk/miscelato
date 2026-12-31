@@ -102,6 +102,8 @@ Choose **Alcohol-free** to replace the base selection with alcohol-free recipes.
 **Surprise me** opens a random match and avoids an immediate repeat when
 possible. Check that it is disabled with no matches. Save a recipe with the heart
 beside its plus button, then select the heart beside the filters to see favorites.
+On wide screens, check that showing a single favorite keeps the same column
+width and font sizes as the full catalogue.
 At every width, the minus and count remain visible at zero. Check that the
 minus is disabled at zero and the controls stay aligned as quantities change. Verify that
 tapping the heart leaves the quantity and disclosure unchanged. Reload and
