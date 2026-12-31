@@ -49,6 +49,10 @@ test("local preview serves the catalogue under its project path", async t => {
     ],
   );
   const footer = html.match(/<footer>(.*?)<\/footer>/s)[1];
+  assert.match(
+    html,
+    /<nav[^>]*>[^]*?<a id="nav-help" href="\.\/manual\.html" target="_blank" rel="noopener">[^]*?<\/nav>/,
+  );
   assert.match(html, /<div id="brand">\s*<a href="#top">\s*<svg\s+id="miscelato-logo"/s);
   assert.match(
     footer,

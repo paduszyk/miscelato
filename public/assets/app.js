@@ -418,6 +418,11 @@ function setLanguage(language) {
   document.querySelector("#feature-request span").textContent = text.requestFeature;
   document.querySelector("#age-gate-title").textContent = text.ageTitle;
   document.querySelector("#age-gate-message").textContent = text.ageMessage;
+  const help = navigation.querySelector("#nav-help");
+  help.href = `./manual.html?lang=${language}`;
+  help.title = `${text.help} — ${text.manual}`;
+  help.setAttribute("aria-label", help.title);
+  help.querySelector("span").textContent = text.help;
   for (const link of document.querySelectorAll(".manual-link")) {
     link.href = `./manual.html?lang=${language}`;
     link.querySelector("span").textContent = text.manual;
@@ -754,12 +759,14 @@ const stackedNav = window.matchMedia("(max-width: 64rem)");
 const narrowNav = window.matchMedia("(max-width: 38rem)");
 function arrangeNavigation() {
   const focused = document.activeElement;
-  if (narrowNav.matches) navigation.append(brand, searchBar);
+  const helpLink = navigation.querySelector("#nav-help");
+  if (narrowNav.matches) navigation.append(brand, helpLink, searchBar);
   else if (stackedNav.matches) {
     navigation.prepend(brand);
     navigation.append(searchBar);
   } else navigation.prepend(brand, searchBar);
-  if (brand.contains(focused) || searchBar.contains(focused))
+  if (!narrowNav.matches) navigation.querySelector("#quiz-toggle").after(helpLink);
+  if (brand.contains(focused) || searchBar.contains(focused) || focused === helpLink)
     focused.focus({ preventScroll: true });
 }
 stackedNav.addEventListener("change", arrangeNavigation);
