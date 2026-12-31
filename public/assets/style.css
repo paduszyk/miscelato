@@ -933,6 +933,7 @@ body:not(:has(#catalogue section:not([hidden]))) #catalogue-notes {
   main:not([hidden]):has(> search:not([hidden])) {
     display: grid;
     grid-template-columns: 18rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
     column-gap: 4%;
     align-items: start;
   }
