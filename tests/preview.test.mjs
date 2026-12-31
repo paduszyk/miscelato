@@ -197,6 +197,13 @@ test("help topics have stable, unique links across languages", () => {
       "shopping",
       "restore",
       "start-over",
+      "privacy",
+      "delete-data",
+      "troubleshooting",
+      "missing-orders",
+      "file-errors",
+      "screen-timeout",
+      "faq",
     ]);
   }
 });
