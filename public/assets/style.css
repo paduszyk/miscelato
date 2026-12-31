@@ -277,6 +277,13 @@ input[type="search"] {
   padding: 0.75rem;
 }
 
+search #skip-filters:not([hidden]) {
+  position: static;
+  grid-column: 1 / -1;
+  justify-self: center;
+  clip-path: none;
+}
+
 #skip-filters:not(:focus) {
   clip-path: inset(50%);
 }

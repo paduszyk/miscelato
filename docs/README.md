@@ -95,6 +95,9 @@ to search. Expanded rows stay open.
 
 On narrow screens, the **Filters** heading is centered above the collapsed
 filter groups. Above 56rem, the groups start open in a left sidebar.
+Crossing this breakpoint restores the corresponding layout without clearing
+selections. Resize from desktop to phone and check that the visible skip link
+above the filter groups focuses the first match with a tap or Enter.
 
 Use a group heading to toggle its options. Click an option or focus it
 and press Space to toggle it. Selected options have bold text on a burgundy
