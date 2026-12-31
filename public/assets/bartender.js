@@ -74,11 +74,35 @@ export function measures(source, count, language = "en") {
   });
 }
 
+const cards = {
+  en: ["Make this drink", "Ingredient checklist", "Checklist & shaker timer"],
+  pl: ["Przygotuj drink", "Lista składników", "Lista składników i minutnik"],
+  it: ["Prepara il drink", "Lista degli ingredienti", "Lista ingredienti e timer"],
+};
+
+function usesShaker(recipe) {
+  return /shak|wstrzą|agitare|agita /i.test(recipe.method);
+}
+
 export function bartenderButton(recipe, text, language) {
   const words = copy[language];
   const button = document.createElement("button");
   button.className = "pour-open";
-  button.textContent = words[0];
+  button.setAttribute("aria-haspopup", "dialog");
+  const [action, checklist, timed] = cards[language];
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  const shaker = document.createElementNS(icon.namespaceURI, "path");
+  shaker.setAttribute("transform", "rotate(22 12 12)");
+  shaker.setAttribute("d", "M9 5V2h6v3m-7 0h8l3 5-2 12H7L5 10zM5 10h14M9 13l.7 6");
+  icon.append(shaker);
+  const label = document.createElement("span");
+  label.textContent = action;
+  const subtitle = document.createElement("small");
+  subtitle.textContent = usesShaker(recipe) ? timed : checklist;
+  label.append(subtitle);
+  button.append(icon, label);
   button.onclick = () => openBar(recipe, text, words, language);
   return button;
 }
@@ -142,7 +166,7 @@ function openBar(
   }
   const timer = add("div");
   timer.className = "shake";
-  if (!/shak|wstrzą|agitare|agita /i.test(recipe.method)) timer.remove();
+  if (!usesShaker(recipe)) timer.remove();
   const duration = Number(recipe.method.match(/(\d+)(?:–\d+)? se[ck]/)?.[1] ?? 12) * 1000;
   let remaining = duration,
     interval,

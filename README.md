@@ -22,7 +22,7 @@ language without losing your place.
 
 ## Bartender view
 
-Open a recipe and choose **Bartender view**. Select 1× to 4× before checking
+Open a recipe and choose **Make this drink**. Select 1× to 4× before checking
 off each ingredient. Changing servings resets the checklist and timer without
 changing your basket. Shaken drinks use the first listed time or a 12-second
 default. The timer chimes when shaking ends if audio is available.

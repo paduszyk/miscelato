@@ -2156,7 +2156,48 @@ button.pour-open {
   text-decoration: none;
   border: 1px solid var(--rule);
 }
-button.pour-open,
+button.pour-open {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 10px 14px;
+  margin: 6px 0;
+  background: #f4e7d8;
+  border-color: #e5ccba;
+  text-align: left;
+  color: var(--wine);
+}
+button.pour-open:hover {
+  border-color: var(--wine);
+}
+.pour-open svg {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  background: var(--wine);
+  padding: 6px;
+  border-radius: 50%;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.pour-open small {
+  display: block;
+  font: 0.8125rem/1.6 system-ui;
+  color: #76564b;
+}
+.pour-open::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  margin-left: auto;
+}
 .pour button[aria-pressed="true"],
 .pour .shake button:first-of-type {
   background: var(--wine);
