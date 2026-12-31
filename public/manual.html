@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Miscelato — Lista zakupów</title>
+    <title>Miscelato — Centrum pomocy</title>
     <link rel="icon" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./assets/style.css" />
     <script type="module" src="./assets/manual.js"></script>
@@ -18,13 +18,105 @@
       </div>
     </header>
     <main>
+      <h1 id="help-title">Centrum pomocy</h1>
+      <div id="help-search" role="search" hidden>
+        <input type="search" aria-controls="help-results" />
+        <div role="status"></div>
+        <ul id="help-results"></ul>
+      </div>
+      <details id="contents" hidden>
+        <summary></summary>
+        <ol></ol>
+      </details>
       <article lang="pl">
-        <h1>Lista zakupów</h1>
+        <h2 data-topic="getting-started">Pierwsze kroki</h2>
+        <p>
+          Wybierz nazwę drinka, żeby rozwinąć przepis. Zobaczysz składniki, ilości i sposób
+          przygotowania. Wybierz nazwę ponownie, żeby zwinąć przepis.
+        </p>
+        <h3 data-topic="navigation">Poruszanie się po karcie</h3>
+        <p>
+          Wybierz flagę, żeby przeczytać otwarty przepis w innym języku. Aby poznać szkło i
+          akcesoria barowe, otwórz <b>Przewodnik</b>. Do przepisów wrócisz przyciskiem
+          <b>Wróć do karty</b>.
+        </p>
+        <p>
+          Jeśli nie wiesz, co wybrać, uruchom <b>Quiz</b> lub wybierz <b>Losuj</b>, żeby otworzyć
+          losowy przepis z bieżących wyników.
+        </p>
+        <h3 data-topic="search">Jak znaleźć drinka</h3>
+        <p>
+          Wpisz w polu wyszukiwania nazwę drinka, składnik, kategorię lub smak. Spróbuj wpisać
+          <b>gin</b>. Wyniki zmieniają się w trakcie pisania. Usuń tekst, żeby zostawić tylko
+          wybrane filtry.
+        </p>
+        <h3 data-topic="filters">Łączenie filtrów</h3>
+        <p>
+          W grupie <b>Baza alkoholowa</b> zaznacz <b>Gin</b> i <b>Wódka</b>. Zobaczysz drinki z
+          ginem lub wódką. Następnie w grupie <b>Smak</b> wybierz <b>Cytrusowy</b>. Zostaną tylko
+          cytrusowe drinki z jedną z tych baz lub z obiema.
+        </p>
+        <p>
+          W grupie <b>Kategoria</b> możesz dodatkowo wybrać styl drinka. Jeśli nie ma wyników,
+          odznacz jedną z opcji lub wybierz <b>Wyczyść filtry</b>, żeby usunąć też wpisany tekst i
+          wrócić do pełnej karty.
+        </p>
+        <h3 data-topic="favorites">Ulubione</h3>
+        <p>
+          Wybierz serce obok plusa, żeby zapisać przepis. Włącz <b>Ulubione</b>, żeby przeglądać
+          zapisane drinki. Wyszukiwanie i filtry nadal działają.
+        </p>
+        <p>
+          Wyłącz <b>Ulubione</b>, żeby znów widzieć pozostałe drinki. Aby usunąć przepis z
+          ulubionych, wybierz jego serce ponownie. Jeśli przeglądarka blokuje zapis danych, ulubione
+          znikną po opuszczeniu strony.
+        </p>
+        <h2 data-topic="recipes">Od przepisu do drinka</h2>
+        <p>
+          Otwórz przepis i sprawdź ilości składników na jedną porcję. Odmierz płyny w podanych
+          jednostkach. W sekcji <b>Przygotowanie</b> sprawdź kolejność czynności. Jeśli przepis
+          zawiera sekcję <b>Dekoracja</b>, przygotuj też te dodatki.
+        </p>
+        <h3 data-topic="bartender">Widok barmana</h3>
+        <p>
+          Wybierz <b>Przygotuj drink</b>, a następnie od 1× do 4×. Przy 2× zamiast 30 ml zobaczysz
+          60 ml. Zaznaczaj składniki w miarę dodawania ich do drinka.
+        </p>
+        <p>
+          Zmiana liczby porcji zeruje minutnik i usuwa zaznaczenia. Koszyk pozostaje bez zmian.
+          Zamknięcie widoku kończy przygotowanie i usuwa postęp.
+        </p>
+        <h3 data-topic="timer">Minutnik i ekran</h3>
+        <p>
+          Przy drinkach z shakera naciśnij ▶, gdy zaczynasz wstrząsać. Możesz wstrzymać odliczanie,
+          wznowić je lub zacząć od nowa. Minutnik odlicza pierwszy podany w przepisie czas lub
+          domyślnie 12 sekund. Na końcu pojawi się komunikat <b>Gotowe</b> i, jeśli dźwięk jest
+          dostępny, usłyszysz sygnał.
+        </p>
+        <p>
+          Opcja <b>Nie wygaszaj ekranu</b> jest domyślnie włączona, jeśli przeglądarka na to
+          pozwala. Odznacz ją, żeby przywrócić zwykłe wygaszanie ekranu.
+        </p>
+        <h2 data-topic="discovery-help">Quiz i przewodnik</h2>
+        <h3 data-topic="quiz-help">Dobierz drink w quizie</h3>
+        <p>
+          Otwórz <b>Quiz</b> i wybierz po jednej odpowiedzi na 12 losowo dobranych pytań. Aby
+          przerwać rundę i rozpocząć nową, wybierz <b>Zacznij od nowa</b>. Przy polecanym drinku
+          wybierz <b>Zobacz przepis</b> lub <b>Spróbuj ponownie</b>.
+        </p>
+        <h3 data-topic="bar-guide">Sprawdź pojęcie w przewodniku</h3>
+        <p>
+          Otwórz <b>Przewodnik</b> i wybierz temat. Jeśli nie znasz rodzaju kieliszka, wybierz
+          <b>Szkło i lód</b>. Opisy narzędzi znajdziesz w sekcji <b>Akcesoria barmańskie</b>.
+          Pozostałe tematy obejmują dekoracje, alkohole bazowe, likiery i wina. Wybierz
+          <b>Wróć do karty</b>, aby znów przeglądać przepisy.
+        </p>
+        <h2 data-topic="shopping-list">Lista zakupów</h2>
         <p>
           W koszyku wybierz <b>Moje drinki</b>, żeby przygotować własne zamówienie, lub
           <b>Impreza</b>, żeby zebrać zamówienia gości.
         </p>
-        <h2>Przygotuj zamówienie</h2>
+        <h3 data-topic="order">Przygotuj zamówienie</h3>
         <p>
           Przy każdym drinku ustaw liczbę porcji przyciskami + i −. Możesz wybrać do 99 porcji
           jednego drinka. Przy zerze znika on z koszyka.
@@ -34,7 +126,7 @@
           wyślij pobrany plik organizatorowi. Po zmianie zamówienia wyślij nowy plik z tej samej
           listy.
         </p>
-        <h2>Zbierz zamówienia gości</h2>
+        <h3 data-topic="party">Zbierz zamówienia gości</h3>
         <p>
           Wybierz <b>Impreza</b> i wpisz nazwę imprezy. Wybierz <b>Dodaj moje drinki</b>, żeby
           uwzględnić swoje zamówienie. Po każdej zmianie dodaj je ponownie.
@@ -43,13 +135,26 @@
           Wybierz <b>Importuj pliki gości</b> i zaznacz jeden lub kilka plików JSON. Możesz też
           dołączyć gości z zapisanej imprezy. Sprawdź liczbę gości i porcji.
         </p>
-        <h2>Wybierz wersję zamówienia</h2>
+        <p>
+          Jeśli gość rezygnuje, wybierz <b>Usuń</b> przy jego zamówieniu. Sprawdź imię i drinki, a
+          następnie potwierdź usunięcie.
+        </p>
+        <h3 data-topic="changes">Wybierz wersję zamówienia</h3>
         <p>
           Identyczne kopie są pomijane. Gdy zmieni się zamówienie o tym samym identyfikatorze,
           wybierz <b>Zastąp</b> dla nowej wersji, <b>Zachowaj obecną</b> dla starej lub
           <b>Dodaj osobno</b>, żeby policzyć obie. <b>Anuluj</b> przerywa cały import.
         </p>
-        <h2>Zrób zakupy</h2>
+        <p>
+          Ania zmienia zamówienie z dwóch porcji na trzy i przesyła nowy plik z tej samej listy. Po
+          ponownym imporcie wybierz <b>Zastąp</b>, żeby policzyć trzy porcje. Opcja
+          <b>Dodaj osobno</b> dałaby łącznie pięć.
+        </p>
+        <h3 data-topic="shopping">Zrób zakupy</h3>
+        <p>
+          Jeśli robisz zakupy dla wszystkich, otwórz <b>Impreza</b>. Lista sumuje ilości składników
+          ze wszystkich zamówień gości. Twoje drinki liczą się dopiero po dodaniu ich do imprezy.
+        </p>
         <p>
           Rozwiń sekcję <b>Lista zakupów</b> pod zamówieniem lub listą gości. Zaznaczaj kupione
           składniki. Gdy potrzebna ilość wzrośnie, składnik znów pojawi się jako niezaznaczony.
@@ -59,7 +164,7 @@
           <b>Kopiuj listę</b> kopiuje składniki, ilości i zaznaczenia bez imion gości. Jeśli
           przeglądarka zablokuje dostęp do schowka, skopiuj zaznaczony tekst ręcznie.
         </p>
-        <h2>Zapisz lub przywróć dane</h2>
+        <h3 data-topic="restore">Zapisz lub przywróć dane</h3>
         <p>
           W trybie imprezy <b>Eksportuj JSON</b> zapisuje imiona i zamówienia wszystkich gości.
           Udostępniaj plik tylko zaufanym osobom. Zaznaczenia zostają w przeglądarce, osobno dla
@@ -71,18 +176,152 @@
           trybu i nie przekracza limitu porcji.
         </p>
         <p>
+          Aby przenieść imprezę na inne urządzenie, wyeksportuj ją, prześlij plik i otwórz na drugim
+          urządzeniu tryb <b>Impreza</b>. Wybierz <b>Wczytaj JSON</b>. Jeśli chcesz tylko dopisać
+          gości do obecnej imprezy, wybierz <b>Importuj pliki gości</b>. Pliki JSON nie zawierają
+          zaznaczeń z listy zakupów.
+        </p>
+        <h3 data-topic="start-over">Zacznij z pustą listą</h3>
+        <p>
           <b>Wyczyść listę</b> lub <b>Usuń imprezę</b> usuwa po potwierdzeniu dane i zaznaczenia
           tylko w wybranym trybie. Nowa lista ma inny identyfikator. Pobrane pliki pozostają na
           urządzeniu.
         </p>
+        <h2 data-topic="privacy">Prywatność i dane</h2>
+        <p>
+          Karta jest przeznaczona dla osób pełnoletnich (18+). Opcja <b>Zapamiętaj mnie</b> zapisuje
+          w pliku cookie wyłącznie potwierdzenie wieku na 180 dni. Jeśli jej nie zaznaczysz lub
+          usuniesz plik cookie, przy kolejnej wizycie znów pojawi się pytanie o wiek.
+        </p>
+        <p>
+          Niezależnie od tej opcji przeglądarka może zapisać język, ulubione, koszyk, dane imprezy,
+          imiona, zamówienia gości i zaznaczenia na liście zakupów. Inne osoby używające tego samego
+          profilu mogą je zobaczyć.
+        </p>
+        <h3 data-topic="delete-data">Jak usunąć dane?</h3>
+        <p>
+          Najpierw wyeksportuj zamówienia, które chcesz zachować. W ustawieniach przeglądarki znajdź
+          dane witryn, wybierz tę witrynę i usuń jej dane oraz pliki cookie. Utracisz też ulubione i
+          zaznaczenia. Pobrane pliki JSON z imionami i zamówieniami usuń osobno.
+        </p>
+        <h2 data-topic="troubleshooting">Rozwiązywanie problemów</h2>
+        <h3 data-topic="missing-orders">Gdzie są moje zamówienia?</h3>
+        <p>
+          Sprawdź, czy korzystasz z tego samego urządzenia, adresu strony i profilu przeglądarki. W
+          koszyku sprawdź oba tryby. Jeśli przeglądarka blokuje zapis, wybierz
+          <b>Eksportuj JSON</b> przed zamknięciem strony.
+        </p>
+        <h3 data-topic="file-errors">Dlaczego plik się nie wczytuje?</h3>
+        <p>
+          Użyj oryginalnego pliku z Miscelato. Wybierz <b>Moje drinki</b> dla własnej listy lub
+          <b>Impreza</b> dla całej imprezy, a następnie <b>Wczytaj JSON</b>. Jeśli plik gościa jest
+          uszkodzony, poproś o ponowny eksport.
+        </p>
+        <h3 data-topic="screen-timeout">Dlaczego ekran gaśnie?</h3>
+        <p>
+          W widoku barmana sprawdź opcję <b>Nie wygaszaj ekranu</b> i pozostaw kartę na pierwszym
+          planie. Jeśli funkcja jest niedostępna, sprawdź czas wygaszania ekranu w ustawieniach
+          urządzenia.
+        </p>
+        <h2 data-topic="faq">Częste pytania</h2>
+        <p>
+          <b>Czy mogę wysłać listę bez imion?</b> Tak. Wybierz <b>Kopiuj listę</b> i wklej tekst do
+          wiadomości. Plik JSON imprezy zawiera imiona i zamówienia.
+        </p>
+        <p>
+          <b>Czy 2× w widoku barmana dodaje dwie porcje do koszyka?</b> Nie. Ustaw liczbę porcji
+          przyciskiem + przy drinku w karcie.
+        </p>
+        <p>
+          <b>Dlaczego składnik znów jest niezaznaczony?</b> Po zmianie zamówienia może być go
+          potrzeba więcej. Sprawdź nową ilość przed ponownym zaznaczeniem.
+        </p>
       </article>
       <article lang="en">
-        <h1>Shopping list</h1>
+        <h2 data-topic="getting-started">Getting started</h2>
+        <p>
+          Select a drink’s name to see its ingredients, quantities and preparation steps. Select the
+          name again to close the recipe.
+        </p>
+        <h3 data-topic="navigation">Finding your way around</h3>
+        <p>
+          Choose a flag to read the open recipe in another language. To look up glassware or tools,
+          open the <b>Bar guide</b>. Select <b>Back to menu</b> to return to the recipes.
+        </p>
+        <p>
+          Unsure what to make? Take the <b>Quiz</b> for a recommendation or select
+          <b>Surprise me</b> to open a random recipe from your current results.
+        </p>
+        <h3 data-topic="search">Find a drink</h3>
+        <p>
+          Type a drink name, ingredient, category or flavor into the search box. Try <b>gin</b>.
+          Results update as you type. Delete the text to keep just your filters.
+        </p>
+        <h3 data-topic="filters">Combine filters</h3>
+        <p>
+          Under <b>Alcohol base</b>, select <b>Gin</b> and <b>Vodka</b>. You’ll see drinks with
+          either spirit. Now select <b>Citrus</b> under <b>Flavor</b>. Only citrus drinks with gin,
+          vodka or both remain.
+        </p>
+        <p>
+          Use <b>Category</b> to narrow the results to a style of drink. If nothing matches, uncheck
+          an option or select <b>Reset filters</b> to clear the search too and see the full menu.
+        </p>
+        <h3 data-topic="favorites">Favorites</h3>
+        <p>
+          Select the heart beside the plus sign to save a recipe. Turn on <b>Favorites</b> to browse
+          your saved drinks. Search and filters still apply.
+        </p>
+        <p>
+          Turn off <b>Favorites</b> to see other drinks again. To remove a saved recipe, select its
+          heart again. If your browser blocks local storage, your favorites disappear when you leave
+          the page.
+        </p>
+        <h2 data-topic="recipes">Making a drink</h2>
+        <p>
+          Open a recipe to see amounts for one serving. Measure liquids in the units shown. Read
+          <b>Method</b> for the order of the steps. If there’s a <b>Garnish</b> section, set those
+          items aside before you start.
+        </p>
+        <h3 data-topic="bartender">Bartender view</h3>
+        <p>
+          Select <b>Make this drink</b>, then choose 1× to 4×. At 2×, for example, 30 ml becomes 60
+          ml. Check off each ingredient as you add it.
+        </p>
+        <p>
+          Changing servings clears the checkmarks and resets the timer. Your basket stays the same.
+          Closing this view discards your progress.
+        </p>
+        <h3 data-topic="timer">Shake timer and screen</h3>
+        <p>
+          For shaken drinks, press ▶ when you start shaking. You can pause, resume or reset the
+          countdown. The timer uses the first time in the recipe or defaults to 12 seconds. Look for
+          <b>Done</b> and listen for a chime if sound is available.
+        </p>
+        <p>
+          <b>Keep screen awake</b> is on by default if your browser supports it. Uncheck it to let
+          the screen sleep as usual.
+        </p>
+        <h2 data-topic="discovery-help">Quiz and bar guide</h2>
+        <h3 data-topic="quiz-help">Get a recommendation</h3>
+        <p>
+          Open <b>Quiz</b> and choose one answer for each of 12 randomly selected questions. Select
+          <b>Reset quiz</b> to start over mid-round. When your suggested drink appears, select
+          <b>View recipe</b> or <b>Try again</b> for another round.
+        </p>
+        <h3 data-topic="bar-guide">Look up a term</h3>
+        <p>
+          Open the <b>Bar guide</b> and choose a topic. For an unfamiliar glass, select
+          <b>Glassware and ice</b>. For equipment, choose <b>Bar tools</b>. The other topics cover
+          garnishes, base spirits, liqueurs and wines. Select <b>Back to menu</b> to browse recipes
+          again.
+        </p>
+        <h2 data-topic="shopping-list">Shopping list</h2>
         <p>
           Open the basket and choose <b>My drinks</b> for your own order or <b>Party</b> to collect
           orders from guests.
         </p>
-        <h2>Send your order</h2>
+        <h3 data-topic="order">Send your order</h3>
         <p>
           Use + and − beside each drink to choose up to 99 servings of that drink. Set it to zero to
           remove it from the basket.
@@ -92,7 +331,7 @@
           send the downloaded file to your host. If you change your mind, edit the same list and
           send a fresh export.
         </p>
-        <h2>Collect guest orders</h2>
+        <h3 data-topic="party">Collect guest orders</h3>
         <p>
           Choose <b>Party</b> and enter a party name. Choose <b>Add my drinks</b> to include your
           own order. Repeat this step after changing your drinks.
@@ -101,13 +340,26 @@
           Choose <b>Import guest files</b> and select one or more JSON files. You can also bring in
           guests from a saved party. Check the guest and serving totals.
         </p>
-        <h2>Resolve changes</h2>
+        <p>
+          If a guest cancels, select <b>Remove</b> beside their order. Check the name and drinks
+          before confirming.
+        </p>
+        <h3 data-topic="changes">Resolve changes</h3>
         <p>
           Identical copies are skipped. When an order with the same ID changes, choose
           <b>Replace</b> for the new version, <b>Keep current</b> for the old one or
           <b>Add separately</b> to count both. <b>Cancel</b> stops the whole import.
         </p>
-        <h2>Shop and share</h2>
+        <p>
+          Anna changes her order from two servings to three and sends a new export of the same list.
+          Import it and choose <b>Replace</b> to count three servings. <b>Add separately</b> would
+          count five.
+        </p>
+        <h3 data-topic="shopping">Shop and share</h3>
+        <p>
+          Shopping for everyone? Open <b>Party</b> to see ingredient totals across all guest orders.
+          Your own drinks count only once you’ve added them to the party.
+        </p>
         <p>
           Expand <b>Shopping list</b> below your order or guest list. Tick ingredients as you buy
           them. If the amount needed increases, that item becomes unchecked. Check the recipes for
@@ -117,7 +369,7 @@
           <b>Copy list</b> copies ingredients, amounts and checkmarks without guest names. If the
           browser blocks clipboard access, copy the selected text manually.
         </p>
-        <h2>Save or restore</h2>
+        <h3 data-topic="restore">Save or restore</h3>
         <p>
           In Party mode, <b>Export JSON</b> saves all guest names and orders. Share the file only
           with trusted recipients. Checkmarks stay in this browser, separately for each mode.
@@ -128,18 +380,153 @@
           mode and respects the serving limit.
         </p>
         <p>
+          To move a party to another device, export it, transfer the file and open <b>Party</b> on
+          the other device. Choose <b>Load JSON</b>. To bring guests into an existing party, use
+          <b>Import guest files</b>. JSON files leave out shopping checkmarks.
+        </p>
+        <h3 data-topic="start-over">Start with an empty list</h3>
+        <p>
           After confirmation, <b>Clear list</b> or <b>Clear party</b> removes the active record and
           its checkmarks. The next record gets a new ID. The other mode and downloaded files stay
           intact.
         </p>
+        <h2 data-topic="privacy">Privacy and storage</h2>
+        <p>
+          The menu is for adults aged 18 and over. <b>Remember me</b> saves only your age
+          confirmation in a cookie for 180 days. If you leave it unchecked or delete the cookie,
+          you’ll be asked again on your next visit.
+        </p>
+        <p>
+          Either way, your browser can save your language, favorites, basket, party details, names,
+          guest orders and shopping checkmarks. Anyone using the same browser profile may see them.
+        </p>
+        <h3 data-topic="delete-data">How do I delete my data?</h3>
+        <p>
+          Export any orders you want to keep first. In your browser settings, find site data, select
+          this site and clear its data and cookies. This also removes favorites and checkmarks.
+          Delete downloaded JSON files containing names and orders separately.
+        </p>
+        <h2 data-topic="troubleshooting">Troubleshooting</h2>
+        <h3 data-topic="missing-orders">Where are my orders?</h3>
+        <p>
+          Check that you’re using the same device, site address and browser profile. Check both
+          basket modes. If your browser blocks storage, select <b>Export JSON</b> before leaving the
+          page.
+        </p>
+        <h3 data-topic="file-errors">Why won’t my file load?</h3>
+        <p>
+          Use the original Miscelato export. Choose <b>My drinks</b> for a personal list or
+          <b>Party</b> for a whole party, then select <b>Load JSON</b>. If a guest file is damaged,
+          ask the guest for a fresh export.
+        </p>
+        <h3 data-topic="screen-timeout">Why does my screen go dark?</h3>
+        <p>
+          Check <b>Keep screen awake</b> in Bartender view and keep the tab visible. If the feature
+          is unavailable, check your device’s screen timeout settings.
+        </p>
+        <h2 data-topic="faq">Frequently asked questions</h2>
+        <p>
+          <b>Can I share a list without names?</b> Yes. Select <b>Copy list</b> and paste the text
+          into a message. The party JSON file includes names and orders.
+        </p>
+        <p>
+          <b>Does 2× in Bartender view add two servings to my basket?</b> No. Use + beside the drink
+          in the menu to set the number of servings in your basket.
+        </p>
+        <p>
+          <b>Why is an ingredient unchecked again?</b> An updated order may require more of it.
+          Check the new amount before ticking it again.
+        </p>
       </article>
       <article lang="it">
-        <h1>Lista della spesa</h1>
+        <h2 data-topic="getting-started">Primi passi</h2>
+        <p>
+          Seleziona il nome di un cocktail per vedere gli ingredienti, le dosi e la preparazione.
+          Seleziona di nuovo il nome per chiudere la ricetta.
+        </p>
+        <h3 data-topic="navigation">Come orientarsi nella carta</h3>
+        <p>
+          Scegli una bandiera per leggere la ricetta aperta in un’altra lingua. Per conoscere i
+          bicchieri e gli strumenti, apri la <b>Guida al bar</b>. Seleziona
+          <b>Torna alla carta</b> per tornare alle ricette.
+        </p>
+        <p>
+          Non sai cosa preparare? Fai il <b>Quiz</b> per ricevere un consiglio oppure seleziona
+          <b>Sorprendimi</b> per aprire una ricetta a caso tra i risultati attuali.
+        </p>
+        <h3 data-topic="search">Trova un cocktail</h3>
+        <p>
+          Digita il nome di un cocktail, un ingrediente, una categoria o un gusto nel campo di
+          ricerca. Prova con <b>gin</b>. I risultati si aggiornano mentre scrivi. Cancella il testo
+          per mantenere solo i filtri.
+        </p>
+        <h3 data-topic="filters">Combina i filtri</h3>
+        <p>
+          In <b>Base alcolica</b> seleziona <b>Gin</b> e <b>Vodka</b>. Vedrai i cocktail con almeno
+          uno dei due distillati. Ora scegli <b>Agrumato</b> in <b>Gusto</b>. Rimarranno solo i
+          cocktail agrumati con gin, vodka o entrambi.
+        </p>
+        <p>
+          Usa <b>Categoria</b> per scegliere anche lo stile del cocktail. Se non trovi risultati,
+          deseleziona un’opzione oppure scegli <b>Azzera filtri</b> per cancellare anche la ricerca
+          e rivedere tutta la carta.
+        </p>
+        <h3 data-topic="favorites">Preferiti</h3>
+        <p>
+          Seleziona il cuore accanto al segno più per salvare una ricetta. Attiva
+          <b>Preferiti</b> per vedere i cocktail salvati. La ricerca e i filtri restano attivi.
+        </p>
+        <p>
+          Disattiva <b>Preferiti</b> per rivedere gli altri cocktail. Per rimuovere una ricetta dai
+          preferiti, seleziona di nuovo il cuore. Se il browser blocca il salvataggio locale, i
+          preferiti andranno persi quando lasci la pagina.
+        </p>
+        <h2 data-topic="recipes">Dalla ricetta al cocktail</h2>
+        <p>
+          Apri una ricetta per vedere le dosi per una porzione. Misura i liquidi nelle unità
+          indicate. Leggi la sezione <b>Preparazione</b> per conoscere l’ordine dei passaggi. Se
+          trovi la sezione <b>Guarnizione</b>, prepara anche gli elementi decorativi.
+        </p>
+        <h3 data-topic="bartender">Vista barman</h3>
+        <p>
+          Seleziona <b>Prepara il drink</b> e scegli da 1× a 4×. Con 2×, per esempio, 30 ml
+          diventano 60 ml. Spunta ogni ingrediente man mano che lo aggiungi.
+        </p>
+        <p>
+          Se cambi il numero di porzioni, le spunte si cancellano e il timer si azzera. Il carrello
+          resta invariato. Quando chiudi la vista, perdi i progressi.
+        </p>
+        <h3 data-topic="timer">Timer e schermo</h3>
+        <p>
+          Per i cocktail da shakerare, premi ▶ quando inizi ad agitare lo shaker. Puoi mettere in
+          pausa il conto alla rovescia, riprenderlo o azzerarlo. Il timer usa il primo tempo
+          indicato nella ricetta o, in mancanza di indicazioni, 12 secondi. Alla fine compare
+          <b>Fatto</b> e, se l’audio è disponibile, senti un segnale.
+        </p>
+        <p>
+          L’opzione <b>Mantieni lo schermo acceso</b> è attiva se il browser lo consente.
+          Deselezionala per permettere allo schermo di spegnersi come di consueto.
+        </p>
+        <h2 data-topic="discovery-help">Quiz e guida al bar</h2>
+        <h3 data-topic="quiz-help">Trova un cocktail su misura</h3>
+        <p>
+          Apri il <b>Quiz</b> e scegli una risposta per ciascuna delle 12 domande estratte a caso.
+          Per ripartire durante il quiz, seleziona <b>Ricomincia</b>. Quando appare il cocktail
+          consigliato, scegli <b>Vedi la ricetta</b> oppure <b>Riprova</b> per un altro giro.
+        </p>
+        <h3 data-topic="bar-guide">Consulta la guida</h3>
+        <p>
+          Apri la <b>Guida al bar</b> e scegli un argomento. Per un bicchiere che non conosci,
+          seleziona <b>Bicchieri e ghiaccio</b>. Per le attrezzature, scegli
+          <b>Strumenti da bar</b>. Le altre sezioni trattano guarnizioni, distillati di base,
+          liquori e vini. Seleziona <b>Torna alla carta</b> per rivedere le ricette.
+        </p>
+        <h2 data-topic="shopping-list">Lista della spesa</h2>
         <p>
           Apri il carrello e scegli <b>I miei drink</b> per il tuo ordine o <b>Festa</b> per
           raccogliere gli ordini degli ospiti.
         </p>
-        <h2>Invia il tuo ordine</h2>
+        <h3 data-topic="order">Invia il tuo ordine</h3>
         <p>
           Usa + e − accanto a ogni drink per scegliere fino a 99 porzioni di quel drink. Portalo a
           zero per toglierlo dal carrello.
@@ -149,7 +536,7 @@
           <b>Esporta JSON</b> e invia il file scaricato a chi organizza la festa. Se cambi idea,
           modifica la stessa lista e invia il nuovo file.
         </p>
-        <h2>Raccogli gli ordini</h2>
+        <h3 data-topic="party">Raccogli gli ordini</h3>
         <p>
           Scegli <b>Festa</b> e inserisci il nome della festa. Scegli
           <b>Aggiungi i miei drink</b> per includere il tuo ordine. Ripeti il passaggio dopo ogni
@@ -159,14 +546,28 @@
           Scegli <b>Importa file degli ospiti</b> e seleziona uno o più file JSON. Puoi anche
           aggiungere gli ospiti di una festa salvata. Controlla il numero di ospiti e di porzioni.
         </p>
-        <h2>Gestisci le modifiche</h2>
+        <p>
+          Se un ospite non partecipa più, seleziona <b>Rimuovi</b> accanto al suo ordine. Controlla
+          il nome e i cocktail prima di confermare.
+        </p>
+        <h3 data-topic="changes">Gestisci le modifiche</h3>
         <p>
           Le copie identiche vengono ignorate. Se cambia un ordine con lo stesso ID, scegli
           <b>Sostituisci</b> per la nuova versione, <b>Mantieni attuale</b> per la precedente o
           <b>Aggiungi a parte</b> per contare entrambe. <b>Annulla</b> interrompe l’intera
           importazione.
         </p>
-        <h2>Fai la spesa</h2>
+        <p>
+          Anna passa da due porzioni a tre e ti invia una nuova esportazione della stessa lista.
+          Importa il file e scegli <b>Sostituisci</b> per contare tre porzioni. Con
+          <b>Aggiungi a parte</b> ne conteresti cinque.
+        </p>
+        <h3 data-topic="shopping">Fai la spesa</h3>
+        <p>
+          Fai la spesa per tutti? Apri <b>Festa</b> per vedere le quantità totali degli ingredienti
+          per tutti gli ordini. I tuoi drink vengono conteggiati solo dopo che li hai aggiunti alla
+          festa.
+        </p>
         <p>
           Apri <b>Lista della spesa</b> sotto il tuo ordine o l’elenco degli ospiti. Spunta gli
           ingredienti acquistati. Se la quantità necessaria aumenta, la spunta viene tolta.
@@ -176,7 +577,7 @@
           <b>Copia lista</b> copia ingredienti, quantità e spunte senza i nomi degli ospiti. Se il
           browser blocca l’accesso agli appunti, copia manualmente il testo selezionato.
         </p>
-        <h2>Salva o ripristina</h2>
+        <h3 data-topic="restore">Salva o ripristina</h3>
         <p>
           In modalità Festa, <b>Esporta JSON</b> salva i nomi e gli ordini di tutti gli ospiti.
           Condividi il file solo con persone di fiducia. Le spunte restano nel browser, separate per
@@ -188,9 +589,65 @@
           corrisponda alla modalità scelta e rispetti il limite di porzioni.
         </p>
         <p>
+          Per trasferire una festa su un altro dispositivo, esportala, trasferisci il file e apri
+          <b>Festa</b> sul nuovo dispositivo. Scegli <b>Carica JSON</b>. Per aggiungere ospiti a una
+          festa esistente, usa <b>Importa file degli ospiti</b>. I file JSON non includono le spunte
+          della lista della spesa.
+        </p>
+        <h3 data-topic="start-over">Riparti con una lista vuota</h3>
+        <p>
           Dopo la conferma, <b>Svuota lista</b> o <b>Cancella festa</b> elimina i dati e le spunte
           della modalità attiva. Il nuovo elenco avrà un altro ID. L’altra modalità e i file
           scaricati restano invariati.
+        </p>
+        <h2 data-topic="privacy">Privacy e dati</h2>
+        <p>
+          La carta è riservata a chi ha almeno 18 anni. <b>Ricordami</b> salva in un cookie solo la
+          conferma dell’età per 180 giorni. Se non selezioni questa opzione o elimini il cookie,
+          alla prossima visita dovrai confermare di nuovo l’età.
+        </p>
+        <p>
+          In entrambi i casi il browser può salvare lingua, preferiti, carrello, dati della festa,
+          nomi, ordini degli ospiti e spunte della lista della spesa. Chi usa lo stesso profilo del
+          browser può vederli.
+        </p>
+        <h3 data-topic="delete-data">Come elimino i miei dati?</h3>
+        <p>
+          Esporta prima gli ordini che vuoi conservare. Nelle impostazioni del browser cerca i dati
+          dei siti, seleziona questo sito ed elimina i dati e i cookie. Perderai anche i preferiti e
+          le spunte. Elimina separatamente i file JSON scaricati che contengono nomi e ordini.
+        </p>
+        <h2 data-topic="troubleshooting">Risoluzione dei problemi</h2>
+        <h3 data-topic="missing-orders">Dove sono i miei ordini?</h3>
+        <p>
+          Verifica di usare lo stesso dispositivo, lo stesso indirizzo del sito e lo stesso profilo
+          del browser. Controlla entrambe le modalità del carrello. Se il browser blocca il
+          salvataggio, scegli <b>Esporta JSON</b> prima di lasciare la pagina.
+        </p>
+        <h3 data-topic="file-errors">Perché il file non si carica?</h3>
+        <p>
+          Usa il file originale esportato da Miscelato. Scegli <b>I miei drink</b> per una lista
+          personale o <b>Festa</b> per una festa intera, poi seleziona <b>Carica JSON</b>. Se il
+          file di un ospite è danneggiato, chiedigli di esportarlo di nuovo.
+        </p>
+        <h3 data-topic="screen-timeout">Perché lo schermo si spegne?</h3>
+        <p>
+          Controlla <b>Mantieni lo schermo acceso</b> nella vista barman e lascia la scheda in primo
+          piano. Se la funzione non è disponibile, controlla il tempo di spegnimento dello schermo
+          nelle impostazioni del dispositivo.
+        </p>
+        <h2 data-topic="faq">Domande frequenti</h2>
+        <p>
+          <b>Posso condividere la lista senza i nomi?</b> Sì. Seleziona <b>Copia lista</b> e incolla
+          il testo in un messaggio. Il file JSON della festa include nomi e ordini.
+        </p>
+        <p>
+          <b>Se scelgo 2× nella vista barman aggiungo due porzioni al carrello?</b> No. Usa +
+          accanto al cocktail nella carta per impostare il numero di porzioni nel carrello.
+        </p>
+        <p>
+          <b>Perché è sparita la spunta da un ingrediente?</b> Un ordine aggiornato può richiederne
+          di più. Controlla la nuova quantità prima di spuntarlo di nuovo.
         </p>
       </article>
       <a id="return-menu" href="./">Miscelato</a>

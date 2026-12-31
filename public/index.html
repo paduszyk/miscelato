@@ -91,6 +91,24 @@
       </div>
       <button id="guide-toggle" aria-controls="guide" aria-expanded="false"></button>
       <button id="quiz-toggle" aria-haspopup="dialog" aria-controls="quiz" hidden>Quiz</button>
+      <a id="nav-help" href="./manual.html" target="_blank" rel="noopener">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <g id="help-symbol">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1" />
+          </g>
+        </svg>
+        <span></span>
+      </a>
       <button id="basket" aria-haspopup="dialog" hidden>
         <svg
           width="23"
@@ -152,6 +170,7 @@
         <div class="planner-actions">
           <button id="add-files"></button><button id="add-own"></button>
         </div>
+        <a data-help="party"></a>
         <div id="party-total"></div>
         <div id="guests"></div>
         <details class="shopping">
@@ -163,6 +182,7 @@
         <button id="save-json"></button><button id="open-json"></button>
         <button id="clear-orders"></button>
       </div>
+      <a data-help="restore"></a>
       <input type="file" id="planner-files" accept=".json,application/json" hidden />
       <div role="status" id="planner-status"></div>
     </dialog>
@@ -192,6 +212,7 @@
             </svg>
           </button>
         </form>
+        <a data-help="quiz-help"></a>
         <div id="quiz-panel"></div>
       </dialog>
       <search aria-labelledby="filters-heading" hidden>
@@ -230,6 +251,7 @@
         </details>
         <output></output>
         <button id="reset-filters" type="button"></button>
+        <a data-help="filters"></a>
       </search>
       <p role="status"></p>
       <noscript>
@@ -245,6 +267,7 @@
       </div>
     </main>
     <main id="guide" hidden>
+      <a data-help="bar-guide"></a>
       <div id="topics" role="group"></div>
       <p role="status"></p>
       <section aria-labelledby="topic">
@@ -338,6 +361,10 @@
               <path id="manual-book" d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14" />
             </svg>
             <span>Instrukcja listy zakupów</span>
+          </a>
+          <a class="footer-help" href="./manual.html" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#help-symbol" /></svg>
+            <span>Centrum pomocy</span>
           </a>
         </div>
         <div class="repository">

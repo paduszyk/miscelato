@@ -1,3 +1,4 @@
+import { topicLink } from "./help.js";
 import { recipeName } from "./catalogue.js";
 
 import ingredients from "../data/ingredients.json" with { type: "json" };
@@ -128,7 +129,7 @@ function openBar(
   heading.removeAttribute("id");
   heading.textContent = title;
   head.querySelector("button").setAttribute("aria-label", text.close);
-  dialog.append(head);
+  dialog.append(head, topicLink("bartender", language));
   add("h3", recipeName(recipe)).className = "drink-name";
 
   const controls = add("div");

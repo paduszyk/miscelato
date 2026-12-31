@@ -54,6 +54,10 @@ test("local preview serves the catalogue under its project path", async t => {
     ],
   );
   const footer = html.match(/<footer>(.*?)<\/footer>/s)[1];
+  assert.match(
+    html,
+    /<nav[^>]*>[^]*?<a id="nav-help" href="\.\/manual\.html" target="_blank" rel="noopener">[^]*?<\/nav>/,
+  );
   assert.match(html, /<div id="brand">\s*<a href="#top">\s*<svg\s+id="miscelato-logo"/s);
   assert.match(
     footer,
@@ -76,7 +80,11 @@ test("local preview serves the catalogue under its project path", async t => {
     /<dialog id="basket-panel"[^>]*>[^]*?class="manual-link"[^>]*>\s*<svg[^>]*>\s*<use href="#manual-book"/,
   );
   const actions = footer.match(/<div class="footer-actions">(.*?)<\/div>/s)[1];
-  assert.equal(actions.match(/<a\s/g).length, 4);
+  assert.equal(actions.match(/<a\s/g).length, 5);
+  assert.match(
+    actions,
+    /class="footer-help" href="\.\/manual\.html" target="_blank" rel="noopener">\s*<svg[^>]*>\s*<use href="#help-symbol"/,
+  );
   assert.match(actions, /class="manual-link" href="\.\/manual\.html"[^>]*>\s*<svg/);
   assert.doesNotMatch(footer, /id="contribute"/);
   assert.deepEqual(
@@ -172,4 +180,70 @@ test("return links limit hover feedback to hover-capable pointers", () => {
   const css = readFileSync(new URL("../public/assets/style.css", import.meta.url), "utf8");
   assert.match(css, /@media \(hover: hover\)\s*\{\s*#catalogue-notes a:hover,\s*#float-top:hover/);
   assert.doesNotMatch(css, /#catalogue-notes a:is\(:hover|#float-top:not\(\[hidden\]\)/);
+});
+
+test("help topics have stable, unique links across languages", () => {
+  const html = readFileSync(new URL("../public/manual.html", import.meta.url), "utf8");
+  for (const language of ["pl", "en", "it"]) {
+    const article = html.split(`<article lang="${language}">`)[1].split("</article>")[0];
+    const topics = [...article.matchAll(/data-topic="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(topics, [
+      "getting-started",
+      "navigation",
+      "search",
+      "filters",
+      "favorites",
+      "recipes",
+      "bartender",
+      "timer",
+      "discovery-help",
+      "quiz-help",
+      "bar-guide",
+      "shopping-list",
+      "order",
+      "party",
+      "changes",
+      "shopping",
+      "restore",
+      "start-over",
+      "privacy",
+      "delete-data",
+      "troubleshooting",
+      "missing-orders",
+      "file-errors",
+      "screen-timeout",
+      "faq",
+    ]);
+  }
+});
+
+test("contextual help links have localized labels and matching topics", async () => {
+  const { topicLink } = await import("../public/assets/help.js");
+  const html = readFileSync(new URL("../public/manual.html", import.meta.url), "utf8");
+  for (const language of ["pl", "en", "it"]) {
+    const article = html.split(`<article lang="${language}">`)[1].split("</article>")[0];
+    for (const topic of [
+      "filters",
+      "recipes",
+      "bartender",
+      "quiz-help",
+      "bar-guide",
+      "party",
+      "restore",
+    ]) {
+      const link = topicLink(topic, language, {});
+      assert.ok(link.textContent.trim());
+      assert.equal(link.href, `./manual.html?lang=${language}#${topic}`);
+      assert.ok(article.includes(`data-topic="${topic}"`));
+    }
+  }
+});
+
+test("the help title and search landmark are inside the main content", () => {
+  const html = readFileSync(new URL("../public/manual.html", import.meta.url), "utf8");
+  const main = html.split("<main>")[1].split("</main>")[0];
+  assert.match(main, /<h1 id="help-title">/);
+  assert.match(main, /<div id="help-search" role="search" hidden>/);
+  assert.match(main, /aria-controls="help-results"/);
+  assert.match(main, /<ul id="help-results">/);
 });
