@@ -2399,3 +2399,41 @@ button.pour-open:hover {
   width: 30px;
   height: 30px;
 }
+
+.topic-link {
+  display: block;
+  width: fit-content;
+  grid-column: 1 / -1;
+  padding-block: 0.75rem;
+  font-size: 1rem;
+  color: var(--wine);
+}
+
+#help-search {
+  margin-bottom: 1.5rem;
+}
+
+#help-search input {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--rule);
+  padding: 0.875rem 1rem;
+  font: inherit;
+  color: inherit;
+  background: white;
+}
+
+#help-search [role="status"]:not(:empty) {
+  margin-top: 0.75rem;
+  color: var(--wine);
+}
+
+#help-results {
+  list-style: none;
+  padding: 0;
+}
+
+#help-results a {
+  display: block;
+  border-bottom: 1px solid var(--rule);
+}

@@ -32,7 +32,7 @@ Close it to end preparation and discard progress.
 ## Plan servings
 
 Select **Help** (?) to open the [Help Center](public/manual.html) in a new tab.
-Choose a topic from the contents. Switching languages keeps the selected topic.
+Search headings and instructions in the selected language or choose a topic from the contents. Press Enter to open the first match. Switching languages keeps the selected topic.
 The open-book icons in the basket and footer lead directly to the shopping list guide.
 
 Use **−** and **+** beside each cocktail to adjust servings directly in the

@@ -27,7 +27,7 @@ export function withFlavorDescriptions(recipes, filters, language) {
   });
 }
 
-function normalizeText(text) {
+export function normalizeText(text) {
   return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ł", "l");
 }
 

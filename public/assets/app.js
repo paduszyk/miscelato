@@ -1,5 +1,6 @@
 /** @file Browser entry point for catalogue, language, guide, and quiz interaction. */
 
+import { topicLink } from "./help.js";
 import { bartenderButton } from "./bartender.js";
 import {
   filterRecipes,
@@ -261,6 +262,7 @@ function recipeBody(recipe, text) {
     if (note === text.variant) paragraph.className = "variant";
     body.append(paragraph);
   }
+  body.append(topicLink("recipes", requestedLanguage));
   return body;
 }
 
@@ -418,6 +420,8 @@ function setLanguage(language) {
   document.querySelector("#feature-request span").textContent = text.requestFeature;
   document.querySelector("#age-gate-title").textContent = text.ageTitle;
   document.querySelector("#age-gate-message").textContent = text.ageMessage;
+  for (const link of document.querySelectorAll("[data-help]"))
+    topicLink(link.dataset.help, language, link);
   const help = navigation.querySelector("#nav-help");
   help.href = `./manual.html?lang=${language}`;
   help.title = `${text.help} — ${text.helpCenter}`;

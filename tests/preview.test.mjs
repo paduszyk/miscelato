@@ -207,3 +207,25 @@ test("help topics have stable, unique links across languages", () => {
     ]);
   }
 });
+
+test("contextual help links have localized labels and matching topics", async () => {
+  const { topicLink } = await import("../public/assets/help.js");
+  const html = readFileSync(new URL("../public/manual.html", import.meta.url), "utf8");
+  for (const language of ["pl", "en", "it"]) {
+    const article = html.split(`<article lang="${language}">`)[1].split("</article>")[0];
+    for (const topic of [
+      "filters",
+      "recipes",
+      "bartender",
+      "quiz-help",
+      "bar-guide",
+      "party",
+      "restore",
+    ]) {
+      const link = topicLink(topic, language, {});
+      assert.ok(link.textContent.trim());
+      assert.equal(link.href, `./manual.html?lang=${language}#${topic}`);
+      assert.ok(article.includes(`data-topic="${topic}"`));
+    }
+  }
+});
